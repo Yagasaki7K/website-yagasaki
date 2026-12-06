@@ -47,38 +47,57 @@ function parseFrontmatter(markdown: string): { data: Partial<Frontmatter>; conte
     return { data: data as Partial<Frontmatter>, content };
 }
 
+const REQUIRED_FRONTMATTER_FIELDS = ["title", "image", "date", "excerpt"] as const;
+
+function validateFrontmatter(frontmatter: Partial<Frontmatter>, slug: string, filename: string): Frontmatter {
+    const missingFields = REQUIRED_FRONTMATTER_FIELDS.filter((field) => {
+        const value = frontmatter[field];
+        return typeof value !== "string" || value.trim() === "";
+    });
+
+    if (missingFields.length > 0) {
+        throw new Error(`Invalid frontmatter in articles/${filename}: missing or empty required field(s): ${missingFields.join(", ")}`);
+    }
+
+    const date = new Date(frontmatter.date!);
+    if (Number.isNaN(date.getTime())) {
+        throw new Error(`Invalid frontmatter in articles/${filename}: field "date" must be a valid date (received "${frontmatter.date}")`);
+    }
+
+    return {
+        slug: frontmatter.slug ?? slug,
+        title: frontmatter.title!,
+        image: frontmatter.image!,
+        authors: frontmatter.authors ?? [],
+        tags: Array.isArray(frontmatter.tags) ? frontmatter.tags.filter((tag): tag is string => typeof tag === "string") : [],
+        date: frontmatter.date!,
+        excerpt: frontmatter.excerpt!,
+    };
+}
+
 export async function getStaticProps() {
-    // Get files from the posts dir
-    const files = fs.readdirSync(path.join("articles"));
+    const articlesDir = path.join(process.cwd(), "articles");
+    const files = fs.readdirSync(articlesDir).filter((filename) => filename.endsWith(".md"));
 
-    // Get slug and frontmatter from posts
     const posts = files.map((filename) => {
-        // Create slug
-        const slug = filename.replace(".md", "");
-
-        const markdownWithMeta = fs.readFileSync(path.join("articles", filename), "utf-8");
-
-        const { data: frontmatter, content: markdownContent } = parseFrontmatter(markdownWithMeta);
+        const slug = filename.replace(/\.md$/, "");
+        const markdownWithMeta = fs.readFileSync(path.join(articlesDir, filename), "utf-8");
+        const { data: rawFrontmatter, content: markdownContent } = parseFrontmatter(markdownWithMeta);
+        const frontmatter = validateFrontmatter(rawFrontmatter, slug, filename);
         const readingTime = calculateReadingTime(markdownContent);
 
         return {
             slug,
             frontmatter,
             readingTime,
+            date: frontmatter.date,
         };
     });
 
+    posts.sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+
     return {
-        props: {
-            posts: posts.sort((a, b) => {
-                if (a.frontmatter.date && b.frontmatter.date) {
-                    return new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime();
-                } else {
-                    console.error("Error: One of the posts is missing a date.");
-                    return 0;
-                }
-            }),
-        },
+        props: { posts },
     };
 }
 
@@ -117,7 +136,7 @@ export default function Search({ posts }: { posts: PostProps[] }) {
                                             <p className="title">{post.frontmatter?.title}</p>
                                             <p className="description">{post.frontmatter?.excerpt}</p>
                                             <p className="small">
-                                                {formatDate(post.frontmatter?.date)} • {post.frontmatter.tags[0]} • {post.readingTime} min de leitura
+                                                {formatDate(post.frontmatter?.date)} • {post.frontmatter.tags?.[0] ?? ""} • {post.readingTime} min de leitura
                                             </p>
                                         </div>
                                     </Link>

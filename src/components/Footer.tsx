@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react";
 import Link from "next/link";
 import styled from "styled-components";
+import { SocialGithubIcon, SocialTwitterIcon } from "@/components/SocialIcons";
 
 const FooterDetails = styled.div`
     .footer {
@@ -18,7 +19,7 @@ const FooterDetails = styled.div`
 
             p {
                 font-size: 0.9rem;
-                border-right: 1px solid var(--border);
+                border-right: 1px solid var(--divider);
                 padding-right: 1rem;
             }
 
@@ -97,7 +98,7 @@ const Footer = () => {
 
                 <div className="social">
                     <Link href="https://twitter.com/Yagasaki7K" target="_blank" rel="noopener noreferrer">
-                        {svgTwitter}
+                        <SocialTwitterIcon />
                     </Link>
 
                     <Link href="mailto:yagasakiwanderlust@proton.me" target="_blank" rel="noopener noreferrer">
@@ -105,7 +106,7 @@ const Footer = () => {
                     </Link>
 
                     <Link href="https://github.com/Yagasaki7K" target="_blank" rel="noopener noreferrer">
-                        {svgGithub}
+                        <SocialGithubIcon />
                     </Link>
                 </div>
             </div>

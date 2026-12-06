@@ -7,14 +7,14 @@ const nextConfig: NextConfig = {
     compiler: {
         styledComponents: true,
     },
-    transpilePackages: ["next-seo"],
+    transpilePackages: ["next-seo", "styled-components"],
     turbopack: {
         resolveAlias: {
             "next-seo": "next-seo/lib/next-seo.js",
         },
     },
     images: {
-        unoptimized: true,
+        unoptimized: false,
     },
     allowedDevOrigins: ["local-origin.dev", "*.local-origin.dev"],
     experimental: {

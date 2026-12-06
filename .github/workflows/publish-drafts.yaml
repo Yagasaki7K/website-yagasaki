@@ -1,0 +1,61 @@
+name: Publicar rascunhos
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch: 
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Publicar rascunhos vencidos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mkdir -p articles
+          now_ts=$(date +%s)
+          moved=0
+
+          for file in drafts/*.md; do
+            [ -e "$file" ] || continue
+
+            # Lê date do frontmatter (ou date, como alternativa)
+            date=$(grep -m1 '^date:' "$file" | sed -E 's/^date:[[:space:]]*//; s/^"//; s/"$//')
+            if [ -z "$date" ]; then
+              date=$(grep -m1 '^date:' "$file" | sed -E 's/^date:[[:space:]]*//; s/^"//; s/"$//')
+            fi
+
+            if [ -z "$date" ]; then
+              echo "Ignorado (sem date): $file"
+              continue
+            fi
+
+            publish_ts=$(date -d "$date" +%s 2>/dev/null) || publish_ts=""
+            if [ -z "$publish_ts" ]; then
+              echo "::warning::Data inválida em $file: '$date' — use o formato 2026-12-20T09:00:00-03:00"
+              continue
+            fi
+
+            if [ "$now_ts" -ge "$publish_ts" ]; then
+              echo "Publicando: $file (agendado para $date)"
+              git mv "$file" "articles/$(basename "$file")"
+              moved=1
+            else
+              echo "Ainda não: $file (agendado para $date)"
+            fi
+          done
+
+          if [ "$moved" -eq 1 ]; then
+            git commit -m "Publica artigos agendados"
+            git push
+          else
+            echo "Nenhum artigo para publicar nesta execução."
+          fi

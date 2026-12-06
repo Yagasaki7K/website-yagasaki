@@ -3,7 +3,7 @@ export interface Frontmatter {
     title: string;
     image: string;
     authors?: string[];
-    tags: string[];
+    tags?: string[];
     date: string;
     excerpt: string;
 }

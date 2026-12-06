@@ -13,7 +13,7 @@ const HomeDetails = styled.div`
         width: 100%;
         margin: 1rem 0;
         border-radius: 5px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--divider);
         font-size: 0.9rem;
 
         &:focus {
@@ -24,12 +24,12 @@ const HomeDetails = styled.div`
 
     .article {
         a {
-            color: var(--gray);
+            color: var(--font);
             text-decoration: none;
             transition: all 0.3s ease-in-out;
 
             &:hover {
-                color: var(--black);
+                color: var(--font);
             }
         }
 
@@ -38,10 +38,13 @@ const HomeDetails = styled.div`
             border: 1px solid var(--border-light);
             padding: 15px;
             border-radius: 5px;
+            background: var(--background);
+            color: var(--font);
             font-family: var(--font-geist-sans);
 
             &:hover {
-                background: var(--border-light);
+                background: color-mix(in srgb, var(--font) 8%, var(--background));
+                color: var(--font);
             }
 
             .small {
@@ -50,7 +53,7 @@ const HomeDetails = styled.div`
 
             .description {
                 font-weight: 600;
-                color: #696969;
+                color: var(--font);
                 font-size: 0.9rem;
                 font-family: var(--font-geist-sans);
                 margin-bottom: 1rem;
@@ -403,7 +406,7 @@ const HomeDetails = styled.div`
 
             .card {
                 border-radius: 15px;
-                border: 1px solid var(--border-light);
+                border: 1px solid var(--divider);
                 padding: 20px;
                 width: 30rem;
 
@@ -464,7 +467,7 @@ const HomeDetails = styled.div`
                     input, textarea {
                         padding: 10px;
                         border-radius: 5px;
-                        border: 1px solid var(--border);
+                        border: 1px solid var(--divider);
                         font-family: var(--font-geist-sans);
                         font-size: 0.9rem;
 

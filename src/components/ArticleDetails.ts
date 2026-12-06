@@ -198,7 +198,7 @@ const ArticleDetails = styled.div`
                 align-items: center;
                 width: 20rem;
                 margin: 2rem 0;
-                border: 1px solid var(--border);
+                border: 1px solid var(--divider);
 
                 @media (max-width: 1024px) {
                     width: 16rem;

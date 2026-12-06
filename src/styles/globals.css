@@ -9,12 +9,13 @@
     --title: #6B6B6B;
     --border: #c1c1c1;
     --border-light: #e5e5e5;
+    --divider: #d8d2cb;
     --green: #00d492;
     --green-shadow: #d9f9ef;
     --hover: #f9f9f9;
-    --background: #fff;
+    --background: #ede9e4;
     --background-alt: #f9f9f9;
-    --font: #383838;
+    --font: #424541;
     --header: #505050;
     --red: #8a3b3b;
     --tooltip-bg: rgba(13, 13, 13, 0.96);
@@ -36,11 +37,12 @@
     --title: #e5e5e5;
     --border: #303030;
     --border-light: #1b1b1b;
+    --divider: #3b4748;
     --green-shadow: rgba(0, 212, 146, 0.22);
     --hover: #181818;
-    --background: #0D0D0D;
+    --background: #1f2829;
     --background-alt: #151515;
-    --font: #d6d6d6;
+    --font: #dae2df;
     --header: #ededed;
     --red: #f4a3a3;
     --tooltip-bg: rgba(244, 244, 245, 0.96);
@@ -66,7 +68,7 @@ html {
 }
 
 body {
-    color: var(--gray);
+    color: var(--font);
     background: var(--background);
     transition: background 0.25s ease, color 0.25s ease;
     -webkit-font-smoothing: antialiased;
@@ -77,6 +79,14 @@ body {
 a {
     color: var(--black);
     text-underline-offset: 4px;
+}
+
+input,
+textarea,
+select {
+    background: var(--background);
+    color: var(--font);
+    border-color: var(--divider);
 }
 
 * {
