@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { NextSeo } from "next-seo";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import HomeDetails from "@/components/HomeDetails";
@@ -47,10 +47,20 @@ export default function Home() {
 
     return (
         <>
-            <Head>
-                <title>Anderson Marlon</title>
-                <link rel="icon" type="image/png" href="https://github.com/yagasaki7k.png" />
-            </Head>
+            <NextSeo
+                title="Anderson Marlon"
+                description="Hey! I’m Anderson Marlon, a software engineer and indie hacker - i'm netrunner btw."
+                canonical="https://yagasaki.vercel.app/"
+                openGraph={{
+                    url: "https://yagasaki.vercel.app/",
+                    title: "Anderson Marlon",
+                    description: "Hey! I’m Anderson Marlon, a software engineer and indie hacker - i'm netrunner btw.",
+                    images: [{ url: "https://yagasaki.vercel.app/og-image.jpg", width: 1200, height: 630, alt: "Anderson Marlon", type: "image/jpeg" }],
+                    siteName: "Anderson Marlon",
+                    type: "website",
+                }}
+                twitter={{ handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }}
+            />
 
             <Navigation />
 

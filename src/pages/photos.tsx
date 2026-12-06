@@ -1,13 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import Head from "next/head";
+import { NextSeo } from "next-seo";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "framer-motion";
 import type { GetStaticProps } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+
+const SITE_URL = "https://yagasaki.vercel.app";
 
 const Gallery = styled.div`
     margin-top: 7.18rem;
@@ -15,6 +17,16 @@ const Gallery = styled.div`
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 0px;
     padding: 0 25rem;
+
+    button {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
 
     img {
         width: 100%;
@@ -88,6 +100,18 @@ const Modal = styled(motion.div)`
     z-index: 1000;
     backdrop-filter: blur(5px);
 
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
     img {
         max-width: 90vw;
         max-height: 90vh;
@@ -127,79 +151,151 @@ interface PhotoPageProps {
     photos: Photo[];
 }
 
-export const getStaticProps: GetStaticProps<PhotoPageProps> = async () => {
-    const photosDir = path.join(process.cwd(), "public", "photos");
-
+async function readPhotosFromDirectory(directory: string, urlPrefix: string, validExtensions: string[]): Promise<Photo[]> {
     let files: string[] = [];
 
     try {
-        files = await fs.readdir(photosDir);
+        files = await fs.readdir(path.join(process.cwd(), "public", directory));
     } catch {
-        return {
-            props: { photos: [] },
-            revalidate: 60,
-        };
+        return [];
     }
-
-    const validExtensions = [".jpg", ".jpeg", ".png"];
 
     const photos: Photo[] = [];
 
     for (const file of files) {
         const ext = path.extname(file).toLowerCase();
-
-        if (!validExtensions.includes(ext)) {
-            continue;
-        }
+        if (!validExtensions.includes(ext)) continue;
 
         const base = path.basename(file, ext);
         const order = Number.parseInt(base, 10);
+        if (Number.isNaN(order)) continue;
 
-        if (Number.isNaN(order)) {
-            continue;
-        }
-
-        photos.push({
-            src: `/photos/${file}`,
-            order,
-        });
+        photos.push({ src: `${urlPrefix}/${file}`, order });
     }
 
-    photos.sort((a, b) => b.order - a.order);
+    return photos.sort((a, b) => b.order - a.order);
+}
+
+export const getStaticProps: GetStaticProps<PhotoPageProps> = async () => {
+    const optimizedPhotos = await readPhotosFromDirectory("photos-optimized", "/photos-optimized", [".webp"]);
+    const photos = optimizedPhotos.length > 0 ? optimizedPhotos : await readPhotosFromDirectory("photos", "/photos", [".jpg", ".jpeg", ".png"]);
 
     return {
-        props: {
-            photos,
-        },
+        props: { photos },
         revalidate: 60,
     };
 };
 
 export default function PhotoPage({ photos }: PhotoPageProps) {
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
+    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+    const thumbnailRefs = useRef(new Map<string, HTMLButtonElement>());
+
+    const closePhoto = useCallback(() => {
+        setSelectedPhoto(null);
+        requestAnimationFrame(() => lastTriggerRef.current?.focus());
+    }, []);
+
+    useEffect(() => {
+        if (!selectedPhoto) return;
+
+        dialogRef.current?.focus();
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closePhoto();
+                return;
+            }
+
+            if (event.key !== "Tab" || !dialogRef.current) return;
+
+            const focusableElements = Array.from(
+                dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            ).filter((element) => element.offsetParent !== null || element === document.activeElement);
+
+            if (focusableElements.length === 0) {
+                event.preventDefault();
+                dialogRef.current.focus();
+                return;
+            }
+
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            if (event.shiftKey && document.activeElement === firstElement) {
+                event.preventDefault();
+                lastElement.focus();
+            } else if (!event.shiftKey && document.activeElement === lastElement) {
+                event.preventDefault();
+                firstElement.focus();
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [selectedPhoto, closePhoto]);
+
+    const openPhoto = (photo: Photo, trigger: HTMLButtonElement) => {
+        lastTriggerRef.current = trigger;
+        setSelectedPhoto(photo);
+    };
 
     return (
         <>
-            <Head>
-                <title>Gallery - Anderson Marlon</title>
-                <link rel="icon" type="image/png" href="/campinasfighters.png" />
-            </Head>
+            <NextSeo
+                title="Gallery"
+                description="Photo gallery by Anderson Marlon."
+                canonical={`${SITE_URL}/photos`}
+                openGraph={{
+                    url: `${SITE_URL}/photos`,
+                    title: "Gallery - Anderson Marlon",
+                    description: "Photo gallery by Anderson Marlon.",
+                    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "Gallery - Anderson Marlon", type: "image/jpeg" }],
+                    siteName: "Anderson Marlon",
+                    type: "website",
+                }}
+                twitter={{ handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }}
+            />
 
             <Navigation />
 
             <Gallery>
                 {photos.map((photo, i) => (
-                    <div key={photo.src} onClick={() => setSelectedImage(photo.src)}>
+                    <button
+                        key={photo.src}
+                        type="button"
+                        aria-label={`Open photo ${photo.order}`}
+                        ref={(element) => {
+                            if (element) thumbnailRefs.current.set(photo.src, element);
+                            else thumbnailRefs.current.delete(photo.src);
+                        }}
+                        onClick={(event) => openPhoto(photo, event.currentTarget)}
+                    >
                         <Image src={photo.src} width={400} height={400} alt={`Photo ${photo.order}`} sizes="(max-width: 480px) 45vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 200px" priority={i < 6} />
-                    </div>
+                    </button>
                 ))}
             </Gallery>
 
             <AnimatePresence>
-                {selectedImage && (
-                    <Modal initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedImage(null)}>
-                        <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} transition={{ duration: 0.2 }}>
-                            <Image src={selectedImage} width={1000} height={1000} alt="Zoomed" priority />
+                {selectedPhoto && (
+                    <Modal
+                        ref={dialogRef}
+                        tabIndex={-1}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`Photo ${selectedPhoto.order} enlarged`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={closePhoto}
+                    >
+                        <button type="button" className="sr-only" onClick={closePhoto}>
+                            Close photo
+                        </button>
+                        <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} transition={{ duration: 0.2 }} onClick={(event) => event.stopPropagation()}>
+                            <Image src={selectedPhoto.src} width={1000} height={1000} alt={`Photo ${selectedPhoto.order} enlarged`} priority />
                         </motion.div>
                     </Modal>
                 )}

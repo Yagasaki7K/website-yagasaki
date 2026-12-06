@@ -3,42 +3,33 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "build": "bun scripts/generateRSS.ts && next build",
+        "build": "bun scripts/generateRSS.ts && bun scripts/generateSitemap.ts && bun scripts/generateBlogIndex.ts && bun scripts/generateOG.ts && next build",
         "dev": "next dev",
-        "vercel": "bun scripts/generateRSS.ts && next build",
+        "vercel": "bun scripts/generateRSS.ts && bun scripts/generateSitemap.ts && bun scripts/generateBlogIndex.ts && bun scripts/generateOG.ts && next build",
         "start": "next start",
         "lint": "eslint .",
-        "next:update": "bun add next@latest react@latest react-dom@latest eslint-config-next@latest",
+        "next:update": "bun add next@latest react@latest react-dom@latest && bun add -d eslint-config-next@latest",
         "commit": "git pull && bun update && bun getSecurity.ts && bun run scripts/renamePhotos.ts && bun run vercel && read -p 'Descriptions\n Commit: ' message && git add . && echo -n \"$message - \" && node getTime.js | xargs -I {} git commit -m \"$message - {}\" && git push",
         "clean": "rm -rf node_modules && bun install"
     },
     "dependencies": {
-        "@babel/helper-string-parser": "^8.1.5",
-        "@babel/parser": "^8.1.5",
-        "@babel/types": "^8.1.5",
-        "@wterm/dom": "^0.1.9",
-        "@wterm/react": "^0.1.9",
-        "dayjs": "^1.11.23",
-        "eslint-config-next": "^16.5.0",
         "feed": "^5.2.1",
         "framer-motion": "^12.43.0",
         "gray-matter": "^4.0.3",
-        "jspdf": "^4.2.1",
-        "jspdf-autotable": "^5.0.9",
-        "lucide-react": "^1.87.0",
+        "lucide-react": "^1.88.0",
         "marked": "^16.4.2",
         "next": "^16.5.0",
         "next-seo": "^6.8.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "sonner": "^2.0.8",
         "styled-components": "^6.7.0"
     },
     "devDependencies": {
         "@types/node": "^20.19.43",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
-        "baseline-browser-mapping": "^2.11.42",
+        "eslint-config-next": "^16.5.0",
+        "sharp": "^0.35.6",
         "typescript": "^5.9.3"
     }
 }

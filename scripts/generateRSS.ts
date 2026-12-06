@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import matter from "gray-matter";
 import { Feed } from "feed";
+import { parseArticle } from "../src/utils/frontmatter";
 
 const SITE_URL = "https://yagasaki.vercel.app";
 const ARTICLES_DIR = path.join(process.cwd(), "articles");
@@ -16,14 +16,6 @@ type Article = {
     tags: string[];
 };
 
-function requiredString(value: unknown, field: string, filename: string): string {
-    if (typeof value !== "string" || value.trim() === "") {
-        throw new Error(`Invalid frontmatter in articles/${filename}: missing or empty required field "${field}"`);
-    }
-
-    return value;
-}
-
 async function getArticles(): Promise<Article[]> {
     const files = await fs.readdir(ARTICLES_DIR);
     const articles: Article[] = [];
@@ -31,22 +23,15 @@ async function getArticles(): Promise<Article[]> {
     for (const filename of files.filter((file) => file.endsWith(".md"))) {
         const slug = filename.replace(/\.md$/, "");
         const markdown = await fs.readFile(path.join(ARTICLES_DIR, filename), "utf-8");
-        const { data, content } = matter(markdown);
-        const title = requiredString(data.title, "title", filename);
-        const rawDate = requiredString(data.date, "date", filename);
-        const date = new Date(rawDate);
-
-        if (Number.isNaN(date.getTime())) {
-            throw new Error(`Invalid frontmatter in articles/${filename}: field "date" must be a valid date (received "${rawDate}")`);
-        }
+        const { frontmatter, content } = parseArticle(markdown, slug, filename);
 
         articles.push({
             slug,
-            title,
-            date,
-            excerpt: typeof data.excerpt === "string" ? data.excerpt : undefined,
+            title: frontmatter.title,
+            date: new Date(frontmatter.date),
+            excerpt: frontmatter.excerpt,
             content,
-            tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === "string") : [],
+            tags: frontmatter.tags ?? [],
         });
     }
 
@@ -62,7 +47,7 @@ const feed = new Feed({
     link: `${SITE_URL}/`,
     language: "pt-BR",
     image: "https://github.com/Yagasaki7K.png",
-    favicon: "https://github.com/Yagasaki7K.png",
+    favicon: `${SITE_URL}/favicon.svg`,
     copyright: `© 2014 - ${currentYear} Anderson "Yagasaki" Marlon`,
     updated: articles[0]?.date ?? new Date(),
     generator: "feed",

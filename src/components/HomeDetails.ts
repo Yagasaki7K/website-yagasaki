@@ -5,6 +5,41 @@ const HomeDetails = styled.div`
     margin: 7.18rem auto 0 auto;
 
     //Blog Page
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        margin: 1.5rem 0;
+
+        button {
+            background: var(--background);
+            color: var(--font);
+            border: 1px solid var(--divider);
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-family: var(--font-geist-sans);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+    }
+
     .search {
         display: flex;
         flex-direction: column;

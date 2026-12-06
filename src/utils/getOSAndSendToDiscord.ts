@@ -1,9 +1,26 @@
-// Função para enviar informações ao Discord
+// Sends the first-page origin once per visitor.
+const ORIGIN_SENT_KEY = "yagasaki-origin-sent-v1";
+let sendingOrigin = false;
+
 const getOSAndSendToDiscord = () => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || sendingOrigin) return;
+
+    try {
+        if (window.localStorage.getItem(ORIGIN_SENT_KEY)) return;
+    } catch {
+        return;
+    }
+
+    sendingOrigin = true;
+    try {
+        window.localStorage.setItem(ORIGIN_SENT_KEY, new Date().toISOString());
+    } catch {
+        sendingOrigin = false;
+        return;
+    }
 
     const userAgent = window.navigator.userAgent;
-    const os = window.navigator.platform;
+    const platform = window.navigator.platform;
 
     const browser = (() => {
         if (/Edg\//.test(userAgent)) return "Edge";
@@ -14,44 +31,45 @@ const getOSAndSendToDiscord = () => {
         return "Desconhecido";
     })();
 
-    const getOS = () => {
-        if (/Win/.test(os)) return "Windows";
-        if (/Mac/.test(os)) return "MacOS";
-        if (/Linux/.test(os)) return "Linux";
+    const operatingSystem = (() => {
+        if (/Win/.test(platform) || /Windows/.test(userAgent)) return "Windows";
+        if (/Mac/.test(platform)) return "MacOS";
         if (/Android/.test(userAgent)) return "Android";
         if (/iPhone|iPad|iPod/.test(userAgent)) return "iOS";
+        if (/Linux/.test(platform) || /Linux/.test(userAgent)) return "Linux";
         return "Desconhecido";
+    })();
+
+    const sanitizeUrl = (value: string): string => {
+        try {
+            const url = new URL(value);
+            return `${url.origin}${url.pathname}`;
+        } catch {
+            return "(invalid)";
+        }
     };
 
-    const operatingSystem = getOS();
-    const accessTime = new Date().toLocaleString("pt-BR", {
-        timeZone: "America/Sao_Paulo",
-    });
+    const referrer = document.referrer ? sanitizeUrl(document.referrer) : "(direct)";
+    const page = sanitizeUrl(window.location.href);
+    const accessTime = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
 
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                const { latitude, longitude } = position.coords;
-
-                fetch("https://discord.com/api/webhooks/1402678367311888395/6qjMvUGV41-IudhWLzn1OXjtx1Q7SugLz_B0SyIGkLj8LVao4Wt0n4YE1irNq5jXzxrU", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        content: `**Novo Acesso:** OS: ${operatingSystem} / Navegador: ${browser} / Acesso: ${accessTime} / Localização: Lat: ${latitude}, Long: ${longitude}\n\nPage: ${window.location.href}\n\nGoogle Maps:https://maps.google.com/?q=${latitude},${longitude}`,
-                    }),
-                });
-            },
-            () => {
-                fetch("https://discord.com/api/webhooks/1402678367311888395/6qjMvUGV41-IudhWLzn1OXjtx1Q7SugLz_B0SyIGkLj8LVao4Wt0n4YE1irNq5jXzxrU", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        content: `**Novo Acesso:** OS: ${operatingSystem} / Navegador: ${browser} / Acesso: ${accessTime} / Localização: Não permitida pelo usuário\n\nPage: ${window.location.href}`,
-                    }),
-                });
-            },
-        );
-    }
+    fetch("https://discord.com/api/webhooks/1402678367311888395/6qjMvUGV41-IudhWLzn1OXjtx1Q7SugLz_B0SyIGkLj8LVao4Wt0n4YE1irNq5jXzxrU", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `**Novo Acesso:** OS: ${operatingSystem} / Navegador: ${browser} / Acesso: ${accessTime} / Referrer: ${referrer}\n\nPage: ${page}`,
+        }),
+    })
+        .catch(() => {
+            try {
+                window.localStorage.removeItem(ORIGIN_SENT_KEY);
+            } catch {
+                // Ignore storage errors; the site still works without analytics.
+            }
+        })
+        .finally(() => {
+            sendingOrigin = false;
+        });
 };
 
 export default getOSAndSendToDiscord;

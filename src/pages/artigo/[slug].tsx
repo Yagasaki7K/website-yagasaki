@@ -1,17 +1,17 @@
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
 import { marked } from "marked";
 import { GetStaticPaths, GetStaticProps } from "next";
 import ArticleDetails from "@/components/ArticleDetails";
 import calculateReadingTime from "@/utils/calculateReadingTime";
+import { parseArticle } from "@/utils/frontmatter";
+import toPlainText from "@/utils/toPlainText";
 import formatDate from "@/utils/formatDate";
 import { NextSeo } from "next-seo";
 import Head from "next/head";
 import Script from "next/script";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
-import { Frontmatter } from "@/types/Frontmatter";
 import { PostProps } from "@/types/PostProps";
 import { useEffect } from "react";
 
@@ -50,35 +50,12 @@ export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
     }
 
     const markdownWithMeta = fs.readFileSync(filePath, "utf-8");
-    const { data: frontmatterData, content } = matter(markdownWithMeta);
+    const { frontmatter: validatedFrontmatter, content } = parseArticle(markdownWithMeta, slug, `${slug}.md`);
 
     if (!content) {
         console.error(`Content not found for slug: ${slug}`);
         return { notFound: true };
     }
-
-    const frontmatter = frontmatterData as Partial<Frontmatter>;
-    const hasRequiredFrontmatterFields =
-        !!frontmatter.title &&
-        !!frontmatter.image &&
-        Array.isArray(frontmatter.tags) &&
-        !!frontmatter.date &&
-        !!frontmatter.excerpt;
-
-    if (!hasRequiredFrontmatterFields) {
-        console.error(`Invalid frontmatter for slug: ${slug}`);
-        return { notFound: true };
-    }
-
-    const validatedFrontmatter: Frontmatter = {
-        slug: frontmatter.slug ?? slug,
-        title: frontmatter.title!,
-        image: frontmatter.image!,
-        authors: frontmatter.authors ?? [],
-        tags: frontmatter.tags!,
-        date: frontmatter.date!,
-        excerpt: frontmatter.excerpt!,
-    };
 
     const renderedContent = await marked(content);
 
@@ -89,7 +66,7 @@ export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
             content: renderedContent || "",
             viewCount: 0,
             date: validatedFrontmatter.date ?? "",
-            readingTime: calculateReadingTime(renderedContent || ""),
+            readingTime: calculateReadingTime(toPlainText(content)),
         },
     };
 };
@@ -97,12 +74,12 @@ export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
 export default function PostPage({
     frontmatter,
     content = "",
+    readingTime,
+    slug: articleSlug,
 }: PostProps) {
-    const articlePath = `/artigo/${frontmatter?.slug ?? ""}`;
+    const articlePath = `/artigo/${frontmatter?.slug ?? articleSlug ?? ""}`;
     const canonicalUrl = `https://yagasaki.vercel.app${articlePath}`;
-    const normalizedImage = frontmatter?.image?.startsWith("http")
-        ? frontmatter.image
-        : `https://yagasaki.vercel.app${frontmatter?.image?.startsWith("/") ? "" : "/"}${frontmatter?.image ?? ""}`;
+    const ogImage = `https://yagasaki.vercel.app/og/${frontmatter?.slug ?? articleSlug ?? ""}.jpg`;
 
     useEffect(() => {
         if (typeof window !== "undefined" && content) {
@@ -131,19 +108,15 @@ export default function PostPage({
                     url: canonicalUrl,
                     title: frontmatter.title || "Post",
                     description: frontmatter.excerpt || "Descrição indisponível",
-                    images: normalizedImage
-                        ? [
-                            {
-                                url: normalizedImage,
-                                width: 460,
-                                height: 460,
-                                alt: frontmatter.title || "Imagem",
-                                type: frontmatter.image.includes(".png")
-                                    ? "image/png"
-                                    : "image/jpeg",
-                            },
-                        ]
-                        : [],
+                    images: [
+                        {
+                            url: ogImage,
+                            width: 1200,
+                            height: 630,
+                            alt: frontmatter.title || "Imagem",
+                            type: "image/jpeg",
+                        },
+                    ],
                     siteName: "Anderson Marlon",
                     type: "article",
                 }}
@@ -153,7 +126,9 @@ export default function PostPage({
                     cardType: "summary_large_image",
                 }}
                 additionalMetaTags={[
-                    { property: "twitter:image", content: normalizedImage },
+                    { property: "twitter:title", content: frontmatter.title || "Post" },
+                    { property: "twitter:description", content: frontmatter.excerpt || "Descrição indisponível" },
+                    { property: "twitter:image", content: ogImage },
                     { property: "twitter:url", content: canonicalUrl },
                 ]}
             />
@@ -161,11 +136,17 @@ export default function PostPage({
             <Head>
                 <title>{frontmatter.title || "Anderson Marlon"}</title>
                 <meta property="og:title" content={frontmatter.title || "Anderson Marlon"} key="og:title" />
-                <link
-                    rel="icon"
-                    type="image/png"
-                    href="https://github.com/Yagasaki7K.png"
-                />
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/dracula.min.css" />
+                <meta property="og:description" content={frontmatter.excerpt || "Descrição indisponível"} key="og:description" />
+                <meta property="og:image" content={ogImage} key="og:image" />
+                <meta property="og:image:width" content="1200" key="og:image:width" />
+                <meta property="og:image:height" content="630" key="og:image:height" />
+                <meta property="og:image:type" content="image/jpeg" key="og:image:type" />
+                <meta name="twitter:card" content="summary_large_image" key="twitter:card" />
+                <meta name="twitter:title" content={frontmatter.title || "Post"} key="twitter:title" />
+                <meta name="twitter:description" content={frontmatter.excerpt || "Descrição indisponível"} key="twitter:description" />
+                <meta name="twitter:image" content={ogImage} key="twitter:image" />
+                <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
             </Head>
             <Script
                 src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
@@ -191,7 +172,7 @@ export default function PostPage({
                         </div>
                         <div className="tags">
                             <p className="minRead">
-                                Leitura de {calculateReadingTime(content)} minutos
+                                Leitura de {readingTime} minutos
                             </p>
                         </div>
                     </div>

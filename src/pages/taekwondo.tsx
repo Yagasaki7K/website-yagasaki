@@ -1,6 +1,6 @@
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
-import Head from "next/head";
+import { NextSeo } from "next-seo";
 import Link from "next/link";
 import styled from "styled-components";
 
@@ -113,10 +113,20 @@ const TaekwondoDetails = styled.div`
 export default function TaekwondoPage() {
     return (
         <>
-            <Head>
-                <title>Taekwondo - Anderson Marlon</title>
-                <link rel="icon" type="image/png" href="/campinasfighters.png" />
-            </Head>
+            <NextSeo
+                title="Taekwondo"
+                description="Taekwondo journey, belts, championships and achievements of Anderson Marlon at Campinas Fighters."
+                canonical="https://yagasaki.vercel.app/taekwondo"
+                openGraph={{
+                    url: "https://yagasaki.vercel.app/taekwondo",
+                    title: "Taekwondo - Anderson Marlon",
+                    description: "Taekwondo journey, belts, championships and achievements of Anderson Marlon at Campinas Fighters.",
+                    images: [{ url: "https://yagasaki.vercel.app/og-image.jpg", width: 1200, height: 630, alt: "Taekwondo - Anderson Marlon", type: "image/jpeg" }],
+                    siteName: "Anderson Marlon",
+                    type: "website",
+                }}
+                twitter={{ handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }}
+            />
             <Navigation />
             <TaekwondoDetails>
                 <article>
@@ -212,7 +222,7 @@ export default function TaekwondoPage() {
                             <ul>
                                 <li>
                                     Black Belt (1st Dan) | 2023 -{" "}
-                                    <Link href="https://yagasaki.dev/article/taekwondo-black-belt" target="_blank">
+                                    <Link href="/artigo/taekwondo-black-belt">
                                         See article
                                     </Link>
                                 </li>
@@ -279,7 +289,7 @@ export default function TaekwondoPage() {
                             <h3>Campinas Fighters</h3>
                             <ul>
                                 <li>Red Belt (2nd Kup) | 2023</li>
-                                <li>Blue w/ Red Belt (3th Kup) | 2022</li>
+                                <li>Blue w/ Red Belt (3rd Kup) | 2022</li>
                             </ul>
                         </div>
 
