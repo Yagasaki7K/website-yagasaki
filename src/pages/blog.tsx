@@ -90,6 +90,7 @@ export async function getStaticProps() {
             slug,
             frontmatter,
             readingTime,
+            content: markdownContent,
             date: frontmatter.date,
         };
     });
@@ -110,7 +111,9 @@ export default function Search({ posts }: { posts: PostProps[] }) {
         return posts.filter((post) => {
             const title = post.frontmatter?.title?.toLowerCase() || "";
             const excerpt = post.frontmatter?.excerpt?.toLowerCase() || "";
-            return title.includes(searchTerm) || excerpt.includes(searchTerm);
+            const tags = post.frontmatter.tags?.join(" ").toLowerCase() || "";
+            const content = post.content?.toLowerCase() || "";
+            return title.includes(searchTerm) || excerpt.includes(searchTerm) || tags.includes(searchTerm) || content.includes(searchTerm);
         });
     }, [posts, search]);
 
@@ -129,9 +132,9 @@ export default function Search({ posts }: { posts: PostProps[] }) {
 
                     <div className="article">
                         {filteredPosts.length > 0 ? (
-                            filteredPosts.map((post, index) => {
+                            filteredPosts.map((post) => {
                                 return (
-                                    <Link href={`/artigo/${post.slug}`} key={index}>
+                                    <Link href={`/artigo/${post.slug}`} key={post.slug}>
                                         <div className="content">
                                             <p className="title">{post.frontmatter?.title}</p>
                                             <p className="description">{post.frontmatter?.excerpt}</p>

@@ -11,7 +11,7 @@ import { SocialGithubIcon, SocialTwitterIcon } from "@/components/SocialIcons";
 export default function Home() {
     const subTitle = ["software engineer / netrunner / cybersec research (WIP)"];
 
-import { useState } from "react";    const [contactName, setContactName] = useState("");
+    const [contactName, setContactName] = useState("");
     const [contactMail, setContactMail] = useState("");
     const [message, setMessage] = useState("");
 

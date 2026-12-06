@@ -163,32 +163,6 @@ const HomeDetails = styled.div`
             }
         }
 
-        .spotify {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            font-weight: 500;
-            color: var(--gray);
-            font-family: var(--font-geist-sans);
-            gap: 5px;
-
-            svg {
-                width: 14px;
-                height: 14px;
-            }
-
-            a {
-                text-decoration: none;
-                color: var(--gray);
-
-                &:hover {
-                    text-decoration: underline;
-                }
-            }
-        }
-        
         .social {
             margin-top: 20px;
             gap: 15px;
@@ -578,12 +552,6 @@ const HomeDetails = styled.div`
         .container {
             flex-direction: column;
             gap: 16px;
-        }
-
-        .about .spotify {
-            align-items: flex-start;
-            text-align: left;
-            line-height: 1.4;
         }
 
         .tech, .featured, .experience, .getTouch {

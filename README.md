@@ -71,7 +71,6 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 │   │   ├── artigo/[slug].tsx   # Article pages
 │   │   ├── photos.tsx          # Photo gallery
 │   │   ├── taekwondo.tsx       # Taekwondo journey
-│   │   ├── callback.tsx        # Spotify OAuth callback
 │   │   ├── _app.tsx
 │   │   └── _document.tsx
 │   ├── proxy.ts                # Cache headers (Next.js 16 proxy)
