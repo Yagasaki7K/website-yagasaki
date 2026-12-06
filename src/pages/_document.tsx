@@ -44,7 +44,6 @@ export default class MyDocument extends Document {
                     <meta name="description" content="Hey! I’m Anderson Marlon, a software engineer and indie hacker - i'm netrunner btw." />
                     <link rel="canonical" href="https://yagasaki.vercel.app/" />
                     <meta property="og:url" content="https://yagasaki.vercel.app/" />
-                    <meta property="og:title" content="Hey! I’m Anderson Marlon, a software engineer and indie hacker - i'm netrunner btw" />
                     <meta property="og:description" content="Hey! I’m Anderson Marlon, a software engineer and indie hacker - i'm netrunner btw" />
                     <meta property="og:image" content="/thumbnail.png" />
                     <meta property="og:image:width" content="460" />

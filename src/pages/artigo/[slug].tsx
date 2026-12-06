@@ -160,6 +160,7 @@ export default function PostPage({
 
             <Head>
                 <title>{frontmatter.title || "Anderson Marlon"}</title>
+                <meta property="og:title" content={frontmatter.title || "Anderson Marlon"} key="og:title" />
                 <link
                     rel="icon"
                     type="image/png"
