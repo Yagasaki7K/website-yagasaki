@@ -1,12 +1,12 @@
 ---
 title: Trocar de navegador sem cair nas mesmas armadilhas
 excerpt: 'Cansei do Firefox no uso diário e fui procurar outro navegador. Estes foram os critérios, os cortes e por que o Vivaldi continuou em primeiro mesmo depois de eu relaxar a regra da IA.'
-image: "https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+image: "https://images.unsplash.com/photo-1762330915094-0abf582835fa?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
 tags: ["Browsers", "Produtividade"]
 date: "2026-12-06T12:01:20-03:00"
 ---
 
-![](https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
+![](https://images.unsplash.com/photo-1762330915094-0abf582835fa?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D)
 
 Eu uso o Firefox há anos e não tenho uma grande reclamação técnica dele. O problema é mais simples: cansei do layout cotidiano. Quando um programa vira parte da rotina de trabalho, essa fadiga pesa - e foi isso que me fez procurar outro navegador para o uso diário.
 
