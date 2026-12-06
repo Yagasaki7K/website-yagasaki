@@ -3,9 +3,9 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "build": "next build",
+        "build": "bun scripts/generateRSS.ts && next build",
         "dev": "next dev",
-        "vercel": "next build",
+        "vercel": "bun scripts/generateRSS.ts && next build",
         "start": "next start",
         "lint": "eslint .",
         "next:update": "bun add next@latest react@latest react-dom@latest eslint-config-next@latest",
