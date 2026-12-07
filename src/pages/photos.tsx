@@ -1,13 +1,31 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { useState, useRef, useEffect, useCallback } from "react";
-import Image from "next/image";
+import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from "react";
 import { NextSeo } from "next-seo";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "framer-motion";
 import type { GetStaticProps } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import ParallaxPhoto from "@/components/ParallaxPhoto";
+
+// Pinned CDN build of img-auto-parallax (registers <img-auto-parallax>).
+// Loaded as a plain module script, only on this page, so the bundler never
+// has to process the ONNX/Wasm runtime. Depth maps are precompiled
+// (src-depth), so visitors download no model; without WebGPU the component
+// falls back to WebGL, and without the script at all the photos still show
+// through the element's CSS background.
+const PARALLAX_MODULE_URL = "https://cdn.jsdelivr.net/npm/img-auto-parallax-cdn@0.3.2/dist/define.mjs";
+
+function subscribeReducedMotion(onChange: () => void) {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+}
+
+function getReducedMotionSnapshot() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 const SITE_URL = "https://yagasaki.vercel.app";
 
@@ -28,7 +46,9 @@ const Gallery = styled.div`
         cursor: pointer;
     }
 
-    img {
+    img-auto-parallax {
+        display: block;
+        position: relative;
         width: 100%;
         height: 100%;
         aspect-ratio: 1 / 1;
@@ -37,7 +57,7 @@ const Gallery = styled.div`
         transition: opacity 0.2s ease;
     }
 
-    img:hover {
+    img-auto-parallax:hover {
         opacity: 0.8;
     }
 
@@ -112,38 +132,37 @@ const Modal = styled(motion.div)`
         border: 0;
     }
 
-    img {
-        max-width: 90vw;
-        max-height: 90vh;
+    .photo-frame {
         border-radius: 10px;
-        object-fit: contain;
-
-        @media (max-width: 1024px) {
-            max-width: 92vw;
-            max-height: 88vh;
-        }
-
-        @media (max-width: 768px) {
-            max-width: 94vw;
-            max-height: 85vh;
-        }
+        overflow: hidden;
+        line-height: 0;
 
         @media (max-width: 480px) {
-            max-width: 96vw;
-            max-height: 80vh;
             border-radius: 8px;
         }
 
         @media (max-width: 390px) {
-            max-width: 98vw;
-            max-height: 78vh;
             border-radius: 6px;
         }
+    }
+
+    img-auto-parallax {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
     }
 `;
 
 interface Photo {
     src: string;
+    thumbSrc: string;
+    depthSrc: string | null;
+    width: number;
+    height: number;
+    thumbWidth: number;
+    thumbHeight: number;
     order: number;
 }
 
@@ -151,7 +170,31 @@ interface PhotoPageProps {
     photos: Photo[];
 }
 
-async function readPhotosFromDirectory(directory: string, urlPrefix: string, validExtensions: string[]): Promise<Photo[]> {
+interface PhotoManifestEntry {
+    fullWidth: number;
+    fullHeight: number;
+    thumbWidth: number;
+    thumbHeight: number;
+}
+
+async function readManifest(): Promise<Record<string, PhotoManifestEntry>> {
+    try {
+        const raw = await fs.readFile(path.join(process.cwd(), "public", "photos-manifest.json"), "utf8");
+        return JSON.parse(raw) as Record<string, PhotoManifestEntry>;
+    } catch {
+        return {};
+    }
+}
+
+async function fileExists(filePath: string): Promise<boolean> {
+    try {
+        return (await fs.stat(filePath)).size > 0;
+    } catch {
+        return false;
+    }
+}
+
+async function readPhotosFromDirectory(directory: string, urlPrefix: string, validExtensions: string[], manifest: Record<string, PhotoManifestEntry>): Promise<Photo[]> {
     let files: string[] = [];
 
     try {
@@ -170,15 +213,32 @@ async function readPhotosFromDirectory(directory: string, urlPrefix: string, val
         const order = Number.parseInt(base, 10);
         if (Number.isNaN(order)) continue;
 
-        photos.push({ src: `${urlPrefix}/${file}`, order });
+        const entry = manifest[base];
+        const webpFile = `${base}.webp`;
+        const [thumbExists, depthExists] = await Promise.all([
+            fileExists(path.join(process.cwd(), "public", "photos-thumbs", webpFile)),
+            fileExists(path.join(process.cwd(), "public", directory, `${base}.depth.png`)),
+        ]);
+
+        photos.push({
+            src: `${urlPrefix}/${file}`,
+            thumbSrc: thumbExists ? `/photos-thumbs/${webpFile}` : `${urlPrefix}/${file}`,
+            depthSrc: depthExists ? `${urlPrefix}/${base}.depth.png` : null,
+            width: entry?.fullWidth ?? 1600,
+            height: entry?.fullHeight ?? 1600,
+            thumbWidth: entry?.thumbWidth ?? entry?.fullWidth ?? 1600,
+            thumbHeight: entry?.thumbHeight ?? entry?.fullHeight ?? 1600,
+            order,
+        });
     }
 
     return photos.sort((a, b) => b.order - a.order);
 }
 
 export const getStaticProps: GetStaticProps<PhotoPageProps> = async () => {
-    const optimizedPhotos = await readPhotosFromDirectory("photos-optimized", "/photos-optimized", [".webp"]);
-    const photos = optimizedPhotos.length > 0 ? optimizedPhotos : await readPhotosFromDirectory("photos", "/photos", [".jpg", ".jpeg", ".png"]);
+    const manifest = await readManifest();
+    const optimizedPhotos = await readPhotosFromDirectory("photos-optimized", "/photos-optimized", [".webp"], manifest);
+    const photos = optimizedPhotos.length > 0 ? optimizedPhotos : await readPhotosFromDirectory("photos", "/photos", [".jpg", ".jpeg", ".png"], manifest);
 
     return {
         props: { photos },
@@ -188,9 +248,18 @@ export const getStaticProps: GetStaticProps<PhotoPageProps> = async () => {
 
 export default function PhotoPage({ photos }: PhotoPageProps) {
     const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
+    const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotionSnapshot, () => false);
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
     const thumbnailRefs = useRef(new Map<string, HTMLButtonElement>());
+
+    useEffect(() => {
+        const script = document.createElement("script");
+        script.type = "module";
+        script.src = PARALLAX_MODULE_URL;
+        script.async = true;
+        document.head.appendChild(script);
+    }, []);
 
     const closePhoto = useCallback(() => {
         setSelectedPhoto(null);
@@ -273,7 +342,22 @@ export default function PhotoPage({ photos }: PhotoPageProps) {
                         }}
                         onClick={(event) => openPhoto(photo, event.currentTarget)}
                     >
-                        <Image src={photo.src} width={400} height={400} alt={`Photo ${photo.order}`} sizes="(max-width: 480px) 45vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 200px" priority={i < 6} />
+                        <ParallaxPhoto
+                            src={photo.thumbSrc}
+                            srcDepth={photo.depthSrc ?? undefined}
+                            width={photo.thumbWidth}
+                            height={photo.thumbHeight}
+                            alt={`Photo ${photo.order}`}
+                            loading={i < 6 ? "eager" : "lazy"}
+                            fetchPriority={i < 6 ? "high" : "auto"}
+                            trigger="hover scroll"
+                            idle="none"
+                            style={{
+                                backgroundImage: `url("${photo.thumbSrc}")`,
+                                backgroundSize: "cover",
+                                backgroundPosition: "center",
+                            }}
+                        />
                     </button>
                 ))}
             </Gallery>
@@ -294,8 +378,34 @@ export default function PhotoPage({ photos }: PhotoPageProps) {
                         <button type="button" className="sr-only" onClick={closePhoto}>
                             Close photo
                         </button>
-                        <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} transition={{ duration: 0.2 }} onClick={(event) => event.stopPropagation()}>
-                            <Image src={selectedPhoto.src} width={1000} height={1000} alt={`Photo ${selectedPhoto.order} enlarged`} priority />
+                        <motion.div
+                            className="photo-frame"
+                            initial={{ scale: 0.9 }}
+                            animate={{ scale: 1 }}
+                            exit={{ scale: 0.9 }}
+                            transition={{ duration: 0.2 }}
+                            onClick={(event) => event.stopPropagation()}
+                            style={{
+                                aspectRatio: `${selectedPhoto.width} / ${selectedPhoto.height}`,
+                                width: `min(90vw, calc(90vh * ${selectedPhoto.width} / ${selectedPhoto.height}))`,
+                            }}
+                        >
+                            <ParallaxPhoto
+                                src={selectedPhoto.src}
+                                srcDepth={selectedPhoto.depthSrc ?? undefined}
+                                width={selectedPhoto.width}
+                                height={selectedPhoto.height}
+                                alt={`Photo ${selectedPhoto.order} enlarged`}
+                                loading="eager"
+                                fetchPriority="high"
+                                trigger="hover"
+                                idle={reducedMotion ? "none" : "sway"}
+                                style={{
+                                    backgroundImage: `url("${selectedPhoto.src}")`,
+                                    backgroundSize: "cover",
+                                    backgroundPosition: "center",
+                                }}
+                            />
                         </motion.div>
                     </Modal>
                 )}
