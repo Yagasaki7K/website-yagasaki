@@ -505,6 +505,7 @@ const HomeDetails = styled.div`
                         gap: 5px;
                         cursor: pointer;
                         transition: all 0.3s ease-in-out;
+                        font-family: var(--font-geist-sans);
                         font-weight: bold;
 
                         svg {
