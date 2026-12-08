@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { DefaultSeo } from "next-seo";
+import { ChristmasEffectsProvider } from "@/components/ChristmasEffects";
 import SnowOverlay from "@/components/SnowOverlay";
 import ChatbotLoader from "@/components/ChatbotLoader";
 import getOSAndSendToDiscord from "@/utils/getOSAndSendToDiscord";
@@ -36,8 +37,10 @@ export default function App({ Component, pageProps }: AppProps) {
                     { name: "robots", content: "index, follow" },
                 ]}
             />
-            <Component {...pageProps} />
-            <SnowOverlay />
+            <ChristmasEffectsProvider>
+                <Component {...pageProps} />
+                <SnowOverlay />
+            </ChristmasEffectsProvider>
             <ChatbotLoader />
         </div>
     );

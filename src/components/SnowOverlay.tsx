@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { ChristmasEffectsContext, FORCE_SNOW } from "@/components/ChristmasEffects";
 
 const FLAKES = 280;
 const MIN_SIZE = 1.2;
@@ -10,8 +11,6 @@ const PER_FLAKE_DRIFT = 0.6;
 const OPACITY_MIN = 0.35;
 const OPACITY_MAX = 0.9;
 
-const FORCE_SNOW = process.env.NEXT_PUBLIC_FORCE_SNOW === "true";
-
 type Flake = {
     x: number;
     y: number;
@@ -22,54 +21,28 @@ type Flake = {
 };
 
 export default function SnowOverlay() {
+    const { enabled } = useContext(ChristmasEffectsContext);
+    return enabled ? <SnowCanvas /> : null;
+}
+
+function SnowCanvas() {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const rafRef = useRef<number | null>(null);
     const flakesRef = useRef<Flake[]>([]);
     const lastTsRef = useRef<number>(0);
-    const [enabled, setEnabled] = useState(false);
-    const [isDecember, setIsDecember] = useState(false);
     const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
     useEffect(() => {
-        if (typeof window === "undefined") return;
+        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const updateMotionPreference = () => setPrefersReducedMotion(media.matches);
 
-        const checkMonth = () => {
-            const now = new Date();
-            const month = now.getMonth();
-            const december = month === 11;
-            setIsDecember(december);
-        };
+        updateMotionPreference();
+        media.addEventListener("change", updateMotionPreference);
 
-        checkMonth();
-        const interval = window.setInterval(checkMonth, 1000 * 60 * 60);
-
-        return () => window.clearInterval(interval);
+        return () => media.removeEventListener("change", updateMotionPreference);
     }, []);
 
     useEffect(() => {
-        if (typeof window === "undefined") return;
-
-        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const updateEnabled = () => {
-            const reducedMotion = media.matches;
-            const shouldEnable = FORCE_SNOW || isDecember;
-            setPrefersReducedMotion(reducedMotion);
-            setEnabled(shouldEnable);
-        };
-
-        updateEnabled();
-        media.addEventListener("change", updateEnabled);
-
-        return () => {
-            media.removeEventListener("change", updateEnabled);
-        };
-    }, [isDecember]);
-
-    useEffect(() => {
-        if (!enabled) {
-            return;
-        }
-
         const canvas = canvasRef.current;
         if (!canvas) {
             return;
@@ -166,9 +139,7 @@ export default function SnowOverlay() {
             window.removeEventListener("resize", resize);
             if (rafRef.current) cancelAnimationFrame(rafRef.current);
         };
-    }, [enabled, prefersReducedMotion]);
-
-    if (!enabled) return null;
+    }, [prefersReducedMotion]);
 
     return (
         <div

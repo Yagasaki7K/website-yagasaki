@@ -1,7 +1,8 @@
 import Link from "next/link";
 import styled from "styled-components";
-import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Moon, Snowflake, Sun } from "lucide-react";
+import { useContext, useEffect, useState } from "react";
+import { ChristmasEffectsContext } from "@/components/ChristmasEffects";
 
 const NavigationDetails = styled.nav`
     background: var(--background);
@@ -52,7 +53,8 @@ const NavigationDetails = styled.nav`
         gap: 10px;
     }
 
-    .themeToggle {
+    .themeToggle,
+    .christmasToggle {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -77,6 +79,18 @@ const NavigationDetails = styled.nav`
 
         &:hover .moon {
             transform: rotate(20deg);
+        }
+    }
+
+    .christmasToggle {
+        color: #000;
+
+        [data-theme="dark"] & {
+            color: #fff;
+        }
+
+        &[aria-pressed="true"] {
+            color: rgb(214, 186, 126);
         }
     }
 
@@ -124,6 +138,7 @@ const getDocumentTheme = (): Theme => {
 };
 
 const Navigation = () => {
+    const { available, enabled, toggle } = useContext(ChristmasEffectsContext);
     const [theme, setTheme] = useState<Theme>("light");
 
     useEffect(() => {
@@ -168,6 +183,18 @@ const Navigation = () => {
                 >
                     {theme === "dark" ? <Sun className="sun" aria-hidden="true" /> : <Moon className="moon" aria-hidden="true" />}
                 </button>
+                {available && (
+                    <button
+                        type="button"
+                        className="christmasToggle"
+                        onClick={toggle}
+                        aria-pressed={enabled}
+                        aria-label="Christmas effects"
+                        title={enabled ? "Turn off Christmas effects" : "Turn on Christmas effects"}
+                    >
+                        <Snowflake aria-hidden="true" />
+                    </button>
+                )}
             </div>
         </NavigationDetails>
     );
