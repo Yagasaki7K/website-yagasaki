@@ -23,7 +23,6 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 - **Taekwondo** — journey, belts and championships as a 1st Dan black belt at Campinas Fighters.
 - **Dark / light theme** — persisted in `localStorage`, respects `prefers-color-scheme`, applied before first paint to avoid flashing.
 - **December snow effect** — lightweight canvas snowfall, reduced when `prefers-reduced-motion` is set.
-- **AI assistant (H3L3N4)** — on-device chatbot powered by Chrome's built-in AI, answering only from the site's own content (`llms.txt`).
 - **RSS feed** — available at [`/rss.xml`](https://yagasaki.vercel.app/rss.xml).
 - **Automated dependency updates** — weekly via a reusable GitHub Actions workflow.
 
@@ -60,7 +59,6 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 ├── scripts/
 │   └── renamePhotos.ts         # Renumbers gallery photos sequentially
 ├── src/
-│   ├── botData/                # Chatbot config + avatar
 │   ├── components/             # Navigation, Footer, SnowOverlay, StackIcon…
 │   ├── icons/
 │   ├── media/                  # Self-hosted Geist fonts (woff2)
@@ -74,13 +72,11 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 │   │   ├── _app.tsx
 │   │   └── _document.tsx
 │   ├── proxy.ts                # Cache headers (Next.js 16 proxy)
-│   ├── sdk/                    # H3L3N4 on-device chatbot SDK
 │   ├── styles/                 # globals.css, fonts.css
 │   ├── types/
 │   └── utils/                  # Reading time, date formatting, Redis views…
 ├── getSecurity.ts              # Shai-Hulud 2.0 supply-chain attack detector
 ├── getTime.js                  # Timestamp helper for commit messages
-├── llms.txt                    # Site knowledge base (chatbot context)
 └── package.json
 ```
 
