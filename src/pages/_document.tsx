@@ -40,7 +40,7 @@ export default class MyDocument extends Document {
             <Html lang="pt-br" data-scroll-behavior="smooth">
                 <Head>
                     <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-                    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+                    <link rel="icon" type="image/png" href="https://github.com/yagasaki7k.png" />
                     <meta
                         name="keywords"
                         content="anderson, marlon, himura, yagasaki, 7k, programador, programação, code, código aberto, github, linkedin, twitter, x, tomaz, alves, desenvolvedor, engide,

@@ -146,7 +146,7 @@ export default function PostPage({
                 <meta name="twitter:title" content={frontmatter.title || "Post"} key="twitter:title" />
                 <meta name="twitter:description" content={frontmatter.excerpt || "Descrição indisponível"} key="twitter:description" />
                 <meta name="twitter:image" content={ogImage} key="twitter:image" />
-                <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+                <link rel="icon" type="image/png" href="https://github.com/yagasaki7k.png" />
             </Head>
             <Script
                 src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"

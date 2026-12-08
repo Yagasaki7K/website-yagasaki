@@ -141,6 +141,8 @@ export default function Home() {
                         <StackIcon src="/stack/socket_io.svg" alt="Socket.IO" />
                         <StackIcon src="/stack/cursor-ai.png" alt="Cursor AI" />
                         <StackIcon src="/stack/chatgpt.png" alt="ChatGPT" />
+                        <StackIcon src="/stack/openbot.svg" alt="OpenBot" />
+                        <StackIcon src="/stack/muse.svg" alt="Muse" />
                         <StackIcon src="/stack/discord.jpg" alt="Discord Webhook" />
                     </div>
                 </div>
