@@ -14,24 +14,24 @@
         "clean": "rm -rf node_modules && bun install"
     },
     "dependencies": {
-        "feed": "^5.2.1",
-        "framer-motion": "^12.43.0",
+        "feed": "^6.0.0",
+        "framer-motion": "^15.0.1",
         "gray-matter": "^4.0.3",
         "lucide-react": "^1.88.0",
-        "marked": "^16.4.2",
-        "next": "^16.5.0",
-        "next-seo": "^6.8.0",
+        "marked": "^18.4.0",
+        "next": "^16.5.1",
+        "next-seo": "^7.3.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "styled-components": "^6.7.0"
     },
     "devDependencies": {
-        "@types/node": "^20.19.43",
+        "@types/node": "^26.6.11",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
-        "eslint-config-next": "^16.5.0",
+        "eslint-config-next": "^16.5.1",
         "img-auto-parallax-build": "^0.3.2",
         "sharp": "^0.35.6",
-        "typescript": "^5.9.3"
+        "typescript": "^7.0.2"
     }
 }
