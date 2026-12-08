@@ -82,18 +82,6 @@ const NavigationDetails = styled.nav`
         }
     }
 
-    .christmasToggle {
-        color: #000;
-
-        [data-theme="dark"] & {
-            color: #fff;
-        }
-
-        &[aria-pressed="true"] {
-            color: rgb(214, 186, 126);
-        }
-    }
-
     a {
         text-decoration: none;
         transition: all 0.3s ease-in-out;
@@ -192,7 +180,10 @@ const Navigation = () => {
                         aria-label="Christmas effects"
                         title={enabled ? "Turn off Christmas effects" : "Turn on Christmas effects"}
                     >
-                        <Snowflake aria-hidden="true" />
+                        <Snowflake
+                            aria-hidden="true"
+                            style={{ color: enabled ? "rgb(214, 186, 126)" : theme === "dark" ? "#fff" : "#000" }}
+                        />
                     </button>
                 )}
             </div>

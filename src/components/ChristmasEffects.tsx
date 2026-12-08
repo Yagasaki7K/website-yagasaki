@@ -10,7 +10,7 @@ export const ChristmasEffectsContext = createContext({
 
 export function ChristmasEffectsProvider({ children }: { children: ReactNode }) {
     const [available, setAvailable] = useState(false);
-    const [enabled, setEnabled] = useState(false);
+    const [enabled, setEnabled] = useState(true);
 
     useEffect(() => {
         const checkSeason = () => {
