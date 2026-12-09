@@ -40,6 +40,12 @@ const AboutDetails = styled.div`
         margin: 1rem 0;
     }
 
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
     h1 {
         font-size: 1.2rem;
     }
@@ -94,12 +100,11 @@ const AboutDetails = styled.div`
 
     a {
         color: var(--black);
-        text-decoration: none;
+        text-decoration: underline;
         transition: all 0.3s ease-in-out;
 
         &:hover {
             color: var(--gray);
-            text-decoration: underline;
         }
     }
 
@@ -156,9 +161,12 @@ const AboutDetails = styled.div`
 
     .description {
         margin-top: 1rem;
-        font-size: 1rem;
+        font-size: 0.9rem;
         line-height: 1.6;
-        color: var(--gray);
+        margin-left: 1.25rem;
+        border-left: 2px solid var(--gray);
+        padding-left: 1rem;
+        color: var(--black);
 
         @media (max-width: 1024px) {
             font-size: 0.95rem;
@@ -244,16 +252,16 @@ export default function AboutPage() {
                             <strong>Languages:</strong> Javascript / Typescript & Python
                         </p>
                         <p>
-                            <strong>Frontend:</strong> Next.js, Vite & React.js
+                            <strong>Frontend:</strong> Next.js, Vite, React.js, React Native, Tailwind CSS, Styled Components, SASS & jQuery
                         </p>
                         <p>
-                            <strong>Backend:</strong> Node.js, Bun.js, Express, Fastify, Elysia.js, Go Lang & Nest.js
+                            <strong>Backend:</strong> Node.js, Bun.js, Express, Fastify, Elysia.js, Go Lang, Nest.js, .NET & PHP
                         </p>
                         <p>
-                            <strong>Database:</strong> Prisma, Hasura, Firebase, Supabase, MySQL, PostgreSQL & SQLite
+                            <strong>Database:</strong> Prisma, Hasura, Firebase, Supabase, MySQL, PostgreSQL, SQLite & SQL
                         </p>
                         <p>
-                            <strong>Architecture & Engineering:</strong> REST APIs, System Design, Clean Architecture, DDD, Technical Documentation & ETL Pipelines</p>
+                            <strong>Architecture & Engineering:</strong> REST APIs, API Design, Backend Development, System Design, Clean Architecture, DDD, Technical Documentation & ETL Pipelines</p>
                         <p>
                             <strong>Testing:</strong> Node:test, Bun:test, Storybook & Jest
                         </p>
@@ -267,7 +275,7 @@ export default function AboutPage() {
                             <strong>Design:</strong> Figma, Adobe XD, Photoshop & UX/UI
                         </p>
                         <p>
-                            <strong>Other:</strong> Git, Serverless, Google Cloud, Docusaurus, etc...
+                            <strong>Other:</strong> Git, Serverless, Google Cloud, Docusaurus, Stripe, OpenAI, Webhooks, Google Analytics, etc...
                         </p>
                     </div>
 
@@ -282,19 +290,17 @@ export default function AboutPage() {
                         </p>
 
                         <h3 className="titleJob">
-                            <strong>Software Engineer, Coach, Teacher & Administrative Coordinator</strong> @ Campinas Fighters | Jan 2024 - Actually
+                            <strong>Software Engineer</strong> @ Campinas Fighters | Aug 2026 - Present
                         </h3>
+                        <ul>
                         <li>
-                            Software Engineer – responsible for the team's projects and applications, including athlete registration systems, social campaign dashboards, prize draw systems, and student management systems; also responsible for website development in compliance with the Municipal Government's standards for transparency portals. Since February 2024.
+                                Software Engineer – responsible for the team's projects and applications, including athlete registration systems, social campaign dashboards, prize draw systems, and student management systems; also responsible for website development in compliance with the Municipal Government's standards for transparency portals.
                         </li>
                         <li>
-                            Affiliated with FETESP (São Paulo State Taekwondo Federation); re-certified as a black belt and official coach for Campinas Fighters as of July 2026 (https://www.instagram.com/p/DavBGwplVFE).
+                                I already developed projects for the team before this role became a paid position; the Software Engineer role officially started in August 2026.
                         </li>
                         <li>
-                            Coach - teaching Taekwondo classes and assisting with social initiatives such as the "Projeto Escola" (School Project). Since July 2026 (FETESP).
-                        </li>
-                        <li>
-                            Designer – Responsible for creating flyers, leaflets, and competition team uniforms (https://be.net/yagasaki). Since February 2024.
+                                Designer – responsible for creating flyers, leaflets, and competition team uniforms (https://be.net/yagasaki). Since February 2024.
                         </li>
                         <li>
                             Administrative Coordinator - by Campinas Fighters under the "Projeto Escola" initiative, responsible for financial reporting and other administrative functions for the team. Since August 2026.
@@ -305,10 +311,46 @@ export default function AboutPage() {
                         <li>
                             Using Next.js, Javascript, Typescript, Firebase, Tailwind and Discord Webhook.
                         </li>
+                        </ul>
 
                         <h3 className="titleJob">
-                            <strong>Software Engineer</strong> @ R2A Cobrança Pecuária | Dec 2025 - Mar 2026
+                            <strong>High-Performance Coach</strong> @ Campinas Fighters | Jan 2024 - Present
                         </h3>
+                        <ul>
+                            <li>
+                                As a coach for Campinas Fighters, I was responsible for managing the athletes and personnel, as well as providing guidance to parents and guardians regarding the sport.
+                            </li>
+                            <li>
+                                As a black belt, in addition to ensuring a high technical standard, I was responsible for the athletes' physical and psychological well-being before, during, and after national events and championships.
+                            </li>
+                            <li>
+                                Affiliated with FETESP (São Paulo State Taekwondo Federation); re-certified as a black belt and official coach for Campinas Fighters as of July 2026 (https://www.instagram.com/p/DavBGwplVFE).
+                            </li>
+                            <li>
+                                Coach - teaching Taekwondo classes and assisting with social initiatives such as the "Projeto Escola" (School Project). Since July 2026 (FETESP).
+                            </li>
+                        </ul>
+
+                        <h3 className="titleJob">
+                            <strong>Founder</strong> @ Kalify Inc | Dec 2018 - Present
+                        </h3>
+                        <ul>
+                            <li>
+                                Community manager – responsible for the developer community and its open-source projects, bringing developers together to learn, share knowledge and clear doubts.
+                            </li>
+                            <li>
+                                Kalify Inc is a Brazilian open-source community (Discord and WhatsApp) with collaborative projects such as FindYourPet, Web Essentials and Steamfolio, offering mentorship and Scrum-based squads for developers from beginner to experienced.
+                            </li>
+                        </ul>
+
+                        <h3 className="titleJob">
+                            <strong>Software Engineer</strong> @ MeuBoi | Dec 2025 - Mar 2026
+                        </h3>
+
+                        <ul>
+                            <li>
+                                MeuBoi is a separate company created by R2A Cobrança Pecuária (its parent company).
+                            </li>
 
                         <li>
                             Led the end-to-end development of MeuBoi, a livestock management platform centralizing cattle registration, genealogy tracking, financial operations, and herd management workflows.
@@ -329,25 +371,32 @@ export default function AboutPage() {
                         <li>
                             Coordinated feature delivery, technical planning, and development workflows using Scrum methodologies and GitHub Projects, ensuring predictable execution of business-critical features.
                         </li>
+                        </ul>
 
                         <p className="description">
                             Go • TypeScript • Next.js • Supabase • PostgreSQL • Python • PWA • Swagger • Docusaurus • Discord Webhooks
                         </p>
 
                         <h3 className="titleJob">
-                            <strong>High-Performance Coach</strong> @ Campinas Fighters | Jan 2024 - Actually
+                            <strong>Co-Founder</strong> @ ByteOne Group | Aug 2024 - Nov 2025
                         </h3>
+                        <ul>
                         <li>
-                            As a coach for Campinas Fighters, I was responsible for managing the athletes and personnel, as well as providing guidance to parents and guardians regarding the sport.
+                                Developed Sintonia SP, the official GTA RP city of ByteOne Group on FiveM, as a Lua server: a Brazilian Portuguese role-playing server set in São Paulo where players create a character, work, buy houses, cars and businesses, and join the police or factions.
                         </li>
                         <li>
-                            As a black belt, in addition to ensuring a high technical standard, I was responsible for the athletes' physical and psychological well-being before, during, and after national events and championships.
+                                The city features a balanced economy, a custom map, more than 200 São Paulo-inspired vehicles, custom clothing, a realistic in-game phone, daily rewards, anti-cheat and capacity for up to 2048 players.
                         </li>
+                            <li>
+                                Public showcase at <a href="https://sintoniasp.vercel.app" target="_blank" rel="noopener noreferrer">official website</a> with the full rulebook.
+                            </li>
+                        </ul>
 
                         <h3 className="titleJob">
                             <strong>Software Engineer</strong> @ Astriia | Sep 2024 - May 2025
                         </h3>
 
+                        <ul>
                         <li>
                             Designed and developed AI-powered customer interaction workflows integrating OpenAI and WhatsApp Business APIs, delivering personalized experiences at scale.
                         </li>
@@ -357,12 +406,13 @@ export default function AboutPage() {
                         </li>
 
                         <li>
-                            Implemented Stripe-based payment flows that increased annual subscription conversions by 28% and contributed to a 35% reduction in execution time of core internal processes.
+                                Implemented Stripe-based payment flows for annual subscription management, reducing the execution time of core internal processes.
                         </li>
 
                         <li>
-                            Developed customer feedback and analytics systems that improved user satisfaction by 40% while providing actionable business insights.
+                                Developed customer feedback and analytics systems that provided actionable business insights.
                         </li>
+                        </ul>
 
                         <p className="description">
                             Node.js • Express • Next.js • OpenAI API • WhatsApp Business API • Stripe • Python • Discord Webhooks • Facebook Business API
@@ -371,6 +421,7 @@ export default function AboutPage() {
                         <h3 className="titleJob">
                             <strong>Software Engineer</strong> @ WhatsUpper | Aug 2023 - Dec 2023
                         </h3>
+                        <ul>
                         <li>
                             Specialized in developing and integrating intelligent automation solutions for the WhatsApp Business API, enhancing
                             customer communication workflows.
@@ -383,11 +434,13 @@ export default function AboutPage() {
                             Collaborated with cross-functional teams to design and implement custom features, focusing on improving user engagement
                             and retention through the WhatsApp channel.
                         </li>
+                        </ul>
                         <p className="description">Using Rocket.chat, Firebase, Next.js, WhatsApp API, Facebook Business API, Twilio and Firebase</p>
 
                         <h3 className="titleJob">
                             <strong>Software Engineer</strong> @ Stone | Oct 2022 - Jul 2023
                         </h3>
+                        <ul>
                         <li>
                             Optimized DialogFlow routines and integrated them with Rocket.Chat, improving chatbot response speed by over 50% and
                             increasing customer retention.
@@ -400,28 +453,28 @@ export default function AboutPage() {
                             Authored comprehensive documentation for system architectures and internal processes, ensuring scalability and simplifying
                             future maintenance.
                         </li>
+                        </ul>
                         <p className="description">
                             Using Rocket.chat, Hasura, Next.js, WhatsApp API, Facebook Business API, Twilio, Firebase, DialogFlow and Google Cloud
                             Plataform
                         </p>
 
                         <h3 className="titleJob">
-                            <strong>High-Performance Athlete</strong> @ Cenário Capital | Feb 2021 - Feb 2024
+                            <strong>High-Performance Athlete</strong> @ Campinas Fighters | Feb 2021 - Feb 2024
                         </h3>
+                        <ul>
                         <li>
                             The Campinas Fighters Sports Training Association (Associação Campineira de Formação ao Esporte) is a Civil Society Organization (CSO) founded on October 15, 2021, and based in the city of Campinas, in the interior of São Paulo state. Its objective is to promote the practice of Taekwondo as a tool for transforming lives—particularly those of socially vulnerable youth—in accordance with its bylaws. (See more in https://campinasfighters.org.br/)
                         </li>
                         <li>
                             As an athlete with Campinas Fighters, I secured several titles during my career—albeit a late-starting one—including Taekwondo Copa América Champion (2022), two-time São Paulo State Champion (2023), and São Roque International Champion (2023). I officially became a black belt with the team in December 2023 and a coach in January 2024.
                         </li>
+                        </ul>
 
                         <h3 className="titleJob">
-                            <strong>Systems Development Analyst Mid</strong> @ Cenário Capital | Oct 2020 - Sep 2021
+                            <strong>Systems Development Analyst Mid</strong> @ Cenário Capital | Apr 2021 - Sep 2021
                         </h3>
-                        <li>
-                            Developed and maintained critical financial systems, contributing to data analysis and process automation to support
-                            investment strategies.
-                        </li>
+                        <ul>
                         <li>
                             Collaborated with analysts and stakeholders to gather requirements and translate them into functional software solutions,
                             improving operational efficiency through web quiz.
@@ -430,25 +483,45 @@ export default function AboutPage() {
                             Progressed from a Junior to a Mid-level role by demonstrating strong technical skills in system design, database
                             management, and backend development.
                         </li>
+                        </ul>
                         <p className="description">Using jQuery, HTML, CSS, Javascript, React, HTML for Email Marketing and Next.js</p>
 
                         <h3 className="titleJob">
-                            <strong>Front-end Engineer / Jr. Marketing</strong> @ Marry Perry | Feb 2020 - Sep 2020
+                            <strong>Systems Development Analyst Jr</strong> @ Cenário Capital | Oct 2020 - Apr 2021
                         </h3>
+                        <ul>
+                            <li>
+                                Developed and maintained critical financial systems, contributing to data analysis and process automation to support
+                                investment strategies.
+                            </li>
+                        </ul>
+
+                        <h3 className="titleJob">
+                            <strong>Front-end Developer</strong> @ Marry Perry | Apr 2020 - Sep 2020
+                        </h3>
+                        <ul>
                         <li>
                             Developed and enhanced the user interface (UI) of the e-commerce platform, focusing on creating a responsive and intuitive
                             shopping experience.
                         </li>
                         <li>Implemented front-end features and optimizations that contributed to improved user engagement and conversion rates.</li>
+                        </ul>
+                        <p className="description">Using HTML, CSS, Javascript, Node.js, Express, MySQL and Python.</p>
+
+                        <h3 className="titleJob">
+                            <strong>Junior Marketing Assistant</strong> @ Marry Perry | Feb 2020 - Apr 2020
+                        </h3>
+                        <ul>
                         <li>
                             Assisted the marketing team with technical tasks, including landing page creation, email template coding, tracking
                             analytics and afiliates system.
                         </li>
-                        <p className="description">Using HTML, CSS, Javascript, Node.js, Express, MySQL and Python.</p>
+                        </ul>
 
                         <h3 className="titleJob">
                             <strong>Soldier</strong> @ Brazilian Army | Mar 2016 - Apr 2017
                         </h3>
+                        <ul>
                         <li>
                             Developed strong discipline, resilience, and the ability to perform effectively in high-pressure, structured environments.
                         </li>
@@ -460,6 +533,7 @@ export default function AboutPage() {
                             Demonstrated a high degree of responsibility and commitment while managing assigned communication equipment and executing
                             duties with precision.
                         </li>
+                        </ul>
                     </div>
 
                     <div id="awards">
@@ -597,8 +671,8 @@ export default function AboutPage() {
                         </p>
 
                         <p className="certificate">
-                            <strong className="text-gray-50">Introduction and Complete Course in Computer Science </strong>
-                            by Harvard - March 2022
+                            <strong className="text-gray-50">Introduction and Complete Course in Computer Science (CS50x) </strong>
+                            by Harvard - October 2019 - March 2020
                         </p>
 
                         <p className="certificate">
