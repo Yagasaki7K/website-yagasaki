@@ -540,6 +540,10 @@ export default function AboutPage() {
                         <h2 className="subTitle">Certificates</h2>
 
                         <p className="certificate">
+                            <strong className="text-gray-50">Prompt Engineer</strong> by Rocketseat - Dec 2026
+                        </p>
+
+                        <p className="certificate">
                             <strong className="text-gray-50">Introduction to automation with n8n</strong> by Rocketseat - May 2026
                         </p>
 
