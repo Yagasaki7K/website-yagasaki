@@ -7,7 +7,7 @@ import calculateReadingTime from "@/utils/calculateReadingTime";
 import { parseArticle } from "@/utils/frontmatter";
 import toPlainText from "@/utils/toPlainText";
 import formatDate from "@/utils/formatDate";
-import { NextSeo } from "next-seo";
+import { generateNextSeo } from "next-seo/pages";
 import Head from "next/head";
 import Script from "next/script";
 import Footer from "@/components/Footer";
@@ -100,38 +100,38 @@ export default function PostPage({
 
     return (
         <>
-            <NextSeo
-                title={frontmatter.title || "Post"}
-                description={frontmatter.excerpt || "Descrição indisponível"}
-                canonical={canonicalUrl}
-                openGraph={{
-                    url: canonicalUrl,
-                    title: frontmatter.title || "Post",
-                    description: frontmatter.excerpt || "Descrição indisponível",
-                    images: [
-                        {
-                            url: ogImage,
-                            width: 1200,
-                            height: 630,
-                            alt: frontmatter.title || "Imagem",
-                            type: "image/jpeg",
-                        },
-                    ],
-                    siteName: "Anderson Marlon",
-                    type: "article",
-                }}
-                twitter={{
-                    handle: "@yagasaki7k",
-                    site: "@yagasaki7k",
-                    cardType: "summary_large_image",
-                }}
-                additionalMetaTags={[
-                    { property: "twitter:title", content: frontmatter.title || "Post" },
-                    { property: "twitter:description", content: frontmatter.excerpt || "Descrição indisponível" },
-                    { property: "twitter:image", content: ogImage },
-                    { property: "twitter:url", content: canonicalUrl },
-                ]}
-            />
+            <Head>{generateNextSeo({
+                title: frontmatter.title || "Post",
+                description: frontmatter.excerpt || "Descrição indisponível",
+                canonical: canonicalUrl,
+                openGraph: {
+                                    url: canonicalUrl,
+                                    title: frontmatter.title || "Post",
+                                    description: frontmatter.excerpt || "Descrição indisponível",
+                                    images: [
+                                        {
+                                            url: ogImage,
+                                            width: 1200,
+                                            height: 630,
+                                            alt: frontmatter.title || "Imagem",
+                                            type: "image/jpeg",
+                                        },
+                                    ],
+                                    siteName: "Anderson Marlon",
+                                    type: "article",
+                                },
+                twitter: {
+                                    handle: "@yagasaki7k",
+                                    site: "@yagasaki7k",
+                                    cardType: "summary_large_image",
+                                },
+                additionalMetaTags: [
+                                    { property: "twitter:title", content: frontmatter.title || "Post" },
+                                    { property: "twitter:description", content: frontmatter.excerpt || "Descrição indisponível" },
+                                    { property: "twitter:image", content: ogImage },
+                                    { property: "twitter:url", content: canonicalUrl },
+                                ]
+            })}</Head>
 
             <Head>
                 <title>{frontmatter.title || "Anderson Marlon"}</title>

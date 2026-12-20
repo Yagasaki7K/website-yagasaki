@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
-import { NextSeo } from "next-seo";
+import { generateNextSeo } from "next-seo/pages";
+import Head from "next/head";
 import Link from "next/link";
 import styled from "styled-components";
 
@@ -214,20 +215,20 @@ const AboutDetails = styled.div`
 export default function AboutPage() {
     return (
         <>
-            <NextSeo
-                title="About Me"
-                description="About Anderson Marlon, software engineer building business platforms, operational systems and AI-powered products."
-                canonical="https://yagasaki.vercel.app/about"
-                openGraph={{
-                    url: "https://yagasaki.vercel.app/about",
-                    title: "About Me - Anderson Marlon",
-                    description: "About Anderson Marlon, software engineer building business platforms, operational systems and AI-powered products.",
-                    images: [{ url: "https://yagasaki.vercel.app/og-image.jpg", width: 1200, height: 630, alt: "About Me - Anderson Marlon", type: "image/jpeg" }],
-                    siteName: "Anderson Marlon",
-                    type: "website",
-                }}
-                twitter={{ handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }}
-            />
+            <Head>{generateNextSeo({
+                title: "About Me",
+                description: "About Anderson Marlon, software engineer building business platforms, operational systems and AI-powered products.",
+                canonical: "https://yagasaki.vercel.app/about",
+                openGraph: {
+                                    url: "https://yagasaki.vercel.app/about",
+                                    title: "About Me - Anderson Marlon",
+                                    description: "About Anderson Marlon, software engineer building business platforms, operational systems and AI-powered products.",
+                                    images: [{ url: "https://yagasaki.vercel.app/og-image.jpg", width: 1200, height: 630, alt: "About Me - Anderson Marlon", type: "image/jpeg" }],
+                                    siteName: "Anderson Marlon",
+                                    type: "website",
+                                },
+                twitter: { handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }
+            })}</Head>
             <Navigation />
             <AboutDetails>
                 <article>

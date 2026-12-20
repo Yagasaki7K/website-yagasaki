@@ -1,7 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from "react";
-import { NextSeo } from "next-seo";
+import { generateNextSeo } from "next-seo/pages";
+import Head from "next/head";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "framer-motion";
 import type { GetStaticProps } from "next";
@@ -313,20 +314,20 @@ export default function PhotoPage({ photos }: PhotoPageProps) {
 
     return (
         <>
-            <NextSeo
-                title="Gallery"
-                description="Photo gallery by Anderson Marlon."
-                canonical={`${SITE_URL}/photos`}
-                openGraph={{
-                    url: `${SITE_URL}/photos`,
-                    title: "Gallery - Anderson Marlon",
-                    description: "Photo gallery by Anderson Marlon.",
-                    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "Gallery - Anderson Marlon", type: "image/jpeg" }],
-                    siteName: "Anderson Marlon",
-                    type: "website",
-                }}
-                twitter={{ handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }}
-            />
+            <Head>{generateNextSeo({
+                title: "Gallery",
+                description: "Photo gallery by Anderson Marlon.",
+                canonical: `${SITE_URL}/photos`,
+                openGraph: {
+                                    url: `${SITE_URL}/photos`,
+                                    title: "Gallery - Anderson Marlon",
+                                    description: "Photo gallery by Anderson Marlon.",
+                                    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "Gallery - Anderson Marlon", type: "image/jpeg" }],
+                                    siteName: "Anderson Marlon",
+                                    type: "website",
+                                },
+                twitter: { handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }
+            })}</Head>
 
             <Navigation />
 

@@ -5,7 +5,8 @@ import { parseArticle } from "@/utils/frontmatter";
 import toPlainText from "@/utils/toPlainText";
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { NextSeo } from "next-seo";
+import { generateNextSeo } from "next-seo/pages";
+import Head from "next/head";
 import Footer from "@/components/Footer";
 import HomeDetails from "@/components/HomeDetails";
 import formatDate from "@/utils/formatDate";
@@ -125,20 +126,20 @@ export default function Search({ posts }: { posts: PostProps[] }) {
 
     return (
         <>
-            <NextSeo
-                title="Blog"
-                description="Artigos sobre engenharia de software, IA, segurança e projetos de Anderson Marlon."
-                canonical={`${SITE_URL}/blog`}
-                openGraph={{
-                    url: `${SITE_URL}/blog`,
-                    title: "Blog - Anderson Marlon",
-                    description: "Artigos sobre engenharia de software, IA, segurança e projetos de Anderson Marlon.",
-                    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "Blog - Anderson Marlon", type: "image/jpeg" }],
-                    siteName: "Anderson Marlon",
-                    type: "website",
-                }}
-                twitter={{ handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }}
-            />
+            <Head>{generateNextSeo({
+                title: "Blog",
+                description: "Artigos sobre engenharia de software, IA, segurança e projetos de Anderson Marlon.",
+                canonical: `${SITE_URL}/blog`,
+                openGraph: {
+                                    url: `${SITE_URL}/blog`,
+                                    title: "Blog - Anderson Marlon",
+                                    description: "Artigos sobre engenharia de software, IA, segurança e projetos de Anderson Marlon.",
+                                    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "Blog - Anderson Marlon", type: "image/jpeg" }],
+                                    siteName: "Anderson Marlon",
+                                    type: "website",
+                                },
+                twitter: { handle: "@yagasaki7k", site: "@yagasaki7k", cardType: "summary_large_image" }
+            })}</Head>
 
             <Navigation />
             <HomeDetails>
