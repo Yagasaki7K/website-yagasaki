@@ -157,7 +157,11 @@ export default function Home() {
                             <div className="title">
                                 <h1>Campinas Fighters</h1>
 
-                                <div className="share"></div>
+                                <div className="share">
+                                    <Link href="https://campinasfighters.org.br" target="_blank" rel="noopener noreferrer">
+                                        <Globe />
+                                    </Link>
+                                </div>
                             </div>
 
                             <div className="description">
