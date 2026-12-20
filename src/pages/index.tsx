@@ -199,10 +199,15 @@ export default function Home() {
 
                             <div className="stacks">
                                 <StackIcon src="/stack/typescript.svg" alt="TypeScript" />
+                                <StackIcon src="/stack/react.svg" alt="React" />
+                                <StackIcon src="/stack/next-light.png" alt="Next.js" />
+                                <StackIcon src="/stack/vite.png" alt="Vite" />
                                 <StackIcon src="/stack/bun.svg" alt="Bun" />
                                 <StackIcon src="/stack/go.png" alt="Go Lang" />
-                                <StackIcon src="/stack/next-light.png" alt="Next.js" />
+                                <StackIcon src="/stack/python.svg" alt="Python" />
                                 <StackIcon src="/stack/supabase.webp" alt="Supabase" />
+                                <StackIcon src="/stack/swagger.png" alt="Swagger" />
+                                <StackIcon src="/stack/discord.jpg" alt="Discord Webhook" />
                             </div>
                         </div>
                     </div>
@@ -266,7 +271,10 @@ export default function Home() {
                                 <StackIcon src="/stack/react.svg" alt="React" />
                                 <StackIcon src="/stack/next-light.png" alt="Next.js" />
                                 <StackIcon src="/stack/vite.png" alt="Vite" />
+                                <StackIcon src="/stack/bun.svg" alt="Bun" />
+                                <StackIcon src="/stack/go.png" alt="Go Lang" />
                                 <StackIcon src="/stack/python.svg" alt="Python" />
+                                <StackIcon src="/stack/supabase.webp" alt="Supabase" />
                                 <StackIcon src="/stack/swagger.png" alt="Swagger" />
                                 <StackIcon src="/stack/discord.jpg" alt="Discord Webhook" />
                             </div>
