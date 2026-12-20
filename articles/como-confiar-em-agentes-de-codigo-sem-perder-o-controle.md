@@ -3,7 +3,7 @@ title: Como confiar em agentes de código sem perder o controle
 excerpt: 'O problema de usar agentes de IA para programar não é gerar código, é confiar no resultado. Neste artigo, separo por assuntos as principais lições do workshop de Lauren Tan: verificação, mapa de funcionalidades, skills, evals, restrições no CI e a ordem certa para escalar.'
 image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&q=80&auto=format&fit=crop"
 tags: ["IA", "Agentes", "Produtividade"]
-date: "2026-12-20"
+date: "2026-12-20T04:22:20-03:00"
 ---
 
 ![Código em uma tela escura, foto do Unsplash](https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&q=80&auto=format&fit=crop)
@@ -18,7 +18,7 @@ Lauren compara o trabalho com agentes à gestão de um time. Um gestor que não 
 
 A saída não é pular direto para dezenas de agentes autônomos. É subir a curva em ordem: primeiro um agente bem verificado, depois processos reutilizáveis, depois restrições fortes no código e só no fim escala e automação de merge. Quem inverte a ordem só multiplica o retrabalho.
 
-**Dica prática:** antes de aumentar a quantidade de agentes, aumente a qualidade da verificação de um agente só.
+Antes de aumentar a quantidade de agentes, aumente a qualidade da verificação de um agente só.
 
 ## Verificação: a habilidade mais importante
 
@@ -34,7 +34,7 @@ Na prática, isso significa dar ao agente acesso a ferramentas reais de verifica
 
 Sem isso, quem verifica é você. E se você é o verificador manual de todos os agentes, não há paralelismo que resolva.
 
-**Dica prática:** crie uma skill de verificação do seu projeto, um procedimento reproduzível que ensina o agente a subir o produto, executar o fluxo afetado e capturar a evidência de que funcionou.
+Crie uma skill de verificação do seu projeto, um procedimento reproduzível que ensina o agente a subir o produto, executar o fluxo afetado e capturar a evidência de que funcionou.
 
 ## Mapa de funcionalidades: ensine onde as coisas estão
 
@@ -49,7 +49,7 @@ A solução apresentada é um **mapa de funcionalidades**: um arquivo que liga o
 
 Com esse mapa, até um relato de bug fraco, como um screenshot com um ponto de interrogação, vira uma tarefa executável.
 
-**Dica prática:** comece o mapa pelas telas que mais recebem bug e mantenha o arquivo atualizado junto com o código. Mapa desatualizado ensina o agente a errar com confiança.
+Comece o mapa pelas telas que mais recebem bug e mantenha o arquivo atualizado junto com o código. Mapa desatualizado ensina o agente a errar com confiança.
 
 ## Skills: transforme cada falha em processo
 
@@ -77,7 +77,7 @@ O processo descrito é objetivo:
 
 Isso evita o erro clássico de ajustar uma instrução, achar que melhorou e só descobrir semanas depois que o comportamento piorou em outro modelo.
 
-**Dica prática:** toda mudança em skill importante deveria passar por um eval simples antes de virar padrão do time.
+Toda mudança em skill importante deveria passar por um eval simples antes de virar padrão do time.
 
 ## Restrições fortes: regra que o CI cobra
 
@@ -90,7 +90,7 @@ A lógica é tirar a regra da prosa e colocar na máquina:
 - Padrão que o agente copia errado vira proibição explícita com falha no build.
 - Comentário de review que você escreve toda semana é sinal de uma automação que ainda não existe.
 
-**Dica prática:** na próxima vez que você comentar a mesma coisa num pull request, pergunte como aquilo vira lint, teste ou falha de CI.
+Na próxima vez que você comentar a mesma coisa num pull request, pergunte como aquilo vira lint, teste ou falha de CI.
 
 ## Arquitetura: o caminho mais curto precisa ser o certo
 
@@ -98,7 +98,7 @@ Agentes tendem a copiar os padrões existentes e a pegar o caminho mais rápido.
 
 Isso também explica o alerta sobre projetos criados só no impulso, sem guardrails. Sem restrições, cada tarefa é resolvida do jeito mais conveniente no momento, e a base vira uma arquitetura orgânica, difícil de manter para humanos e para agentes.
 
-**Dica prática:** se o agente sempre escolhe o atalho errado, o problema pode estar no desenho do projeto, não no prompt.
+Se o agente sempre escolhe o atalho errado, o problema pode estar no desenho do projeto, não no prompt.
 
 ## Escalar por último: nuvem e merge automático
 
