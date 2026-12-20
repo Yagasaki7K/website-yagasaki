@@ -57,7 +57,7 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 ├── rss/
 │   └── route.ts                # RSS route handler
 ├── scripts/
-│   └── renamePhotos.ts         # Renumbers gallery photos sequentially
+│   └── processPhotos.ts        # Renames new photos, optimizes, thumbs and depth maps
 ├── src/
 │   ├── components/             # Navigation, Footer, SnowOverlay, StackIcon…
 │   ├── icons/
@@ -115,10 +115,11 @@ bun run start
 | Script                | What it does                                                                                                                                     |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `bun run lint`        | Runs ESLint over the project                                                                                                                     |
+| `bun run photos`      | Photo pipeline: renames new photos in `public/photos`, regenerates optimized images, thumbs, manifest and parallax depth maps |
 | `bun run clean`       | Removes `node_modules` and reinstalls                                                                                                            |
 | `bun run next:update` | Upgrades Next.js, React, React DOM and `eslint-config-next` to latest                                                                            |
 | `bun run vercel`      | Production build (same as `bun run build`)                                                                                                       |
-| `bun run commit`      | Interactive helper: pulls, updates deps, runs the security check, renames new photos, builds, then commits with a timestamped message and pushes |
+| `bun run commit`      | Interactive helper: pulls, updates deps, runs the security check, processes new photos (rename, optimize, thumbs, depth maps), builds, then commits with a timestamped message and pushes |
 
 ## Writing an Article
 
