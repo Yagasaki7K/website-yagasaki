@@ -169,7 +169,6 @@ export default function Home() {
                             </div>
 
                             <div className="stacks">
-                                <StackIcon src="/stack/js.svg" alt="Javascript" />
                                 <StackIcon src="/stack/typescript.svg" alt="TypeScript" />
                                 <StackIcon src="/stack/react.svg" alt="React" />
                                 <StackIcon src="/stack/next-light.png" alt="Next.js" />
@@ -236,7 +235,6 @@ export default function Home() {
                             </div>
 
                             <div className="stacks">
-                                <StackIcon src="/stack/js.svg" alt="Javascript" />
                                 <StackIcon src="/stack/typescript.svg" alt="TypeScript" />
                                 <StackIcon src="/stack/react.svg" alt="React" />
                                 <StackIcon src="/stack/next-light.png" alt="Next.js" />
