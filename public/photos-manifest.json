@@ -748,5 +748,71 @@
     "fullHeight": 864,
     "thumbWidth": 800,
     "thumbHeight": 600
+  },
+  "126": {
+    "fullWidth": 542,
+    "fullHeight": 962,
+    "thumbWidth": 451,
+    "thumbHeight": 800
+  },
+  "127": {
+    "fullWidth": 542,
+    "fullHeight": 962,
+    "thumbWidth": 451,
+    "thumbHeight": 800
+  },
+  "128": {
+    "fullWidth": 433,
+    "fullHeight": 962,
+    "thumbWidth": 360,
+    "thumbHeight": 800
+  },
+  "129": {
+    "fullWidth": 960,
+    "fullHeight": 1280,
+    "thumbWidth": 600,
+    "thumbHeight": 800
+  },
+  "130": {
+    "fullWidth": 960,
+    "fullHeight": 1280,
+    "thumbWidth": 600,
+    "thumbHeight": 800
+  },
+  "131": {
+    "fullWidth": 542,
+    "fullHeight": 962,
+    "thumbWidth": 451,
+    "thumbHeight": 800
+  },
+  "132": {
+    "fullWidth": 542,
+    "fullHeight": 962,
+    "thumbWidth": 451,
+    "thumbHeight": 800
+  },
+  "133": {
+    "fullWidth": 542,
+    "fullHeight": 962,
+    "thumbWidth": 451,
+    "thumbHeight": 800
+  },
+  "134": {
+    "fullWidth": 554,
+    "fullHeight": 962,
+    "thumbWidth": 461,
+    "thumbHeight": 800
+  },
+  "135": {
+    "fullWidth": 559,
+    "fullHeight": 962,
+    "thumbWidth": 465,
+    "thumbHeight": 800
+  },
+  "136": {
+    "fullWidth": 542,
+    "fullHeight": 962,
+    "thumbWidth": 451,
+    "thumbHeight": 800
   }
 }
