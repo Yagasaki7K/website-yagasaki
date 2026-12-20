@@ -1,12 +1,12 @@
 ---
 title: Como confiar em agentes de código sem perder o controle
 excerpt: 'O problema de usar agentes de IA para programar não é gerar código, é confiar no resultado. Neste artigo, separo por assuntos as principais lições do workshop de Lauren Tan: verificação, mapa de funcionalidades, skills, evals, restrições no CI e a ordem certa para escalar.'
-image: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1106&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&q=80&auto=format&fit=crop"
 tags: ["IA", "Agentes", "Produtividade"]
 date: "2026-12-20"
 ---
 
-![](https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1106&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
+![Código em uma tela escura, foto do Unsplash](https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&q=80&auto=format&fit=crop)
 
 Usar agentes de IA para programar é fácil. Difícil é confiar no que eles entregam sem precisar revisar cada linha, cada clique e cada decisão. Quando essa confiança não existe, o desenvolvedor vira o gargalo: pede a mudança, testa na mão, encontra o erro, cola o erro de volta no chat e espera a próxima tentativa.
 
