@@ -70,7 +70,7 @@ const HomeDetails = styled.div`
         }
 
         .content {
-            border: 1px solid #fff;
+            border: 1px solid var(--divider);
             border-left: 3px solid #fff;
             padding: 1.1rem 1.25rem;
             border-radius: 10px;
@@ -81,7 +81,8 @@ const HomeDetails = styled.div`
 
             &:hover {
                 background: color-mix(in srgb, var(--font) 9%, var(--background));
-                border-color: #fff;
+                border-color: color-mix(in srgb, var(--font) 28%, var(--divider));
+                border-left-color: #fff;
                 transform: translateY(-1px);
             }
 
