@@ -8,7 +8,7 @@ date: "2026-12-21T20:12:08-03:00"
 
 ![Corredor de servidores em um datacenter, foto do Unsplash](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80&auto=format&fit=crop)
 
-Rodar um modelo de linguagem grande sem pagar API, sem GPU e sem cartão de crédito parece improvável, mas é exatamente o que o tutorial de **Yuri Queiroz** demonstra: uma máquina virtual gratuita, um modelo uncensored quantizado rodando só em CPU e um bot do Telegram como interface no celular. Todo o processo de pesquisa, teste e configuração foi feito pelo Muse, com o autor aprovando as etapas e criando o bot.
+Rodar um modelo de linguagem grande sem pagar API, sem GPU e sem cartão de crédito parece improvável, mas é exatamente o que o tutorial demonstra: uma máquina virtual gratuita, um modelo uncensored quantizado rodando só em CPU e um bot do Telegram como interface no celular. Todo o processo de pesquisa, teste e configuração foi feito pelo Muse, com o autor aprovando as etapas e criando o bot.
 
 Os números citados neste artigo são os medidos e relatados pelo próprio autor durante a montagem. Eles servem como referência do que foi obtido naquele ambiente específico, não como garantia para qualquer conta ou máquina.
 
@@ -57,8 +57,4 @@ Configure tudo sozinho. Só me chame pra login ou decisão:
 No final me entrega: link do Studio, velocidade medida e como usar pelo celular.
 ```
 
-## Considerações finais
-
 O tutorial mostra um caminho concreto para ter um agente de IA próprio, sem censura de provedor, sem custo recorrente e acessível de qualquer lugar pelo celular. As contrapartidas são claras: a velocidade é a de uma CPU gratuita, a máquina hiberna e precisa ser acordada, e os limites do plano gratuito podem mudar. Mesmo assim, como prova de conceito e como ferramenta pessoal, o resultado relatado é impressionante.
-
-Créditos do tutorial: **Yuri Queiroz**, que pesquisou, testou e configurou o setup com o Muse, aprovando cada etapa e criando o bot.
