@@ -1,6 +1,6 @@
 ---
 title: "IA uncensored grátis no celular: máquina virtual gratuita, llama.cpp e Telegram"
-excerpt: 'Um tutorial de Yuri Queiroz mostra como montar um agente de IA uncensored acessível pelo celular, 24 horas, sem cartão e sem GPU: Studio CPU gratuito na Lightning AI, Qwen4-35B-A3B Uncensored rodando com llama.cpp no disco local e um bot do Telegram dentro da própria máquina virtual.'
+excerpt: 'Um tutorial para mostrar como montar um agente de IA uncensored acessível pelo celular, 24 horas, sem cartão e sem GPU: Studio CPU gratuito na Lightning AI, Qwen4-35B-A3B Uncensored rodando com llama.cpp no disco local e um bot do Telegram dentro da própria máquina virtual.'
 image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80&auto=format&fit=crop"
 tags: ["IA", "Agentes", "Open Source"]
 date: "2026-12-21T20:12:08-03:00"
