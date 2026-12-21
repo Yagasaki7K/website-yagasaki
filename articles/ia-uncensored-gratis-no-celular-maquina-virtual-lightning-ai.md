@@ -8,7 +8,7 @@ date: "2026-12-21T20:52:41-03:00"
 
 ![Corredor de servidores em um datacenter, foto do Unsplash](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80&auto=format&fit=crop)
 
-Eu queria uma IA uncensored rodando de graça, acessível pelo celular, sem cartão e sem GPU. Aqui está o tutorial de como montar isso, porque a montagem é mais simples do que parece: uma máquina virtual gratuita, um modelo quantizado rodando só em CPU e um bot do Telegram como interface.
+Eu queria uma IA uncensored rodando de graça, acessível pelo celular, sem cartão e sem GPU. Aqui está o tutorial de como eu montei isso, porque a montagem é mais simples do que parece: uma máquina virtual gratuita, um modelo quantizado rodando só em CPU e um bot do Telegram como interface.
 
 A ideia central é não depender de API paga. O modelo roda dentro da própria máquina virtual, e eu só converso com ele pelo Telegram, de qualquer lugar. Os números que cito abaixo são os medidos nesse ambiente específico.
 
@@ -18,7 +18,7 @@ A base é a [Lightning AI](https://platform.lightning.ai). Eu crio a conta, pego
 
 ## O modelo: Qwen4-35B-A3B Uncensored
 
-O modelo é o **Qwen4-35B-A3B Uncensored**, na versão da AtomicChat publicada no Hugging Face, quantização AD-IQ2_XS com Repair LoRA. Outra versão, de Anik Jha, também foi testada, mas a da AtomicChat se saiu melhor: carregou em cerca de 20 segundos, sem usar swap, e entregou código completo e correto.
+O modelo é o **Qwen4-35B-A3B Uncensored**, na versão da AtomicChat publicada no Hugging Face, quantização AD-IQ2_XS com Repair LoRA. Eu também testei outra versão, de Anik Jha, mas a da AtomicChat se saiu melhor: carregou em cerca de 20 segundos, sem usar swap, e entregou código completo e correto.
 
 É a quantização agressiva que torna isso viável. Sem ela, um modelo dessa classe não caberia em uma máquina só com CPU e 15 GB de RAM.
 
