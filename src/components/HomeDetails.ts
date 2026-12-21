@@ -58,45 +58,67 @@ const HomeDetails = styled.div`
     }
 
     .article {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        margin-top: 1.5rem;
+
         a {
+            display: block;
             color: var(--font);
             text-decoration: none;
-            transition: all 0.3s ease-in-out;
-
-            &:hover {
-                color: var(--font);
-            }
         }
 
         .content {
-            margin: 1rem 0;
-            border: 1px solid var(--border-light);
-            padding: 15px;
-            border-radius: 5px;
-            background: var(--background);
+            border: 1px solid var(--divider);
+            border-left: 3px solid var(--green);
+            padding: 1.1rem 1.25rem;
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--font) 4%, var(--background));
             color: var(--font);
             font-family: var(--font-geist-sans);
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 
             &:hover {
-                background: color-mix(in srgb, var(--font) 8%, var(--background));
-                color: var(--font);
+                background: color-mix(in srgb, var(--font) 9%, var(--background));
+                border-color: color-mix(in srgb, var(--font) 28%, var(--divider));
+                transform: translateY(-1px);
+            }
+
+            .title {
+                color: var(--black);
+                font-size: 1.02rem;
+                font-weight: 650;
+                line-height: 1.35;
+                margin-bottom: 0.45rem;
             }
 
             .small {
+                color: var(--gray);
                 font-size: 0.8rem;
+                letter-spacing: 0.01em;
             }
 
             .description {
-                font-weight: 600;
-                color: var(--font);
+                font-weight: 400;
+                color: var(--gray);
                 font-size: 0.9rem;
                 font-family: var(--font-geist-sans);
-                margin-bottom: 1rem;
-                line-height: 1.2rem;
+                margin-bottom: 0.75rem;
+                line-height: 1.55;
                 display: -webkit-box;
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 3;
                 overflow: hidden;
+            }
+        }
+
+        a:nth-child(even) .content {
+            border-left-color: var(--red);
+            background: color-mix(in srgb, var(--green) 7%, var(--background));
+
+            &:hover {
+                background: color-mix(in srgb, var(--green) 12%, var(--background));
             }
         }
     }
