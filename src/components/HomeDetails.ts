@@ -70,8 +70,8 @@ const HomeDetails = styled.div`
         }
 
         .content {
-            border: 1px solid var(--divider);
-            border-left: 3px solid var(--green);
+            border: 1px solid #fff;
+            border-left: 3px solid #fff;
             padding: 1.1rem 1.25rem;
             border-radius: 10px;
             background: color-mix(in srgb, var(--font) 4%, var(--background));
@@ -81,7 +81,7 @@ const HomeDetails = styled.div`
 
             &:hover {
                 background: color-mix(in srgb, var(--font) 9%, var(--background));
-                border-color: color-mix(in srgb, var(--font) 28%, var(--divider));
+                border-color: #fff;
                 transform: translateY(-1px);
             }
 
@@ -114,7 +114,7 @@ const HomeDetails = styled.div`
         }
 
         a:nth-child(even) .content {
-            border-left-color: var(--red);
+            border-left-color: #fff;
             background: color-mix(in srgb, var(--green) 7%, var(--background));
 
             &:hover {
