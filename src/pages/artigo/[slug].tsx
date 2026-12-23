@@ -57,6 +57,22 @@ export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
         return { notFound: true };
     }
 
+    marked.use({
+        renderer: {
+            heading({ tokens, depth }: { tokens: never[]; depth: number }) {
+                const text = (this as unknown as { parser: { parseInline: (t: never[]) => string } }).parser.parseInline(tokens);
+                const plain = text.replace(/<[^>]*>/g, "");
+                const id = plain
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase()
+                    .replace(/[^a-z0-9\s-]/g, "")
+                    .trim()
+                    .replace(/\s+/g, "-");
+                return `<h${depth} id="${id}">${text}</h${depth}>\n`;
+            },
+        },
+    });
     const renderedContent = await marked(content);
 
     return {
