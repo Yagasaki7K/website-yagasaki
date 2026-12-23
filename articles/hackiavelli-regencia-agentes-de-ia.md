@@ -1,12 +1,12 @@
 ---
 title: "Hackiavelli: regência para produzir software com agentes de IA"
 excerpt: 'Eu li o Hackiavelli como um manual de produção: quando executar código fica barato, o trabalho difícil passa a ser decidir, delimitar, verificar e aceitar com evidência. Domínio poupa Síntese, e engenharia de contexto vira instrumento de regência.'
-image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&auto=format&fit=crop"
+image: "/articles/hackiavelli.svg"
 tags: ["IA", "Agentes", "Engenharia de Software"]
 date: "2026-12-23T03:04:15-03:00"
 ---
 
-![Código em uma tela escura, foto do Unsplash](https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&auto=format&fit=crop)
+![Retrato em estilo clássico de um sysadmin diante de terminal e rack de servidores](/articles/hackiavelli.svg)
 
 ## Introdução
 
