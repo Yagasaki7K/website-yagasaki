@@ -59,8 +59,8 @@ export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
 
     marked.use({
         renderer: {
-            heading({ tokens, depth }: { tokens: never[]; depth: number }) {
-                const text = (this as unknown as { parser: { parseInline: (t: never[]) => string } }).parser.parseInline(tokens);
+            heading({ tokens, depth }) {
+                const text = this.parser.parseInline(tokens);
                 const plain = text.replace(/<[^>]*>/g, "");
                 const id = plain
                     .normalize("NFD")
