@@ -26,7 +26,7 @@ Essas imagens foram coletadas através de recursos como:
 - **escaneamento de ambientes com a câmera do celular**
 - **sistemas de AR (realidade aumentada)**
 
-Cada vez que um jogador fotografava ou escaneava um local — seja uma praça, uma estátua, uma fachada ou um monumento — essas informações ajudavam a mapear o mundo com mais detalhes.
+Cada vez que um jogador fotografava ou escaneava um local - seja uma praça, uma estátua, uma fachada ou um monumento - essas informações ajudavam a mapear o mundo com mais detalhes.
 
 O resultado é um **enorme mapa tridimensional de ambientes urbanos**, criado a partir de contribuições de milhões de pessoas.
 

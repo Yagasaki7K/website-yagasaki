@@ -49,7 +49,7 @@ Se você está construindo ou consumindo APIs REST, este guia direto ao ponto va
 
 ---
 
-## Continuação do artigo — Dicas Extras para APIs RESTful
+## Continuação do artigo - Dicas Extras para APIs RESTful
 
 ## Segurança
 

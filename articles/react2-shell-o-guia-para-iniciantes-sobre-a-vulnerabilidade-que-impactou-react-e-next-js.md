@@ -12,7 +12,7 @@ Na semana passada, o ecossistema JavaScript foi sacudido por uma vulnerabilidade
 
 ## O que é o React2Shell?
 
-React2Shell é uma vulnerabilidade encontrada na implementação de React Server Components (RSC) — um recurso que permite executar parte da lógica do React no servidor. Essa falha foi classificada com severidade máxima (CVSS 10) e permite que um invasor execute código arbitrário diretamente no servidor.
+React2Shell é uma vulnerabilidade encontrada na implementação de React Server Components (RSC) - um recurso que permite executar parte da lógica do React no servidor. Essa falha foi classificada com severidade máxima (CVSS 10) e permite que um invasor execute código arbitrário diretamente no servidor.
 
 Simplesmente alguém pode enviar uma requisição maliciosa para sua aplicação e ganhar acesso ao ambiente de execução. Sem senha. Sem autenticação. Sem truques avançados.
 
@@ -85,7 +85,7 @@ Caso você não possa atualizar imediatamente:
 
 React2Shell é, sem dúvida, uma das vulnerabilidades mais sérias já vistas no ecossistema React. Ela afeta projetos reais, em produção, e já foi explorada ativamente por atacantes. Uma das falhas recentes foi usar da vulnerabilidade para acessar carteiras digitais e até conteúdos sensíveis no banco de dados.
 
-A boa notícia é que as equipes do React e do Next.js responderam rapidamente, e a atualização é simples — em muitos casos, uma linha no terminal resolve o problema. No caso da Vercel, por exemplo, você consegue, através do site oficial, pedir para o bot adicionar um pull request com essa atualização de correção, assim, é só você autorizar o merge e evitar ficar vulnerável.
+A boa notícia é que as equipes do React e do Next.js responderam rapidamente, e a atualização é simples - em muitos casos, uma linha no terminal resolve o problema. No caso da Vercel, por exemplo, você consegue, através do site oficial, pedir para o bot adicionar um pull request com essa atualização de correção, assim, é só você autorizar o merge e evitar ficar vulnerável.
 
 Se você está começando agora no desenvolvimento web, essa situação serve como um lembrete valioso:
 

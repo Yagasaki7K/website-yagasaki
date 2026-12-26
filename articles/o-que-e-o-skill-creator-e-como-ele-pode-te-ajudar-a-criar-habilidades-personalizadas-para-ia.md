@@ -1,6 +1,6 @@
 ---
 title: O que é o Skill Creator e como ele pode te ajudar a criar habilidades personalizadas para IA
-excerpt: 'Se você já usou assistentes de IA como o Claude, sabe que eles são incrivelmente úteis. Mas e se você pudesse ensinar a IA a seguir exatamente o seu fluxo de trabalho, os seus padrões de formatação, ou até mesmo realizar tarefas repetitivas do seu jeito? É aí que entram as skills (habilidades) — e o Skill Creator é a ferramenta que ajuda você a criá-las.'
+excerpt: 'Se você já usou assistentes de IA como o Claude, sabe que eles são incrivelmente úteis. Mas e se você pudesse ensinar a IA a seguir exatamente o seu fluxo de trabalho, os seus padrões de formatação, ou até mesmo realizar tarefas repetitivas do seu jeito? É aí que entram as skills (habilidades) - e o Skill Creator é a ferramenta que ajuda você a criá-las.'
 image: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1106&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 tags: ["IA", "Automação", "Produtividade"]
 date: "2026-06-18"
@@ -8,13 +8,13 @@ date: "2026-06-18"
 
 ![](https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1106&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
 
-Se você já usou assistentes de IA como o Claude, sabe que eles são incrivelmente úteis. Mas e se você pudesse ensinar a IA a seguir **exatamente** o seu fluxo de trabalho, os seus padrões de formatação, ou até mesmo realizar tarefas repetitivas do seu jeito? É aí que entram as **skills** (habilidades) — e o **Skill Creator** é a ferramenta que ajuda você a criá-las.
+Se você já usou assistentes de IA como o Claude, sabe que eles são incrivelmente úteis. Mas e se você pudesse ensinar a IA a seguir **exatamente** o seu fluxo de trabalho, os seus padrões de formatação, ou até mesmo realizar tarefas repetitivas do seu jeito? É aí que entram as **skills** (habilidades) - e o **Skill Creator** é a ferramenta que ajuda você a criá-las.
 
 Neste artigo, vou explicar de forma simples, com exemplos práticos, o que é o Skill Creator, para que serve e como você (mesmo sendo iniciante em IA) pode usá-lo para criar sua primeira skill.
 
 ## O que é o Skill Creator?
 
-O **Skill Creator** é um "meta-skill" — ou seja, uma habilidade que ensina a IA a **criar outras habilidades**. Pense nele como um assistente de criação que guia você (e o próprio Claude) por um processo estruturado para:
+O **Skill Creator** é um "meta-skill" - ou seja, uma habilidade que ensina a IA a **criar outras habilidades**. Pense nele como um assistente de criação que guia você (e o próprio Claude) por um processo estruturado para:
 
 - Definir o que uma nova skill deve fazer.
 - Escrever as instruções (em formato simples, como um arquivo de texto).
@@ -22,7 +22,7 @@ O **Skill Creator** é um "meta-skill" — ou seja, uma habilidade que ensina a 
 - Melhorar a skill com base no seu feedback.
 - Entregar um arquivo pronto para você instalar e usar.
 
-Em resumo: **Skill Creator tira a dúvida de como criar uma skill, automatizando testes e refinamentos.** Você não precisa saber programar — basta saber descrever o que quer.
+Em resumo: **Skill Creator tira a dúvida de como criar uma skill, automatizando testes e refinamentos.** Você não precisa saber programar - basta saber descrever o que quer.
 
 ## Para que serve?
 
@@ -33,7 +33,7 @@ O Skill Creator serve para qualquer pessoa que deseja:
 - **Criar assistentes especializados** – Exemplo: uma skill que formata planilhas de vendas do jeito que seu chefe gosta, ou que extrai dados de PDFs médicos com um padrão específico.
 - **Economizar tempo e evitar retrabalho** – Uma vez criada a skill, você simplesmente ativa ela e a IA já sabe o que fazer.
 
-O público-alvo vai desde **gestores que querem padronizar relatórios** até **desenvolvedores que querem criar ferramentas customizadas** — mas o foco aqui é em iniciantes, então vamos manter tudo não-técnico.
+O público-alvo vai desde **gestores que querem padronizar relatórios** até **desenvolvedores que querem criar ferramentas customizadas** - mas o foco aqui é em iniciantes, então vamos manter tudo não-técnico.
 
 ## Como usar o Skill Creator? (passo a passo para iniciantes)
 

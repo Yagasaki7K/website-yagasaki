@@ -12,7 +12,7 @@ Nos últimos anos tive o privilégio de trabalhar em projetos desafiadores em em
 
 Assim como muitos que trabalham com tecnologia, tenho uma motivação clara: **criar impacto real** com código. Seja otimizando fluxos internos, integrando inteligência artificial em canais de comunicação ou construindo experiências web que realmente façam sentido para o usuário.
 
-Infelizmente, meu último ciclo profissional chegou ao fim desde **maio de 2025**, e agora procuro um novo desafio — de preferência em um ambiente onde eu possa continuar inovando, explorando novas tecnologias e ajudando equipes a evoluírem.
+Infelizmente, meu último ciclo profissional chegou ao fim desde **maio de 2025**, e agora procuro um novo desafio - de preferência em um ambiente onde eu possa continuar inovando, explorando novas tecnologias e ajudando equipes a evoluírem.
 
 ---
 
