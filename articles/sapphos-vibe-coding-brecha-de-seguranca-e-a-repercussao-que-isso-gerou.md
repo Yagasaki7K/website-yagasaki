@@ -24,7 +24,7 @@ Na teoria, e segundo diversas pessoas da própria comunidade, é considerado o m
 
 Na **segunda-feira, 07 de agosto**, três desenvolvedores (dois brasileiros e um americano) descobriram uma **brecha grave de segurança** no app.
 
-Com uma simples alteração de **ID na URL** — que nem sequer estava em formato seguro como `uuid` ou `base64` — era possível acessar informações completas de qualquer perfil, incluindo:
+Com uma simples alteração de **ID na URL** - que nem sequer estava em formato seguro como `uuid` ou `base64` - era possível acessar informações completas de qualquer perfil, incluindo:
 
 - Foto de perfil
 - Imagem de verificação de documento
@@ -36,7 +36,7 @@ Com uma simples alteração de **ID na URL** — que nem sequer estava em format
 
 ## A reação da empresa
 
-Ao invés de **agradecer o informe** — que não foi um ataque, apenas uma demonstração responsável do problema —, a Sapphos:
+Ao invés de **agradecer o informe** - que não foi um ataque, apenas uma demonstração responsável do problema -, a Sapphos:
 
 - Denunciou e processou o desenvolvedor que reportou a falha.
 - Classificou o caso como um “ataque de grupo de homens cis”.
@@ -45,7 +45,7 @@ Ao invés de **agradecer o informe** — que não foi um ataque, apenas uma demo
 
 Vale destacar que o desenvolvedor **não expôs dados de nenhum usuário**. Ele apenas demonstrou a falha de forma anônima, sem cobrar nada pelo serviço (apesar de trabalhar na área de cybersecurity, com relatos de cobrança de R$200/hora em consultorias).
 
-Mesmo assim, a empresa publicamente efetuou um ataque de gênero e o processou, um ato que pode se voltar contra a própria empresa — afinal, esse tipo de falha **fere diretamente a LGPD**.
+Mesmo assim, a empresa publicamente efetuou um ataque de gênero e o processou, um ato que pode se voltar contra a própria empresa - afinal, esse tipo de falha **fere diretamente a LGPD**.
 
 ![](<https://tm.ibxk.com.br/2025/09/09/09023120811029.jpg?ims=fit-in/800x500/filters:quality(70)>)
 

@@ -1,6 +1,6 @@
 ---
 title: Como burlar a proteção do Discord no Brasil, sem VPN e sem Proxy
-excerpt: 'Foi decidido na tarde de hoje (17), através de uma solicitação da ANPD (Agência Nacional de Proteção de Dados), a proibição de efetuar transmissões de tela e o uso de webcam na plataforma do Discord. A medida veio na esteira de um caso trágico — o suicídio de uma adolescente de 13 anos em Naviraí (MS) durante uma live na plataforma — e de um aumento expressivo de denúncias envolvendo o Discord recebidas pela SaferNet.'
+excerpt: 'Foi decidido na tarde de hoje (17), através de uma solicitação da ANPD (Agência Nacional de Proteção de Dados), a proibição de efetuar transmissões de tela e o uso de webcam na plataforma do Discord. A medida veio na esteira de um caso trágico - o suicídio de uma adolescente de 13 anos em Naviraí (MS) durante uma live na plataforma - e de um aumento expressivo de denúncias envolvendo o Discord recebidas pela SaferNet.'
 image: "https://images.unsplash.com/photo-1683029096295-7680306aa37d?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 tags: ["Discord", "Bypass", "Brasil"]
 date: "2026-08-17"
@@ -8,11 +8,11 @@ date: "2026-08-17"
 
 ![](https://images.unsplash.com/photo-1683029096295-7680306aa37d?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
 
-Foi decidido na tarde de hoje (17), através de uma solicitação da ANPD (Agência Nacional de Proteção de Dados), a proibição de efetuar transmissões de tela e o uso de webcam na plataforma do Discord. A medida veio na esteira de um caso trágico — o suicídio de uma adolescente de 13 anos em Naviraí (MS) durante uma live na plataforma — e de um aumento expressivo de denúncias envolvendo o Discord recebidas pela SaferNet.
+Foi decidido na tarde de hoje (17), através de uma solicitação da ANPD (Agência Nacional de Proteção de Dados), a proibição de efetuar transmissões de tela e o uso de webcam na plataforma do Discord. A medida veio na esteira de um caso trágico - o suicídio de uma adolescente de 13 anos em Naviraí (MS) durante uma live na plataforma - e de um aumento expressivo de denúncias envolvendo o Discord recebidas pela SaferNet.
 
 Na minha opinião, a forma como a decisão foi aplicada foi precipitada, já que quem estava presente durante a live não foi prejudicado e nem condenado em nenhum momento e a live, em questão, foi efetuado através do Instagram e não do Discord, mas seguiremos. Obrigado Janja.
 
-Dito isso, a intenção declarada da agência foi proteger menores de idade contra a onda de violência e aliciamento que tem ocorrido na plataforma, mas, na prática, a suspensão — que atinge todos os usuários indistintamente — me parece uma forma desproporcional e pouco inteligente de resolver o problema. A restrição é temporária e vale até que a empresa implemente medidas efetivas de proteção para crianças e adolescentes.
+Dito isso, a intenção declarada da agência foi proteger menores de idade contra a onda de violência e aliciamento que tem ocorrido na plataforma, mas, na prática, a suspensão - que atinge todos os usuários indistintamente - me parece uma forma desproporcional e pouco inteligente de resolver o problema. A restrição é temporária e vale até que a empresa implemente medidas efetivas de proteção para crianças e adolescentes.
 
 ---
 

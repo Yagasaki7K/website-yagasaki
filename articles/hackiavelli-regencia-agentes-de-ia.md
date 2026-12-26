@@ -11,20 +11,20 @@ date: "2026-12-23T03:16:42-03:00"
 ## Sumário
 
 - [Introdução](#introducao)
-- [Capítulo 1 — Domínio poupa Síntese](#capitulo-1-dominio-poupa-sintese)
-- [Capítulo 2 — Autoridade e Intenção](#capitulo-2-autoridade-e-intencao)
-- [Capítulo 3 — Autorização](#capitulo-3-autorizacao)
-- [Capítulo 4 — Domínio e Restrições](#capitulo-4-dominio-e-restricoes)
-- [Capítulo 5 — Critérios e Definition of Done](#capitulo-5-criterios-e-definition-of-done)
-- [Capítulo 6 — Contexto e como ele fica obsoleto](#capitulo-6-contexto-e-como-ele-fica-obsoleto)
-- [Capítulo 7 — Verificação, Validação e o Gate](#capitulo-7-verificacao-validacao-e-o-gate)
-- [Capítulo 8 — A Fila e o Gargalo](#capitulo-8-a-fila-e-o-gargalo)
-- [Capítulo 9 — Trabalho Padrão: Skills como procedimento repetível](#capitulo-9-trabalho-padrao-skills-como-procedimento-repetivel)
-- [Capítulo 10 — Handoff: custo de troca e estado epistêmico](#capitulo-10-handoff-custo-de-troca-e-estado-epistemico)
-- [Capítulo 11 — Delegação, Escalação e a Atenção do Regente](#capitulo-11-delegacao-escalacao-e-a-atencao-do-regente)
-- [Capítulo 12 — Helpers: delegando para modelos menores](#capitulo-12-helpers-delegando-para-modelos-menores)
-- [Capítulo 13 — MCP: ferramentas, dados e servidores locais de contexto](#capitulo-13-mcp-ferramentas-dados-e-servidores-locais-de-contexto)
-- [Capítulo 14 — Rotinas: checagens que rodam sem serem pedidas](#capitulo-14-rotinas-checagens-que-rodam-sem-serem-pedidas)
+- [Capítulo 1 - Domínio poupa Síntese](#capitulo-1-dominio-poupa-sintese)
+- [Capítulo 2 - Autoridade e Intenção](#capitulo-2-autoridade-e-intencao)
+- [Capítulo 3 - Autorização](#capitulo-3-autorizacao)
+- [Capítulo 4 - Domínio e Restrições](#capitulo-4-dominio-e-restricoes)
+- [Capítulo 5 - Critérios e Definition of Done](#capitulo-5-criterios-e-definition-of-done)
+- [Capítulo 6 - Contexto e como ele fica obsoleto](#capitulo-6-contexto-e-como-ele-fica-obsoleto)
+- [Capítulo 7 - Verificação, Validação e o Gate](#capitulo-7-verificacao-validacao-e-o-gate)
+- [Capítulo 8 - A Fila e o Gargalo](#capitulo-8-a-fila-e-o-gargalo)
+- [Capítulo 9 - Trabalho Padrão: Skills como procedimento repetível](#capitulo-9-trabalho-padrao-skills-como-procedimento-repetivel)
+- [Capítulo 10 - Handoff: custo de troca e estado epistêmico](#capitulo-10-handoff-custo-de-troca-e-estado-epistemico)
+- [Capítulo 11 - Delegação, Escalação e a Atenção do Regente](#capitulo-11-delegacao-escalacao-e-a-atencao-do-regente)
+- [Capítulo 12 - Helpers: delegando para modelos menores](#capitulo-12-helpers-delegando-para-modelos-menores)
+- [Capítulo 13 - MCP: ferramentas, dados e servidores locais de contexto](#capitulo-13-mcp-ferramentas-dados-e-servidores-locais-de-contexto)
+- [Capítulo 14 - Rotinas: checagens que rodam sem serem pedidas](#capitulo-14-rotinas-checagens-que-rodam-sem-serem-pedidas)
 - [Glossário](#glossario)
 - [Kit prático do regente](#kit-pratico-do-regente)
 - [Referências](#referencias)
@@ -41,7 +41,7 @@ Para organizar a conversa, chamo de Algoritmo Avançado, ou simplesmente AA, o m
 
 Essa diferença muda tudo na prática. Se o AA fosse determinístico, bastaria escrever a instrução perfeita uma única vez. Como ele é probabilístico, a mesma instrução pode gerar respostas diferentes, e respostas plausíveis podem estar erradas com uma confiança que engana. Um código bonito, bem formatado, pode esconder uma regra de negócio inventada. Um resumo convincente pode omitir justamente o detalhe que quebra o sistema. Por isso, trabalhar bem com AA não é confiar mais. É construir um ambiente em que a confiança seja proporcional à verificação.
 
-## Capítulo 1 — Domínio poupa Síntese
+## Capítulo 1 - Domínio poupa Síntese
 
 Quando digo que domínio poupa síntese, quero dizer algo concreto: quanto melhor entendo o problema, menos preciso pedir que o AA invente a solução do zero. Síntese é o ato de gerar: código, texto, estrutura, alternativas. Domínio é o conhecimento que trago antes da geração: regras do negócio, restrições técnicas, padrões do projeto, erros que já cometemos e limites que não podem ser cruzados.
 
@@ -64,9 +64,9 @@ Na prática, trato esse conjunto como um manual de produção: não um documento
 
 Um exemplo simples: numa plataforma de gestão que desenvolvo, a tarefa era “adicionar um campo de prazo nas tarefas”. A síntese disso é trivial. O domínio, não. Prazo em qual fuso? Quem pode alterar? Quando vence, notifica quem, quantas vezes, com qual antecedência? Tarefa concluída continua gerando alerta? E se o responsável mudar no meio do caminho? Nenhuma dessas perguntas é sobre código; todas são sobre o produto. Se eu não respondo antes, o AA responde por mim, com probabilidades, e eu pago em retrabalho.
 
-## Capítulo 2 — Autoridade e Intenção
+## Capítulo 2 - Autoridade e Intenção
 
-Toda instrução que dou a um AA carrega duas coisas que nem sempre andam juntas: autoridade e intenção. Autoridade é quem pode decidir o quê. Intenção é o resultado que realmente quero alcançar. Quando as duas estão claras, o trabalho flui. Quando estão confusas, o modelo preenche o vazio com suposições — e suposição em software costuma virar bug com boa apresentação.
+Toda instrução que dou a um AA carrega duas coisas que nem sempre andam juntas: autoridade e intenção. Autoridade é quem pode decidir o quê. Intenção é o resultado que realmente quero alcançar. Quando as duas estão claras, o trabalho flui. Quando estão confusas, o modelo preenche o vazio com suposições - e suposição em software costuma virar bug com boa apresentação.
 
 Aprendi a separar três níveis de autoridade. No primeiro, o AA apenas informa: pesquisa, resume, compara alternativas, levanta riscos. No segundo, ele propõe: desenha uma solução, escreve um rascunho, monta um plano, mas nada entra no projeto sem minha aprovação. No terceiro, ele executa: altera arquivos, roda comandos, prepara o commit, publica. Cada nível exige um grau diferente de confiança e de verificação. O erro mais comum, inclusive meu nos dias de pressa, é tratar uma tarefa de execução como se fosse de informação, aceitando o resultado sem o rigor que a execução exige.
 
@@ -81,7 +81,7 @@ Resumo isso numa tabela que reviso quando um projeto começa a ficar confuso:
 | Implementação delimitada | Executar dentro do escopo | Revisar diff e testes |
 | Produção, dados e dinheiro | Preparar, nunca concluir sozinho | Confirmar antes do ato final |
 
-## Capítulo 3 — Autorização
+## Capítulo 3 - Autorização
 
 Autorização é o capítulo que separa velocidade de irresponsabilidade. Com um AA capaz de gerar e executar em segundos, a pergunta deixou de ser “ele consegue fazer?” e passou a ser “ele está autorizado a fazer, nestas condições, com estas consequências?”. Trato autorização como um contrato pequeno e explícito, não como um sentimento de confiança.
 
@@ -93,7 +93,7 @@ Outro ponto é a diferença entre autorizar uma ação e autorizar um resultado.
 
 Quando algo sai do trilho, quase sempre rastreio o problema até uma autorização mal desenhada: escopo aberto demais, ambiente errado, confirmação pulada por pressa. A correção raramente é “usar um modelo melhor”. É apertar o contrato. E isso, de novo, é trabalho de domínio, não de síntese.
 
-## Capítulo 4 — Domínio e Restrições
+## Capítulo 4 - Domínio e Restrições
 
 Se o Capítulo 1 tratou de domínio como conhecimento que poupa geração, aqui trato de domínio como fronteira. Todo sistema real vive dentro de restrições: de negócio, de lei, de custo, de prazo, de tecnologia, de equipe. Um AA sem restrições produz a solução mais provável do treinamento dele. Um AA com restrições bem declaradas produz uma solução que cabe na minha realidade.
 
@@ -115,9 +115,9 @@ Verificação: testes passando + revisão do diff + homologação
 
 Esse bloco leva um minuto para escrever e economiza horas de correção. Ele também me obriga a perceber quando eu mesmo não sei a restrição. Se não consigo preencher o “não pode”, provavelmente ainda não entendi o problema o suficiente para delegar a síntese.
 
-## Capítulo 5 — Critérios e Definition of Done
+## Capítulo 5 - Critérios e Definition of Done
 
-Todo trabalho com AA termina, ou deveria terminar, numa pergunta simples: como sei que isso está pronto? Se não consigo responder antes de começar, acabo aceitando a primeira resposta plausível como se fosse a certa. É para isso que servem critérios e uma Definition of Done — a definição de pronto — escrita em linguagem verificável.
+Todo trabalho com AA termina, ou deveria terminar, numa pergunta simples: como sei que isso está pronto? Se não consigo responder antes de começar, acabo aceitando a primeira resposta plausível como se fosse a certa. É para isso que servem critérios e uma Definition of Done - a definição de pronto - escrita em linguagem verificável.
 
 Separo critérios em dois tipos. Os de aceitação descrevem o comportamento esperado para quem usa: “ao concluir uma tarefa, ela some da lista de pendências e o responsável recebe uma notificação”. Os de qualidade descrevem as condições internas: testes passando, sem regressão conhecida, código no padrão do projeto, logs suficientes para diagnosticar problema futuro. Um sem o outro distorce: só aceitação produz código frágil que “funciona”; só qualidade produz código elegante que não resolve o problema de ninguém.
 
@@ -134,7 +134,7 @@ Repare que nenhum item é “o modelo disse que terminou”. A palavra do AA é 
 
 No fundo, os cinco capítulos contam a mesma história por ângulos diferentes. A síntese ficou barata e rápida, amostrada por probabilidades a partir de dados. O que continua caro, e continua sendo meu, é o domínio que poupa síntese, a autoridade bem distribuída, a intenção declarada, a autorização explícita, as restrições que dão fronteira e os critérios que permitem dizer, com evidência, que algo está pronto. Quem domina essa parte não compete com o AA na velocidade de digitar. Compete, e vence, na qualidade de decidir.
 
-## Capítulo 6 — Contexto e como ele fica obsoleto
+## Capítulo 6 - Contexto e como ele fica obsoleto
 
 Eu já perdi mais tempo com contexto velho do que com código difícil. Código difícil costuma avisar que é difícil. Contexto obsoleto chega disfarçado de certeza: uma instrução que fez sentido na semana passada, uma branch já apagada, uma regra de negócio que o cliente mudou numa ligação, uma captura de tela de uma versão que não está mais no ar. Com agentes, o problema ganha velocidade, porque o agente não hesita diante de uma premissa vencida. Ele executa, com capricho, a tarefa errada.
 
@@ -151,7 +151,7 @@ Também separo o contexto em camadas, porque nem tudo envelhece na mesma velocid
 
 Um exemplo concreto: numa plataforma de gestão que desenvolvo, houve uma fase com duas branches em paralelo. Depois concentramos tudo numa única branch principal. A decisão foi fácil de tomar e fácil de esquecer de propagar. Por alguns dias, instruções antigas ainda mandavam aplicar ajustes nas duas frentes. Não foi desastre, foi retrabalho puro: correção duplicada, conferência dobrada e a sensação de andar para trás. O problema não era falta de contexto. Era excesso de contexto vencido competindo com a decisão nova.
 
-Aprendi a fazer faxina deliberada quando uma decisão muda. Não basta acrescentar a regra nova; preciso caçar a antiga onde ela estiver e aposentá-la explicitamente. Agente não entende que uma instrução revoga outra só porque apareceu depois. Se as duas continuam no material, ele pode escolher qualquer uma — ou tentar obedecer às duas e produzir um meio-termo que ninguém pediu.
+Aprendi a fazer faxina deliberada quando uma decisão muda. Não basta acrescentar a regra nova; preciso caçar a antiga onde ela estiver e aposentá-la explicitamente. Agente não entende que uma instrução revoga outra só porque apareceu depois. Se as duas continuam no material, ele pode escolher qualquer uma - ou tentar obedecer às duas e produzir um meio-termo que ninguém pediu.
 
 Minha rotina é curta:
 
@@ -161,7 +161,7 @@ Minha rotina é curta:
 - Se o retorno soa como fase anterior do projeto, corrijo o contexto antes de corrigir o código.
 
 
-## Capítulo 7 — Verificação, Validação e o Gate
+## Capítulo 7 - Verificação, Validação e o Gate
 
 Eu separo duas palavras que muita gente usa como sinônimas. Verificação responde se construí a coisa do jeito combinado. Validação responde se a coisa combinada era a coisa certa. Teste automatizado verde verifica. Usuário concluindo a tarefa sem me chamar no WhatsApp valida. Confundir os dois é conferir se a encomenda foi postada no endereço da caixa sem perguntar se o endereço estava certo.
 
@@ -181,11 +181,11 @@ Outra regra: quem executou não é a única fonte da prova. Não por desconfian�
 
 Verificação sem validação produz software correto para um problema imaginário. Validação sem verificação produz sorte. Eu quero as duas perguntas, nesta ordem: estamos resolvendo a coisa certa? Depois, resolvemos do jeito certo, com prova?
 
-## Capítulo 8 — A Fila e o Gargalo
+## Capítulo 8 - A Fila e o Gargalo
 
 Durante um tempo, achei que meu problema era velocidade de execução. Se tivesse mais agentes em paralelo, entregaria mais. Multipliquei as frentes e descobri a verdade incômoda: a fila não estava na execução, estava em mim. Eu era o gargalo que revisava, aprovava, decidia e destravava. Gerar trabalho ficou barato. Absorver trabalho continuou caro.
 
-Não adianta acelerar a etapa rápida se o ponto estreito continua o mesmo. Só aumenta o estoque de coisas esperando — e estoque de trabalho em andamento tem custo: o contexto esfria, a decisão expira, os arquivos entram em conflito e gasto mais tempo relembrando onde parei do que avançando.
+Não adianta acelerar a etapa rápida se o ponto estreito continua o mesmo. Só aumenta o estoque de coisas esperando - e estoque de trabalho em andamento tem custo: o contexto esfria, a decisão expira, os arquivos entram em conflito e gasto mais tempo relembrando onde parei do que avançando.
 
 Hoje enxergo meu fluxo em três filas:
 
@@ -199,15 +199,15 @@ O limite mais importante é o da revisão, porque é onde a qualidade mora. Se a
 
 Para lidar com o gargalo sem fingir que ele não existe, adotei três práticas. A primeira é agrupar decisões: em vez de responder perguntas picadas ao longo do dia, junto as do mesmo projeto e respondo de uma vez, com o contexto fresco. Cada interrupção me tira de um raciocínio e cobra pedágio para voltar.
 
-A segunda é limitar o trabalho em andamento de forma explícita. Se já tenho duas entregas esperando revisão, não abro uma terceira frente, por mais tentadora que seja. Fecho o que está aberto. É a regra que mais quebro quando estou animado com um projeto novo — justamente por isso ela precisa estar escrita, e não depender da minha força de vontade no dia.
+A segunda é limitar o trabalho em andamento de forma explícita. Se já tenho duas entregas esperando revisão, não abro uma terceira frente, por mais tentadora que seja. Fecho o que está aberto. É a regra que mais quebro quando estou animado com um projeto novo - justamente por isso ela precisa estar escrita, e não depender da minha força de vontade no dia.
 
 Um exemplo meu: numa semana de ajustes intensos numa plataforma, abri frentes de interface, notificações, convites e relatórios quase ao mesmo tempo. Cada agente entregou rápido. Eu, não. Passei o fim de semana revisando com a sensação de estar atrasado em relação ao que já estava "pronto". Na semana seguinte, uma frente por vez, entrega menor e conferência imediata. O total entregue foi maior, e terminei sabendo o estado de tudo. Menos paralelismo, mais fluxo. Eu já conhecia isso da teoria; precisei viver para acreditar.
 
 A pergunta que faço hoje não é "quantos agentes consigo rodar?". É "quantas entregas consigo absorver bem por dia?". A resposta honesta dimensiona todo o resto.
 
-## Capítulo 9 — Trabalho Padrão: Skills como procedimento repetível
+## Capítulo 9 - Trabalho Padrão: Skills como procedimento repetível
 
-Toda vez que explico a mesma coisa pela terceira vez, sei que aquilo deixou de ser instrução e virou procedimento esperando para ser escrito. Foi assim que comecei a tratar skills: não como truques espertos, mas como trabalho padrão. Um documento curto que descreve como uma tarefa recorrente deve ser feita, na mesma ordem e com os mesmos cuidados, independentemente de quem executa naquele dia — eu, um agente ou alguém da equipe.
+Toda vez que explico a mesma coisa pela terceira vez, sei que aquilo deixou de ser instrução e virou procedimento esperando para ser escrito. Foi assim que comecei a tratar skills: não como truques espertos, mas como trabalho padrão. Um documento curto que descreve como uma tarefa recorrente deve ser feita, na mesma ordem e com os mesmos cuidados, independentemente de quem executa naquele dia - eu, um agente ou alguém da equipe.
 
 O princípio é antigo: se o jeito certo de fazer algo só existe na cabeça de uma pessoa, o processo depende da memória e do humor dela. Escrito e acessível, o jeito certo reduz a variação, e o erro vira exceção investigável em vez de padrão silencioso. Com agentes isso é ainda mais verdade, porque eles não lembram do que combinamos ontem se aquilo não estiver registrado onde eles leem.
 
@@ -229,7 +229,7 @@ Mas trabalho padrão tem um risco que vigio: virar liturgia. Skill que ninguém 
 
 No fim, skill é como escalo sem multiplicar meu gargalo: cada procedimento bem escrito é uma decisão que não preciso tomar de novo, uma explicação que não preciso repetir e uma revisão mais fácil, porque sei exatamente o que deveria ter acontecido.
 
-## Capítulo 10 — Handoff: custo de troca e estado epistêmico
+## Capítulo 10 - Handoff: custo de troca e estado epistêmico
 
 Handoff é o momento em que o trabalho muda de mãos: de mim para um agente, de um agente para outro, de uma sessão para a seguinte, ou de hoje para mim mesmo amanhã de manhã. Já tratei isso como detalhe administrativo. Hoje trato como uma das etapas mais caras do processo, porque é nela que o entendimento vaza.
 
@@ -256,15 +256,15 @@ Além disso, meu handoff padrão carrega sempre os mesmos itens:
 
 O item que mais economiza tempo é o dos caminhos descartados. Sem ele, cada novo executor refaz as mesmas tentativas, com o mesmo otimismo, e chega aos mesmos becos. Com ele, o handoff carrega não só o progresso, mas o mapa dos buracos. É a diferença entre passar a bola e passar a bola com o campo desenhado.
 
-Se eu resumisse os capítulos anteriores numa frase, seria esta: contexto atualizado, verificação com validação, fila sob controle e procedimento escrito só funcionam se, a cada troca de mãos, o entendimento viajar junto com a tarefa. Handoff é onde o sistema prova se é sistema ou se era só uma pessoa segurando tudo na cabeça. Eu prefiro o sistema. Minha cabeça agradece — e quem trabalha comigo também.
+Se eu resumisse os capítulos anteriores numa frase, seria esta: contexto atualizado, verificação com validação, fila sob controle e procedimento escrito só funcionam se, a cada troca de mãos, o entendimento viajar junto com a tarefa. Handoff é onde o sistema prova se é sistema ou se era só uma pessoa segurando tudo na cabeça. Eu prefiro o sistema. Minha cabeça agradece - e quem trabalha comigo também.
 
-## Capítulo 11 — Delegação, Escalação e a Atenção do Regente
+## Capítulo 11 - Delegação, Escalação e a Atenção do Regente
 
 Eu demorei para entender que delegar para um agente não é só pedir uma tarefa e esperar o resultado. Quando trabalho sozinho, sei o que já tentei, o que descartei e onde o problema ainda está nebuloso. Quando passo a tarefa adiante, preciso transformar esse contexto implícito em instrução verificável. Sem isso, eu não delego: transfiro a confusão.
 
 Antes de delegar, separo três coisas. Primeiro, o objetivo: o que precisa existir quando a tarefa terminar. Segundo, os limites: o que não pode ser alterado, quais arquivos estão fora do escopo e quais decisões já foram tomadas. Terceiro, o critério de aceite: como vou saber, olhando o resultado, se aquilo está pronto ou apenas parece pronto.
 
-Um exemplo simples: pedi para um agente “melhorar a tela de tarefas” de um painel que eu mantinha. O resultado veio bonito, mas mudou nomes de status que a equipe usava, escondeu filtros importantes e criou uma animação que atrasava o uso diário. O problema não foi capacidade do modelo, foi meu pedido. “Melhorar” é opinião, não objetivo. Quando reformulei — manter os status, preservar os filtros, reduzir o espaçamento dos cards e garantir uso em monitor pequeno — a entrega foi menor, menos impressionante e muito mais útil.
+Um exemplo simples: pedi para um agente “melhorar a tela de tarefas” de um painel que eu mantinha. O resultado veio bonito, mas mudou nomes de status que a equipe usava, escondeu filtros importantes e criou uma animação que atrasava o uso diário. O problema não foi capacidade do modelo, foi meu pedido. “Melhorar” é opinião, não objetivo. Quando reformulei - manter os status, preservar os filtros, reduzir o espaçamento dos cards e garantir uso em monitor pequeno - a entrega foi menor, menos impressionante e muito mais útil.
 
 Também delego em camadas. Mantenho comigo decisões de produto, mudanças irreversíveis e tudo que envolve dinheiro, acesso ou dados de outras pessoas. Para o agente, entrego investigação, rascunho, comparação de alternativas, implementação delimitada, testes e revisão. Não é regra de status, é regra de responsabilidade: quem assina a decisão precisa entender o que está assinando.
 
@@ -272,13 +272,13 @@ Escalação é a outra metade. Escalar não é chamar alguém mais importante qu
 
 Por isso incluo pontos de parada nas instruções: parar e me chamar diante de contradição entre pedido e código, necessidade de apagar dados, dependência nova, custo inesperado ou toque em área fora do escopo. Isso não enfraquece a autonomia. Autonomia sem ponto de parada vira teimosia automatizada.
 
-A atenção do regente é o recurso mais escasso. Chamo de regente quem coordena — eu ou um agente principal orquestrando outros. O regente não precisa fazer tudo, mas precisa saber onde olhar. Se gasto atenção revisando cada vírgula de um rascunho descartável, sobra pouco para conferir a migração que pode derrubar a produção. Se não reviso nada, viro carimbo.
+A atenção do regente é o recurso mais escasso. Chamo de regente quem coordena - eu ou um agente principal orquestrando outros. O regente não precisa fazer tudo, mas precisa saber onde olhar. Se gasto atenção revisando cada vírgula de um rascunho descartável, sobra pouco para conferir a migração que pode derrubar a produção. Se não reviso nada, viro carimbo.
 
-Classifico o que merece atenção em três níveis. Baixo: tarefas reversíveis e de pouco impacto, como organizar lista ou resumir documento; confiro por amostragem. Médio: implementação que afeta usuários, mas pode ser revertida, como tela nova ou relatório; reviso o resultado e peço evidência de verificação. Alto: ação irreversível ou sensível — publicar, apagar, cobrar, conceder acesso, enviar mensagem em meu nome; quero resumo completo e aprovo explicitamente.
+Classifico o que merece atenção em três níveis. Baixo: tarefas reversíveis e de pouco impacto, como organizar lista ou resumir documento; confiro por amostragem. Médio: implementação que afeta usuários, mas pode ser revertida, como tela nova ou relatório; reviso o resultado e peço evidência de verificação. Alto: ação irreversível ou sensível - publicar, apagar, cobrar, conceder acesso, enviar mensagem em meu nome; quero resumo completo e aprovo explicitamente.
 
 Por fim, peço registro curto do que foi feito, descartado e deixado pendente. Não quero relatório literário, quero rastreabilidade. Se amanhã eu não lembrar por que um campo foi renomeado, o registro me salva. Se outro agente continuar, não precisa adivinhar meu raciocínio. Memória boa não é lembrar de tudo: é deixar o caminho marcado nos lugares certos.
 
-## Capítulo 12 — Helpers: delegando para modelos menores
+## Capítulo 12 - Helpers: delegando para modelos menores
 
 Nem toda tarefa merece o modelo maior. Uso modelos menores como helpers para trabalhos delimitados: classificar itens, extrair campos, resumir registros, gerar variações, conferir padrão, transformar lista bagunçada em tabela. São tarefas em que velocidade, custo e volume importam mais que raciocínio profundo.
 
@@ -286,7 +286,7 @@ Meu erro comum era tratar helper como agente completo em miniatura. Eu passava p
 
 Um uso que funciona é triagem. Quando recebo dezenas de itens e preciso separar urgente, rotina e espera, defino as categorias, dou dois ou três exemplos de cada uma e peço saída em estrutura fixa. O helper classifica; eu reviso os casos limítrofes. O ganho não é eliminar minha revisão, é fazer eu revisar primeiro o que importa.
 
-Outro uso é extração. Em vez de pedir que o modelo “entenda” um documento inteiro, peço campos específicos: data, responsável, valor, prazo, status. Se o campo não existir, deve voltar vazio, não inventado. Essa instrução simples — “se não estiver no texto, deixe em branco” — evita muito erro. Modelo de linguagem gosta de completar padrões; meu trabalho é impedir que ele complete o que não foi dado.
+Outro uso é extração. Em vez de pedir que o modelo “entenda” um documento inteiro, peço campos específicos: data, responsável, valor, prazo, status. Se o campo não existir, deve voltar vazio, não inventado. Essa instrução simples - “se não estiver no texto, deixe em branco” - evita muito erro. Modelo de linguagem gosta de completar padrões; meu trabalho é impedir que ele complete o que não foi dado.
 
 Minha regra é simples: helper recebe tarefa estreita, com exemplo e critério de parada. Evito pedir decisão de arquitetura, interpretação de regra ambígua, tratamento de exceção rara ou ação sobre sistema real sem supervisão. Também evito encadear muitos helpers sem conferência no meio: um erro pequeno na primeira etapa vira premissa da segunda, e o resultado final pode ser coerente construído sobre dado falso.
 
@@ -294,7 +294,7 @@ Quando o volume é grande, testo antes com amostra pequena. Pego dez itens, rodo
 
 Helper bom é o que consigo supervisionar sem esforço. Se revisar a saída dá mais trabalho que fazer a tarefa, a delegação falhou. Se ele entrega primeira versão organizada, com incertezas marcadas, cumpriu o papel. Não preciso que seja brilhante; preciso que seja previsível.
 
-## Capítulo 13 — MCP: ferramentas, dados e servidores locais de contexto
+## Capítulo 13 - MCP: ferramentas, dados e servidores locais de contexto
 
 Por muito tempo, meu uso de agentes foi limitado ao texto que eu colava na conversa. Copiava trecho de código, descrevia um erro, resumia um documento e torcia para ter incluído o contexto certo. Quando faltava contexto, o modelo preenchia a lacuna com suposição razoável. Às vezes acertava; às vezes inventava função que não existia ou comportamento que o sistema não tinha.
 
@@ -310,13 +310,13 @@ Exemplo prático: em um projeto web, permito que o agente leia o repositório, r
 
 Outro exemplo é documentação viva. Em vez de manual enorme que ninguém atualiza, exponho as fontes que já existem: README, notas de decisão, esquema do banco, lista de rotas. O agente responde a partir delas. Quando a fonte está desatualizada, o erro aparece e corrijo a fonte, não só a resposta. Com o tempo, a documentação deixa de ser enfeite e vira infraestrutura.
 
-Trato MCP como porta com fechadura, não parede derrubada: chave limitada, registro de passagem e possibilidade de fechar quando eu quiser. Com essa disciplina, o ganho é grande — menos cópia manual, menos suposição, mais verificação. Sem ela, o ganho vira exposição.
+Trato MCP como porta com fechadura, não parede derrubada: chave limitada, registro de passagem e possibilidade de fechar quando eu quiser. Com essa disciplina, o ganho é grande - menos cópia manual, menos suposição, mais verificação. Sem ela, o ganho vira exposição.
 
-## Capítulo 14 — Rotinas: checagens que rodam sem serem pedidas
+## Capítulo 14 - Rotinas: checagens que rodam sem serem pedidas
 
 Existe um tipo de trabalho que só lembro de fazer quando já deu problema: conferir se o site continua no ar, se o certificado está perto de vencer, se uma fila acumulou, se o backup rodou, se uma página importante mudou. São checagens simples, mas dependem de memória humana, e memória humana é um péssimo agendador.
 
-Rotinas são checagens programadas que rodam sem eu pedir, dentro de regras que defini antes. Elas observam, comparam com o estado anterior e só me chamam quando há algo relevante. Rotina boa é silenciosa quando está tudo normal. Se ela avisa todo dia que nada mudou, em pouco tempo paro de ler — e ignoro também o aviso importante.
+Rotinas são checagens programadas que rodam sem eu pedir, dentro de regras que defini antes. Elas observam, comparam com o estado anterior e só me chamam quando há algo relevante. Rotina boa é silenciosa quando está tudo normal. Se ela avisa todo dia que nada mudou, em pouco tempo paro de ler - e ignoro também o aviso importante.
 
 Monto rotinas com quatro elementos. Fonte: onde buscar a informação. Comparação: o que conta como mudança. Filtro: o que merece aviso e o que é ruído. Ação permitida: só avisar ou também corrigir algo simples? Na maioria dos casos, prefiro que avise e pare. Automação que corrige sozinha, sem eu entender o critério, pode trocar um problema pequeno por um novo.
 
@@ -328,7 +328,7 @@ Também uso rotinas para obrigações recorrentes: documento fiscal, renovação
 
 O maior cuidado é com falso positivo. Aviso demais destrói credibilidade; aviso de menos vira enfeite. Ajusto o filtro pelo incômodo real, porque cada aviso desnecessário me ensina a ignorar o próximo. Prefiro poucas rotinas bem escolhidas e reviso de tempos em tempos se ainda fazem sentido. Rotina que ninguém lê deve ser corrigida ou desligada.
 
-Quando funciona bem, a rotina devolve atenção. Paro de carregar na cabeça uma lista de conferências pequenas e confio em um sistema que só fala quando precisa. Isso não elimina minha responsabilidade — se a rotina falhar, o problema continua meu — mas muda onde gasto energia: menos vigilância manual, mais decisão quando o aviso chega.
+Quando funciona bem, a rotina devolve atenção. Paro de carregar na cabeça uma lista de conferências pequenas e confio em um sistema que só fala quando precisa. Isso não elimina minha responsabilidade - se a rotina falhar, o problema continua meu - mas muda onde gasto energia: menos vigilância manual, mais decisão quando o aviso chega.
 
 ## Glossário
 

@@ -36,7 +36,7 @@ Era uma época em que quase tudo precisava ser feito do zero. Se hoje usamos Red
 ## O protocolo proprietário: do V5 ao V31
 
 O **protocolo binário** do Habbo teve várias versões famosas, como **V5** e **V31**.
-Esses protocolos definem como cliente e servidor conversavam — desde o envio de mensagens no chat até o movimento de um avatar dentro de um quarto.
+Esses protocolos definem como cliente e servidor conversavam - desde o envio de mensagens no chat até o movimento de um avatar dentro de um quarto.
 
 A escolha por um protocolo binário tinha duas vantagens:
 
@@ -58,4 +58,4 @@ Até hoje, essa arquitetura baseada em **cliente leve + protocolo binário** per
 O caso do Habbo mostra que não é preciso depender das tecnologias mais recentes para construir algo **escalável e duradouro**.
 Com criatividade e uma boa arquitetura, a Sulake criou um MMO social que sobreviveu a décadas de mudanças tecnológicas.
 
-Mais importante ainda: o Habbo é um exemplo de como **decisões técnicas bem pensadas** — como protocolos binários otimizados e um servidor customizado — podem criar sistemas robustos, mesmo em um cenário limitado como o início dos anos 2000.
+Mais importante ainda: o Habbo é um exemplo de como **decisões técnicas bem pensadas** - como protocolos binários otimizados e um servidor customizado - podem criar sistemas robustos, mesmo em um cenário limitado como o início dos anos 2000.

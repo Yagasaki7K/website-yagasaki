@@ -48,7 +48,7 @@ Aqui está o prompt exato para o Muse montar tudo sozinho, só chamando para log
 Configure tudo sozinho. Só me chame pra login ou decisão:
 1. Entra na Lightning AI (platform.lightning.ai) com minha conta Google e cria um Studio na máquina Default CPU Free.
 2. Compila o llama.cpp mais recente.
-3. Baixa o Qwen4-35B-A3B Uncensored AD-IQ2_XS + Repair LoRA do Hugging Face (AtomicChat) pro disco local da máquina — nunca pro disco de rede.
+3. Baixa o Qwen4-35B-A3B Uncensored AD-IQ2_XS + Repair LoRA do Hugging Face (AtomicChat) pro disco local da máquina - nunca pro disco de rede.
 4. Sobe o llama-server só em CPU, contexto 32k, KV cache q8 e testa velocidade real.
 5. Cria um bot no Telegram comigo pelo @BotFather e roda ele direto no Studio falando com o modelo em localhost.
 6. Deixa script pra subir modelo + bot de novo depois de hibernar/reiniciar e trava só no meu chat id.

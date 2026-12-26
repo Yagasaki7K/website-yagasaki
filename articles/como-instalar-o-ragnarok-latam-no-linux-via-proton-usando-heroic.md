@@ -11,7 +11,7 @@ date: "2025-03-06"
 Se você é das antigas e jogou Ragnarok, deve ter ficado sabendo que o Ragnarok Latam, criado pela Gravity, está de volta
 e trazendo nostalgia a todos.
 
-Se você quer rodar o **Ragnarok LATAM** no Linux, dá pra fazer funcionar perfeitamente com o **Heroic Games Launcher** e **Proton GE**. Este passo a passo foi testado e comprovado — tudo graças ao **aleex5**, que descobriu esse método e compartilhou com a comunidade.
+Se você quer rodar o **Ragnarok LATAM** no Linux, dá pra fazer funcionar perfeitamente com o **Heroic Games Launcher** e **Proton GE**. Este passo a passo foi testado e comprovado - tudo graças ao **aleex5**, que descobriu esse método e compartilhou com a comunidade.
 
 ---
 
@@ -113,7 +113,7 @@ Se tudo estiver configurado certo, o Ragnarok vai iniciar sem problemas!
 
 ## 🙌 Agradecimentos
 
-Agradecimento especial ao **@aleex5**, que descobriu essa configuração e compartilhou com a galera — salvando a comunidade Linux que queria reviver esse clássico!
+Agradecimento especial ao **@aleex5**, que descobriu essa configuração e compartilhou com a galera - salvando a comunidade Linux que queria reviver esse clássico!
 
 ---
 

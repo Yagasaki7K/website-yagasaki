@@ -1,6 +1,6 @@
 ---
 title: Monolito, Microserviço e Serverless - Entenda as Diferenças de Forma Clara
-excerpt: "Neste artigo você vai entender, com clareza e sem enrolação, os conceitos de monolito, microserviços e serverless — além de saber quando escolher cada arquitetura."
+excerpt: "Neste artigo você vai entender, com clareza e sem enrolação, os conceitos de monolito, microserviços e serverless - além de saber quando escolher cada arquitetura."
 image: https://images.unsplash.com/photo-1700165644892-3dd6b67b25bc?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
 tags: ["Arquitetura", "Software", "Design"]
 date: "2025-06-27"
@@ -8,7 +8,7 @@ date: "2025-06-27"
 
 ![](https://images.unsplash.com/photo-1700165644892-3dd6b67b25bc?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
 
-> Neste artigo você vai entender, com clareza e sem enrolação, os conceitos de arquitetura mais usados como **monolito**, **microserviços** e **serverless** — além de saber quando escolher cada arquitetura.
+> Neste artigo você vai entender, com clareza e sem enrolação, os conceitos de arquitetura mais usados como **monolito**, **microserviços** e **serverless** - além de saber quando escolher cada arquitetura.
 
 ---
 
