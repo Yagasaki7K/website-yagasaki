@@ -20,13 +20,13 @@ date: "2022-02-04"
 
 Imaginemos um restaurante, certo? Acho que essa é a melhor analogia que existe para explicar a situação. Temos a área de serviço, aonde os clientes chegam, pedem o cardápio, fazem o seu pedido, temos a área da cozinha e os garçons. Entenda que o front-end referente ao restaurante, ele é a área de serviço, ele é a costumização do ambiente para receber o cliente e deixar tudo atrativo para que o cliente possa usar o ambiente.
 
-Ele é o layout interativo, aquele design bonito, aquela página foda, tudo funciona ali, esse é o front-end, o cara responsável por deixar o restaurante mais bonito. Por isso chamamos ele de “client — cliente do inglês”.
+Ele é o layout interativo, aquele design bonito, aquela página foda, tudo funciona ali, esse é o front-end, o cara responsável por deixar o restaurante mais bonito. Por isso chamamos ele de “client - cliente do inglês”.
 
 ### Back-end
 
 Quando um cliente faz alguma solicitação, ela é passada para o garçom (API) que vai até a cozinha (back-end), faz o que precisa ser feito e depois devolve o que cliente solicitou ao front-end. Então ele é o responsável pela cozinha, tudo que acontece debaixo dos panos, seja para receber informações de um CPF de um cidadão e devolver ao front, seja para pegar informações de um cliente, uma receita de bolo que esteja no banco de dados, o nome de restaurantes e seus pedidos no iFood, tudo isso.
 
-Por isso chamamos ele de “server — servidor do inglês”, porque ele serve as informações ao front.
+Por isso chamamos ele de “server - servidor do inglês”, porque ele serve as informações ao front.
 
 ### Fullstack
 

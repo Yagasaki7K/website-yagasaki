@@ -8,9 +8,9 @@ date: "2022-03-18"
 
 ![](https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80 "Christin Hume")
 
-> _"Graças a uma live na Twitch pelo @NandoSangenetto em entrevista com a @Pachicodes, atual DevRel da Github — e uma das membras …"_
+> _"Graças a uma live na Twitch pelo @NandoSangenetto em entrevista com a @Pachicodes, atual DevRel da Github - e uma das membras …"_
 
-Graças a uma live na Twitch pelo @NandoSangenetto em entrevista com a @Pachicodes, atual DevRel da Github — e uma das membras da Kalify Community — pude ter uma noção e uma visão geral do que era um assunto um tanto como complexo e perdido para mim, mas que foi esclarecedor graças a essa live, o que é um Dev Rel!
+Graças a uma live na Twitch pelo @NandoSangenetto em entrevista com a @Pachicodes, atual DevRel da Github - e uma das membras da Kalify Community - pude ter uma noção e uma visão geral do que era um assunto um tanto como complexo e perdido para mim, mas que foi esclarecedor graças a essa live, o que é um Dev Rel!
 
 Vamos por partes, tive referências de vários projetos, livros e artigos para chegar nessa linha de raciocínio que compartilho com vocês e claro, deixo tudo mais fácil de se entender.
 
@@ -24,7 +24,7 @@ Os DevRels, vem de Developer Relations, ou seja, relacionamentos entre desenvolv
 
 A responsabilidade desse membro é criar conteúdo para a comunidade, seja através de artigos, palestras, podcasts, vídeos, entre outros. Ou seja, ter sua marca, fazer parte da comunidade.
 
-Geralmente esses membros respondem perguntas da comunidade, fazem perguntas para gerar um engajamento maior e ajudar outros desenvolvedores, eles escutam o que as comunidades estão falando, o que pode ser aprimorado, o que pode ser alterado, o que é que está em alta, enfim, são os responsáveis por fazer a ponte entre a empresa e o desenvolvedor nas comunidades. Eles pegam essas informações, e alinham com a empresa para deixar o produto mais amigável ao desenvolvedor — principalmente se for um recurso para esse nicho em específico.
+Geralmente esses membros respondem perguntas da comunidade, fazem perguntas para gerar um engajamento maior e ajudar outros desenvolvedores, eles escutam o que as comunidades estão falando, o que pode ser aprimorado, o que pode ser alterado, o que é que está em alta, enfim, são os responsáveis por fazer a ponte entre a empresa e o desenvolvedor nas comunidades. Eles pegam essas informações, e alinham com a empresa para deixar o produto mais amigável ao desenvolvedor - principalmente se for um recurso para esse nicho em específico.
 
 Deu para ter um pouco do entendimento da jogada?
 
@@ -32,7 +32,7 @@ Deu para ter um pouco do entendimento da jogada?
 
 Um dos pontos é, seja uma desenvolvedora ou desenvolvedor que realmente faz parte da comunidade, comece escrevendo artigos. Você pode usar o Medium, Twitter, Dev.To, Notion ou até mesmo seu próprio blog, mas escreva, construa o seu perfil na comunidade e seja reconhecido aos poucos. Você pode escrever sobre o que está aprendendo ou ensinar algo que acabou de aprender ou até mesmo que saiba bem a tempos.
 
-Esse é um dos pontos em que nem eu entrei ainda e acho difícil, ainda mais na velocidade em que se consomem conteúdos e as comunidades se conversam, mas, planeje fazer palestras, seja em meetings, conferências, organize com a prefeitura da sua cidade — não se desanime se houver poucas pessoas interessadas — compartilhe conhecimento, seja reconhecido, mostre que através dos seus artigos, você é capaz de lecionar ou guiar pessoas para que sejam desenvolvedoras e que sejam capazes de compartilhar isso com a sociedade.
+Esse é um dos pontos em que nem eu entrei ainda e acho difícil, ainda mais na velocidade em que se consomem conteúdos e as comunidades se conversam, mas, planeje fazer palestras, seja em meetings, conferências, organize com a prefeitura da sua cidade - não se desanime se houver poucas pessoas interessadas - compartilhe conhecimento, seja reconhecido, mostre que através dos seus artigos, você é capaz de lecionar ou guiar pessoas para que sejam desenvolvedoras e que sejam capazes de compartilhar isso com a sociedade.
 
 Seja ativo na comunidade, seja através do Discord, Twitter, Twitch ou Dev.to, faça a sua marca, compartilhe conhecimento, saiba se conectar e ajudar outros desenvolvedores, isso gerará uma reputação em cima de seu perfil, um certo peso, em que as pessoas vão atrás de você para conseguir conhecimento e não ficar horas procurando na internet. Então seja ativo.
 

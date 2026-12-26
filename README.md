@@ -7,7 +7,7 @@
 [![React](https://img.shields.io/badge/React-19.3.1-61dafb?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 
-Personal website and portfolio of **Anderson Marlon** — software engineer, indie hacker and Taekwondo black belt — with a Markdown-powered blog, photo gallery and an on-device AI assistant.
+Personal website and portfolio of **Anderson Marlon** - software engineer, indie hacker and Taekwondo black belt - with a Markdown-powered blog, photo gallery and an on-device AI assistant.
 
 **Live site:** [https://yagasaki.vercel.app](https://yagasaki.vercel.app)
 
@@ -15,16 +15,16 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 
 ## Features
 
-- **Portfolio home** — intro, tech stack, featured projects (Campinas Fighters, MeuBoi), work experience and a contact form.
-- **Blog** — 119 articles written in Markdown, with search, reading-time estimates and per-article SEO.
-- **Article pages** — Markdown rendered to HTML with syntax highlighting, Open Graph / Twitter cards and canonical URLs.
-- **Photo gallery** — 125 photos with a lightbox modal and responsive grid.
-- **About / CV** — full résumé, courses and certifications.
-- **Taekwondo** — journey, belts and championships as a 1st Dan black belt at Campinas Fighters.
-- **Dark / light theme** — persisted in `localStorage`, respects `prefers-color-scheme`, applied before first paint to avoid flashing.
-- **December snow effect** — lightweight canvas snowfall, reduced when `prefers-reduced-motion` is set.
-- **RSS feed** — available at [`/rss.xml`](https://yagasaki.vercel.app/rss.xml).
-- **Automated dependency updates** — weekly via a reusable GitHub Actions workflow.
+- **Portfolio home** - intro, tech stack, featured projects (Campinas Fighters, MeuBoi), work experience and a contact form.
+- **Blog** - 119 articles written in Markdown, with search, reading-time estimates and per-article SEO.
+- **Article pages** - Markdown rendered to HTML with syntax highlighting, Open Graph / Twitter cards and canonical URLs.
+- **Photo gallery** - 125 photos with a lightbox modal and responsive grid.
+- **About / CV** - full résumé, courses and certifications.
+- **Taekwondo** - journey, belts and championships as a 1st Dan black belt at Campinas Fighters.
+- **Dark / light theme** - persisted in `localStorage`, respects `prefers-color-scheme`, applied before first paint to avoid flashing.
+- **December snow effect** - lightweight canvas snowfall, reduced when `prefers-reduced-motion` is set.
+- **RSS feed** - available at [`/rss.xml`](https://yagasaki.vercel.app/rss.xml).
+- **Automated dependency updates** - weekly via a reusable GitHub Actions workflow.
 
 ## 🛠️ Tech Stack
 
@@ -46,7 +46,7 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 
 ```text
 .
-├── .github/workflows/          # CI — Update Dependencies (reusable workflow)
+├── .github/workflows/          # CI - Update Dependencies (reusable workflow)
 ├── articles/                   # 119 Markdown blog posts
 ├── public/
 │   ├── photos/                 # Photo gallery images
@@ -85,7 +85,7 @@ Personal website and portfolio of **Anderson Marlon** — software engineer, ind
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) **20.9+** (required by Next.js 16)
-- [Bun](https://bun.sh/) (recommended — the repo ships `bun.lock`)
+- [Bun](https://bun.sh/) (recommended - the repo ships `bun.lock`)
 
 ### Install
 
@@ -142,9 +142,9 @@ Your content here, in Markdown.
 
 ## Deployment
 
-The site deploys automatically on [Vercel](https://vercel.com/) — every push to `main` triggers a production build and deploy at [yagasaki.vercel.app](https://yagasaki.vercel.app).
+The site deploys automatically on [Vercel](https://vercel.com/) - every push to `main` triggers a production build and deploy at [yagasaki.vercel.app](https://yagasaki.vercel.app).
 
-To deploy your own copy, import the repository in the [Vercel dashboard](https://vercel.com/new) — no environment variables are required for the default build.
+To deploy your own copy, import the repository in the [Vercel dashboard](https://vercel.com/new) - no environment variables are required for the default build.
 
 ## Automation
 
@@ -154,7 +154,7 @@ To deploy your own copy, import the repository in the [Vercel dashboard](https:/
 
 ## Author
 
-**Anderson Marlon** — Software Engineer
+**Anderson Marlon** - Software Engineer
 
 - Website: [yagasaki.vercel.app](https://yagasaki.vercel.app)
 - GitHub: [@Yagasaki7K](https://github.com/Yagasaki7K)

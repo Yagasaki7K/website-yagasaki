@@ -8,9 +8,9 @@ date: "2021-12-18"
 
 ![](https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=872&q=80 "Christopher Gower")
 
-> _"Vou contar a minha experiência que tive ao desenvolver esse blog — o blog passado — e isso vai contar até mesmo quando eu tive o contato pela primeira vez com o NextJS."_
+> _"Vou contar a minha experiência que tive ao desenvolver esse blog - o blog passado - e isso vai contar até mesmo quando eu tive o contato pela primeira vez com o NextJS."_
 
-Vou contar a minha experiência que tive ao desenvolver esse blog — o blog passado — e isso vai contar até mesmo quando eu tive o contato pela primeira vez com o NextJS.
+Vou contar a minha experiência que tive ao desenvolver esse blog - o blog passado - e isso vai contar até mesmo quando eu tive o contato pela primeira vez com o NextJS.
 
 Eu tinha visto um tutorial sobre criar um blog com NextJS e MongoDB como contador de visitas pela Rocketseat. Achei interessante e até usei no primeiro evento da Aperture Laboratories, na edição Mercury, muita gente aprendeu, tirou dúvidas e viu como era simples desenvolver e para mim, foi a maior bagunça mais bem explicada que eu tive, um desastre, pessoalmente falando. Mas como muita gente gostou, não me importei e várias pessoas carregam o selo de ter participado desse evento.
 
@@ -20,7 +20,7 @@ Eu até tempos atrás, nunca havia mexido com NextJS, depois disso comecei a tra
 
 A aplicação, um site de comparadores de cartão de crédito pela Cenário Capital, você pode conferir ela em [https://cartaodecreditos.com.br/](https://cartaodecreditos.com.br?ref=yagasaki.dev/blog) e foi uma baita experiência, um nível de adaptação e entender código dos outros que não achei que conseguiria a tempo.
 
-Hoje, cinco meses depois, coloquei na minha cabeça que eu tinha que montar meu próprio blog, ficar dependendo de sites como Polywork, Medium, Linkedin, Twitter é um negócio muito separado e eu preciso é de foco, um lugar para compartilhar e ficar apenas ali, sendo algo meu e único e dessa vez em código aberto — não seria justo com quem está aprendendo agora.
+Hoje, cinco meses depois, coloquei na minha cabeça que eu tinha que montar meu próprio blog, ficar dependendo de sites como Polywork, Medium, Linkedin, Twitter é um negócio muito separado e eu preciso é de foco, um lugar para compartilhar e ficar apenas ali, sendo algo meu e único e dessa vez em código aberto - não seria justo com quem está aprendendo agora.
 
 O blog foi desenvolvido com o template do NextJS para blogs, não tem muito segredo, o design dele foi apenas reformulado em questão de cores, não mexi muito na estética e deixei as coisas em português, incluindo a formatação da data, daí para frente só alegria, exceto por uma questão. Replicar a página inicial.
 
