@@ -38,9 +38,9 @@ Quem defende o uso do input de número tem preocupações legítimas, principalm
 - Em dispositivos móveis, exibe teclado numérico
 - Facilita o uso por leitores de tela
 
-Também existem críticas válidas ao **uso excessivo de JavaScript** (culpado!). Eu entendo a aversão de algumas pessoas ao JavaScript. No entanto, todos os formulários complexos que construí exigiram uso intenso de JavaScript — é a única forma de fornecer feedback instantâneo e lógica condicional dinâmica. O **Keenforms** depende fortemente de JavaScript, especificamente React.
+Também existem críticas válidas ao **uso excessivo de JavaScript** (culpado!). Eu entendo a aversão de algumas pessoas ao JavaScript. No entanto, todos os formulários complexos que construí exigiram uso intenso de JavaScript - é a única forma de fornecer feedback instantâneo e lógica condicional dinâmica. O **Keenforms** depende fortemente de JavaScript, especificamente React.
 
-Mesmo assim, há **muitos problemas** com inputs de número quando se trata de lógica complexa e condicional — principalmente relacionados ao JavaScript — e por isso, nos últimos anos, decidi evitá-los.
+Mesmo assim, há **muitos problemas** com inputs de número quando se trata de lógica complexa e condicional - principalmente relacionados ao JavaScript - e por isso, nos últimos anos, decidi evitá-los.
 
 Vale notar que não estou sozinho nesse posicionamento. O **governo do Reino Unido** publicou um artigo detalhando vários problemas relacionados ao input de número.
 

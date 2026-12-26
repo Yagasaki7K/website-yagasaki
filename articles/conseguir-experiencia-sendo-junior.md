@@ -16,13 +16,13 @@ Quando terminei meu curso de Web Design / Design Gráfico em Dezembro de 2014, n
 
 <!--truncate-->
 
-Depois disso tive que interromper o curso para fazer o Alistamento Militar Obrigatório — que de obrigatório não tive nada, já que eu era voluntário — o que foi uma baita experiência e recomendo para todos, isso inclusive melhorou meus aspectos de comunicação, entender como funciona cada procedimento e vários outros quesitos que vou deixar para outra publicação.
+Depois disso tive que interromper o curso para fazer o Alistamento Militar Obrigatório - que de obrigatório não tive nada, já que eu era voluntário - o que foi uma baita experiência e recomendo para todos, isso inclusive melhorou meus aspectos de comunicação, entender como funciona cada procedimento e vários outros quesitos que vou deixar para outra publicação.
 
-Depois que eu saí do Exército fiquei dois anos sem emprego, até mudar de cidade — uma baita loucura — e começar a trabalhar em um restaurante a 622km da minha casa. Isso ampliou muito meu entendimento de como funciona a cabeça do cliente, como funciona cada processo de um restaurante, a preparação, o procedimento, a metodologia para criação de um hamburguer, precificação e muito mais.
+Depois que eu saí do Exército fiquei dois anos sem emprego, até mudar de cidade - uma baita loucura - e começar a trabalhar em um restaurante a 622km da minha casa. Isso ampliou muito meu entendimento de como funciona a cabeça do cliente, como funciona cada processo de um restaurante, a preparação, o procedimento, a metodologia para criação de um hamburguer, precificação e muito mais.
 
 Só então, depois disso, quando voltei para Campinas por conta da pandemia, eu comecei a trabalhar como Desenvolvedor Front-End de verdade. Pois nesse período onde eu fazia várias outras coisas, eu aumentei meu portfólio, melhorei meu Github e fui conhecendo processos e pessoas.
 
-Não se sinta mal por não conseguir um emprego nessa área ainda, talvez lhe falte experiência em outros âmbitos, talvez, comunicativo, melhorar em um aspecto da linguagem ou qualquer outra coisa, melhore a si mesmo para que os outros possam receber essa melhoria. Entenda que todo currículo que a gente entrega, inicialmente vai para o RH — que raramente vai entender de fato o que um projeto precisa — quando essa pessoa do Recursos Humanos mostra para o responsável pelo projeto, aí chega os termos técnicos, as avaliações mais acirradas, mas se seu portfólio não chamar atenção nem para o avaliador inicial, como vai chegar até o responsável pelo projeto?
+Não se sinta mal por não conseguir um emprego nessa área ainda, talvez lhe falte experiência em outros âmbitos, talvez, comunicativo, melhorar em um aspecto da linguagem ou qualquer outra coisa, melhore a si mesmo para que os outros possam receber essa melhoria. Entenda que todo currículo que a gente entrega, inicialmente vai para o RH - que raramente vai entender de fato o que um projeto precisa - quando essa pessoa do Recursos Humanos mostra para o responsável pelo projeto, aí chega os termos técnicos, as avaliações mais acirradas, mas se seu portfólio não chamar atenção nem para o avaliador inicial, como vai chegar até o responsável pelo projeto?
 
 ### Impressione!
 

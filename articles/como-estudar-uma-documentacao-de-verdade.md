@@ -12,7 +12,7 @@ Muita gente acha que basta **ler a documentação** para entender completamente 
 
 ### 1. Comece pela documentação
 
-Parece óbvio, mas muitos pulam essa etapa e preferem usar direto a Inteligência Artificial. A documentação ainda é a fonte mais confiável — e deve ser seu primeiro contato.
+Parece óbvio, mas muitos pulam essa etapa e preferem usar direto a Inteligência Artificial. A documentação ainda é a fonte mais confiável - e deve ser seu primeiro contato.
 
 ### 2. Estude com exemplo prático
 
@@ -40,7 +40,7 @@ Vale lembrar que documentações pouco conhecidas, que tenham sido atualizadas D
 
 ### 4. O erro faz parte
 
-Se você anotou algo que não bate com a documentação, significa que errou — e isso é bom!
+Se você anotou algo que não bate com a documentação, significa que errou - e isso é bom!
 
 - Leia de novo a documentação.
 - Teste o comando mais uma vez.

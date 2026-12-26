@@ -1,5 +1,5 @@
 ---
-title: Golang — Entendendo Goroutines e Canais Sem Buffer
+title: Golang - Entendendo Goroutines e Canais Sem Buffer
 excerpt: "A linguagem de programação Go é conhecida por sua simplicidade e poderosos recursos de concorrência. Canais são construções-chave de concorrência em Go, permitindo comunicação e sincronização eficientes entre goroutines. Este artigo compara dois exemplos diferentes de uso de canais em Go, com foco no uso de goroutines e na comunicação por canais sem buffer"
 image: https://miro.medium.com/v2/resize:fit:720/format:webp/1*hgfbvdDDm8WFopSQIN3hYw.png
 tags: ["Go", "Goroutines", "Buffer"]
@@ -68,4 +68,4 @@ func main() {
 - O Exemplo 2 demonstra os possíveis problemas que podem surgir de uma comunicação direta por canal feita de forma inadequada.
 - Entender as diferenças entre essas abordagens e suas implicações é crucial ao projetar e implementar aplicações concorrentes em Go.
 
-Artigo original: [Golang — Understanding Goroutines and Unbuffered Channels](https://medium.com/@pengcheng1222/golang-understanding-goroutines-and-unbuffered-channels-c6f3fc377304)
+Artigo original: [Golang - Understanding Goroutines and Unbuffered Channels](https://medium.com/@pengcheng1222/golang-understanding-goroutines-and-unbuffered-channels-c6f3fc377304)

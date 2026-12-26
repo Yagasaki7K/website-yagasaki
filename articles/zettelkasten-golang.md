@@ -469,7 +469,7 @@ Isso acontece porque **`x` e `*y` apontam para o mesmo local na memória**.
 - Use valores quando:
     - quiser segurança e isolamento
 
-Ponteiros não tornam o código mais “preciso” — eles tornam o código **mutável**.
+Ponteiros não tornam o código mais “preciso” - eles tornam o código **mutável**.
 
 Outro exemplo:
 
@@ -532,7 +532,7 @@ func main() {
 
 Vale lembrar que **goroutines não possuem ordem de execução garantida**. Elas podem ser executadas mais cedo ou mais tarde, dependendo das decisões do **scheduler do runtime do Go** e do tempo de execução de cada função.
 
-Por isso, se chamarmos duas funções — por exemplo, `go getHello()` e `go getWorld()` — para serem executadas concorrentemente dentro de um loop, o resultado pode variar a cada execução. Saídas como `Hello, Hello, World, Hello, World, World` são perfeitamente possíveis.
+Por isso, se chamarmos duas funções - por exemplo, `go getHello()` e `go getWorld()` - para serem executadas concorrentemente dentro de um loop, o resultado pode variar a cada execução. Saídas como `Hello, Hello, World, Hello, World, World` são perfeitamente possíveis.
 
 Isso acontece porque **a ordem não é determinística**; o que define o resultado é o tempo de execução de cada goroutine e o escalonamento feito pelo runtime, desde que a função `main()` não seja encerrada antes da conclusão das goroutines.
 
@@ -540,7 +540,7 @@ Isso acontece porque **a ordem não é determinística**; o que define o resulta
 
 Channels são usados para comunicação e sincronização entre `goroutine`, permitindo o envio e recebimento de valores de forma segura.
 
-Embora possam ser utilizados para sinalizar quando uma `goroutine` terminou sua execução, `channel` não finalizam a função `main` por conta própria — eles apenas fornecem um mecanismo para que a `main` saiba quando pode encerrar com segurança.
+Embora possam ser utilizados para sinalizar quando uma `goroutine` terminou sua execução, `channel` não finalizam a função `main` por conta própria - eles apenas fornecem um mecanismo para que a `main` saiba quando pode encerrar com segurança.
 
 ```go
 package main

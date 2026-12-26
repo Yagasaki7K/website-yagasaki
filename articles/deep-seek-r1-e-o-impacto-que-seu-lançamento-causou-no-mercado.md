@@ -22,7 +22,7 @@ O **DeepSeek-R1** é um modelo generativo de linguagem grande (LLM) criado pelo 
 
 Agora, o que significa "capacidade de raciocínio" nesse contexto? Basicamente, ao invés de gerar uma resposta diretamente, o modelo primeiro "pensa em voz alta", gerando um texto interno antes de responder. Isso melhora significativamente a qualidade das respostas em comparação ao método direto.
 
-Mas, como mostrado acima, é importante destacar: o DeepSeek-R1 está no mesmo nível do OpenAI o1, **não** do OpenAI o3 (o modelo mais poderoso da OpenAI no momento). A ausência do o3 nos benchmarks apresentados pela DeepSeek não é coincidência — ninguém vai promover um comparativo que prejudique sua própria imagem.
+Mas, como mostrado acima, é importante destacar: o DeepSeek-R1 está no mesmo nível do OpenAI o1, **não** do OpenAI o3 (o modelo mais poderoso da OpenAI no momento). A ausência do o3 nos benchmarks apresentados pela DeepSeek não é coincidência - ninguém vai promover um comparativo que prejudique sua própria imagem.
 
 ---
 
@@ -36,7 +36,7 @@ Deixando claro: o trabalho da DeepSeek no R1 é extremamente avançado, e nada d
 
 ### Um modelo open source (mas nem tão acessível assim)
 
-O R1 é um modelo **open source e open weights**, o que significa que tanto o código quanto os pesos estão disponíveis publicamente. Na teoria, qualquer pessoa pode rodá-lo — desde que tenha o hardware necessário. E aqui está o problema: só para carregar o R1, são necessários **671 GB de memória de vídeo**.
+O R1 é um modelo **open source e open weights**, o que significa que tanto o código quanto os pesos estão disponíveis publicamente. Na teoria, qualquer pessoa pode rodá-lo - desde que tenha o hardware necessário. E aqui está o problema: só para carregar o R1, são necessários **671 GB de memória de vídeo**.
 
 ![](https://pbs.twimg.com/media/GiVUBNKWMAAlcVw?format=jpg&name=large)
 
@@ -58,7 +58,7 @@ Mas o que são destilações? Resumidamente, trata-se de versões menores e mais
 
 Se o DeepSeek-R1 não superou os modelos da OpenAI, por que o mercado foi tão afetado? A resposta está no **custo de treinamento**.
 
-Treinar modelos de IA é extremamente caro e depende de grandes quantidades de GPUs — algo que impulsionou o preço da Nvidia nos últimos anos. Porém, o método inovador da DeepSeek permite treinar IAs poderosas de forma **muito mais barata**, o que altera drasticamente as projeções futuras para empresas de hardware, como a Nvidia.
+Treinar modelos de IA é extremamente caro e depende de grandes quantidades de GPUs - algo que impulsionou o preço da Nvidia nos últimos anos. Porém, o método inovador da DeepSeek permite treinar IAs poderosas de forma **muito mais barata**, o que altera drasticamente as projeções futuras para empresas de hardware, como a Nvidia.
 
 ![](https://pbs.twimg.com/media/GiVV61uWEAAOj6n?format=jpg&name=large)
 

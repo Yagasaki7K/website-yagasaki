@@ -16,11 +16,11 @@ Montei um mega prompt que uso com o Claude/Cursor para sair do zero a uma arquit
 
 Antes de tudo, use o modelo OTIMO para seus prompts. Sem isso, você vai ter uma IA adivinhando sua intenção ao invés de entender.
 
-- **O** — Objetivo
-- **T** — Tom / Papel
-- **I** — Instruções específicas
-- **M** — Material / Contexto
-- **O** — Output esperado
+- **O** - Objetivo
+- **T** - Tom / Papel
+- **I** - Instruções específicas
+- **M** - Material / Contexto
+- **O** - Output esperado
 
 ## Defina o Papel da IA
 
