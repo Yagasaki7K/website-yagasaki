@@ -1,0 +1,277 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { parseArticle } from "../utils/frontmatter";
+import calculateReadingTime from "../utils/calculateReadingTime";
+import toPlainText from "../utils/toPlainText";
+import formatDate from "../utils/formatDate";
+import "../styles/home.css";
+
+const PAGE_SIZE = 20;
+
+const articlesDir = path.join(process.cwd(), "articles");
+const files = fs.readdirSync(articlesDir).filter((filename) => filename.endsWith(".md"));
+
+const posts = files.map((filename) => {
+    const slug = filename.replace(/\.md$/, "");
+    const markdownWithMeta = fs.readFileSync(path.join(articlesDir, filename), "utf-8");
+    const { frontmatter, content } = parseArticle(markdownWithMeta, slug, filename);
+    const readingTime = calculateReadingTime(toPlainText(content));
+
+    return {
+        slug,
+        frontmatter,
+        readingTime,
+        date: frontmatter.date,
+    };
+});
+
+posts.sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+
+const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+const visiblePosts = posts.slice(0, PAGE_SIZE);
+
+// Data the client-side search/pagination needs (same fields the React version
+// had in props); the full-text search still comes from /blog-index.json.
+const clientPosts = posts.map((post) => ({
+    slug: post.slug,
+    title: post.frontmatter.title,
+    excerpt: post.frontmatter.excerpt,
+    tags: post.frontmatter.tags ?? [],
+    date: post.frontmatter.date,
+    formattedDate: formatDate(post.frontmatter.date),
+    firstTag: post.frontmatter.tags?.[0] ?? "",
+    readingTime: post.readingTime,
+}));
+const clientPostsJson = JSON.stringify(clientPosts).replace(/</g, "\\u003c");
+---
+
+<BaseLayout
+    title="Blog"
+    description="Artigos sobre engenharia de software, IA, segurança e projetos de Anderson Marlon."
+    canonicalPath="/blog"
+    ogImage="/og-image.jpg"
+    ogType="website"
+>
+    <div class="home-details">
+        <div class="blogSearch">
+            <h1 class="title">Blog</h1>
+            <label class="sr-only" for="blog-search">Pesquisar artigos</label>
+            <input id="blog-search" type="search" class="search" placeholder="Pesquisar..." />
+            <p class="small" id="blog-search-loading" hidden>Carregando busca completa...</p>
+
+            <div class="article" id="blog-articles">
+                {
+                    visiblePosts.length > 0 ? (
+                        visiblePosts.map((post) => (
+                            <a href={`/artigo/${post.slug}`}>
+                                <div class="content">
+                                    <p class="title">{post.frontmatter.title}</p>
+                                    <p class="description">{post.frontmatter.excerpt}</p>
+                                    <p class="small">{`${formatDate(post.frontmatter.date)} • ${post.frontmatter.tags?.[0] ?? ""} • ${post.readingTime} min de leitura`}</p>
+                                </div>
+                            </a>
+                        ))
+                    ) : (
+                        <p>No articles found for your search.</p>
+                    )
+                }
+            </div>
+
+            {
+                totalPages > 1 ? (
+                    <nav class="pagination" id="blog-pagination" aria-label="Blog pages">
+                        <button type="button" id="blog-prev" disabled>
+                            Previous
+                        </button>
+                        <span aria-live="polite" id="blog-page-info">
+                            Page 1 of {totalPages}
+                        </span>
+                        <button type="button" id="blog-next">
+                            Next
+                        </button>
+                    </nav>
+                ) : null
+            }
+        </div>
+    </div>
+
+    <script type="application/json" id="blog-posts-data" set:html={clientPostsJson}></script>
+
+    <script>
+        const PAGE_SIZE = 20;
+
+        type BlogPost = {
+            slug: string;
+            title: string;
+            excerpt: string;
+            tags: string[];
+            date: string;
+            formattedDate: string;
+            firstTag: string;
+            readingTime: number;
+        };
+
+        type BlogIndexEntry = {
+            slug: string;
+            title: string;
+            excerpt: string;
+            tags?: string[];
+            date: string;
+            readingTime: number;
+            searchText: string;
+        };
+
+        const postsData = document.getElementById("blog-posts-data");
+        const posts: BlogPost[] = postsData?.textContent ? JSON.parse(postsData.textContent) : [];
+
+        const searchInput = document.getElementById("blog-search") as HTMLInputElement | null;
+        const loadingIndicator = document.getElementById("blog-search-loading");
+        const articleList = document.getElementById("blog-articles");
+        const pagination = document.getElementById("blog-pagination");
+        const prevButton = document.getElementById("blog-prev") as HTMLButtonElement | null;
+        const nextButton = document.getElementById("blog-next") as HTMLButtonElement | null;
+        const pageInfo = document.getElementById("blog-page-info");
+
+        let search = "";
+        let page = 1;
+        let searchIndex: BlogIndexEntry[] | null = null;
+        let loadingIndex = false;
+
+        // Same formatting as src/utils/formatDate.ts, for entries that only
+        // exist in /blog-index.json.
+        const formatDate = (date: string) => {
+            const d = new Date(date);
+            const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${day} de ${monthNames[d.getMonth()]}`;
+        };
+
+        const filteredPosts = (): BlogPost[] => {
+            const searchTerm = search.trim().toLowerCase();
+            if (!searchTerm) return posts;
+
+            if (searchIndex) {
+                return searchIndex
+                    .filter((entry) => {
+                        return (
+                            entry.title.toLowerCase().includes(searchTerm) ||
+                            entry.excerpt.toLowerCase().includes(searchTerm) ||
+                            entry.tags?.join(" ").toLowerCase().includes(searchTerm) ||
+                            entry.searchText.includes(searchTerm)
+                        );
+                    })
+                    .map((entry) => {
+                        const post = posts.find((item) => item.slug === entry.slug);
+                        return (
+                            post ?? {
+                                slug: entry.slug,
+                                title: entry.title,
+                                excerpt: entry.excerpt,
+                                tags: entry.tags ?? [],
+                                date: entry.date,
+                                formattedDate: formatDate(entry.date),
+                                firstTag: entry.tags?.[0] ?? "",
+                                readingTime: entry.readingTime,
+                            }
+                        );
+                    });
+            }
+
+            return posts.filter((post) => {
+                const title = post.title?.toLowerCase() || "";
+                const excerpt = post.excerpt?.toLowerCase() || "";
+                const tags = post.tags?.join(" ").toLowerCase() || "";
+                return title.includes(searchTerm) || excerpt.includes(searchTerm) || tags.includes(searchTerm);
+            });
+        };
+
+        const render = () => {
+            if (!articleList) return;
+
+            const filtered = filteredPosts();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            if (page > totalPages) page = totalPages;
+            const visiblePosts = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+            articleList.replaceChildren();
+
+            if (visiblePosts.length > 0) {
+                for (const post of visiblePosts) {
+                    const link = document.createElement("a");
+                    link.href = `/artigo/${post.slug}`;
+
+                    const content = document.createElement("div");
+                    content.className = "content";
+
+                    const title = document.createElement("p");
+                    title.className = "title";
+                    title.textContent = post.title;
+
+                    const description = document.createElement("p");
+                    description.className = "description";
+                    description.textContent = post.excerpt;
+
+                    const small = document.createElement("p");
+                    small.className = "small";
+                    small.textContent = `${post.formattedDate} • ${post.firstTag} • ${post.readingTime} min de leitura`;
+
+                    content.append(title, description, small);
+                    link.append(content);
+                    articleList.append(link);
+                }
+            } else {
+                const empty = document.createElement("p");
+                empty.textContent = "No articles found for your search.";
+                articleList.append(empty);
+            }
+
+            if (loadingIndicator) {
+                loadingIndicator.hidden = !(search.trim() && !searchIndex);
+            }
+
+            if (pagination) {
+                pagination.style.display = totalPages > 1 ? "" : "none";
+            }
+            if (prevButton) prevButton.disabled = page <= 1;
+            if (nextButton) nextButton.disabled = page >= totalPages;
+            if (pageInfo) pageInfo.textContent = `Page ${page} of ${totalPages}`;
+        };
+
+        const loadSearchIndex = () => {
+            if (searchIndex || loadingIndex) return;
+            loadingIndex = true;
+
+            fetch("/blog-index.json")
+                .then((response) => response.json())
+                .then((data: BlogIndexEntry[]) => {
+                    searchIndex = Array.isArray(data) ? data : [];
+                })
+                .catch(() => {
+                    searchIndex = [];
+                })
+                .finally(() => {
+                    loadingIndex = false;
+                    render();
+                });
+        };
+
+        searchInput?.addEventListener("input", () => {
+            search = searchInput.value;
+            page = 1;
+            if (search.trim()) loadSearchIndex();
+            render();
+        });
+
+        prevButton?.addEventListener("click", () => {
+            page = Math.max(1, page - 1);
+            render();
+        });
+
+        nextButton?.addEventListener("click", () => {
+            page = page + 1;
+            render();
+        });
+    </script>
+</BaseLayout>

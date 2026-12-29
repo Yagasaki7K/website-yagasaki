@@ -1,0 +1,114 @@
+---
+import fs from "fs";
+import path from "path";
+import { marked } from "marked";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import calculateReadingTime from "../../utils/calculateReadingTime";
+import { parseArticle } from "../../utils/frontmatter";
+import toPlainText from "../../utils/toPlainText";
+import formatDate from "../../utils/formatDate";
+import "../../styles/article.css";
+
+export function getStaticPaths() {
+    const articlesDirectory = path.join(process.cwd(), "articles");
+    const fileNames = fs.readdirSync(articlesDirectory);
+    return fileNames
+        .filter((fileName) => fileName.endsWith(".md"))
+        .map((fileName) => ({
+            params: { slug: fileName.replace(/\.md$/, "") },
+        }));
+}
+
+const slug = Astro.params.slug as string;
+const filePath = path.join(process.cwd(), "articles", `${slug}.md`);
+const markdownWithMeta = fs.readFileSync(filePath, "utf-8");
+const { frontmatter, content: markdownContent } = parseArticle(markdownWithMeta, slug, `${slug}.md`);
+
+marked.use({
+    renderer: {
+        heading({ tokens, depth }) {
+            const text = this.parser.parseInline(tokens);
+            const plain = text.replace(/<[^>]*>/g, "");
+            const id = plain
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, "")
+                .trim()
+                .replace(/\s+/g, "-");
+            return `<h${depth} id="${id}">${text}</h${depth}>\n`;
+        },
+    },
+});
+const content = (await marked(markdownContent)) || "";
+const readingTime = calculateReadingTime(toPlainText(markdownContent));
+const articleSlug = frontmatter.slug ?? slug;
+---
+
+<BaseLayout
+    title={frontmatter.title || "Post"}
+    description={frontmatter.excerpt || "Descrição indisponível"}
+    canonicalPath={`/artigo/${articleSlug}`}
+    ogImage={`/og/${articleSlug}.jpg`}
+    ogType="article"
+    articleDate={frontmatter.date}
+    tags={frontmatter.tags}
+>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/dracula.min.css"
+    />
+    <script
+        is:inline
+        defer
+        src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+        onload="window.hljs && window.hljs.highlightAll()"></script>
+
+    <div
+        id="reading-progress"
+        aria-hidden="true"
+        style="position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--red); z-index: 9999; transition: width 0.1s linear;"
+    >
+    </div>
+
+    <div class="article-details">
+        <div class="card card-page text">
+            <div class="title">
+                <h1 class="post-title">
+                    {frontmatter.title || "Título indisponível"}
+                </h1>
+            </div>
+
+            <div class="details">
+                <div class="date">
+                    <p>
+                        Publicado em <span>{formatDate(frontmatter.date)}</span>
+                    </p>
+                </div>
+                <div class="tags">
+                    <p class="minRead">
+                        Leitura de {readingTime} minutos
+                    </p>
+                </div>
+            </div>
+            <div class="post-body">
+                <div set:html={content} />
+            </div>
+        </div>
+    </div>
+
+    <script is:inline>
+        (function () {
+            var bar = document.getElementById("reading-progress");
+            if (!bar) return;
+            function updateProgress() {
+                var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                var progress = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
+                bar.style.width = progress + "%";
+            }
+            updateProgress();
+            window.addEventListener("scroll", updateProgress, { passive: true });
+            window.addEventListener("resize", updateProgress);
+        })();
+    </script>
+</BaseLayout>

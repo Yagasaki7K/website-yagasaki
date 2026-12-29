@@ -1,0 +1,165 @@
+/* Converted 1:1 from the styled-components block in Navigation.tsx. */
+.site-navigation {
+    background: var(--background);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17.5px 2rem;
+    max-width: 48rem;
+    margin: 0 auto;
+    z-index: 1000;
+    border-radius: 0 0 10px 10px;
+}
+
+.site-navigation .leftContent {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    font-family: var(--font-geist-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0;
+    margin: 0;
+}
+
+.site-navigation .leftContent a {
+    color: var(--gray);
+}
+
+.site-navigation .leftContent a:hover {
+    color: var(--black);
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    .site-navigation .leftContent {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-navigation .leftContent {
+        gap: 10px;
+    }
+}
+
+.site-navigation .rightContent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-navigation .themeToggle,
+.site-navigation .christmasToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--gray);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out, background 0.3s ease-in-out;
+}
+
+/* The Christmas toggle only appears in December (or with FORCE_SNOW),
+   exactly like the React version, which rendered it after mount. */
+.site-navigation .christmasToggle[hidden] {
+    display: none;
+}
+
+.site-navigation .themeToggle svg,
+.site-navigation .christmasToggle svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.site-navigation .themeToggle:hover .sun {
+    transform: rotate(-20deg);
+}
+
+.site-navigation .themeToggle:hover .moon {
+    transform: rotate(20deg);
+}
+
+/* Sun in dark theme, Moon in light theme (the theme script in BaseLayout
+   sets data-theme before first paint, so there is no icon flash). */
+.site-navigation .themeToggle .sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .site-navigation .themeToggle .sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .site-navigation .themeToggle .moon {
+    display: none;
+}
+
+/* Snowflake color, mirroring the inline style in Navigation.tsx:
+   gold when enabled, otherwise white on dark / black on light. */
+.site-navigation .christmasToggle .snowflake {
+    color: #000;
+}
+
+:root[data-theme="dark"] .site-navigation .christmasToggle .snowflake {
+    color: #fff;
+}
+
+.site-navigation .christmasToggle[aria-pressed="true"] .snowflake {
+    color: rgb(214, 186, 126);
+}
+
+.site-navigation a {
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    font-weight: 500;
+}
+
+.site-navigation a:hover {
+    color: var(--gray);
+}
+
+@media (max-width: 1024px) {
+    .site-navigation a {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-navigation a {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-navigation a {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 820px) {
+    .site-navigation {
+        padding: 28px 1rem 80px 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-navigation {
+        padding-bottom: 60px;
+    }
+}
+
+@media (max-width: 390px) {
+    .site-navigation {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}

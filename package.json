@@ -2,35 +2,26 @@
     "name": "website-yagasaki",
     "version": "0.1.0",
     "private": true,
+    "type": "module",
     "scripts": {
-        "build": "bun scripts/generateRSS.ts && bun scripts/generateSitemap.ts && bun scripts/generateBlogIndex.ts && bun scripts/generateOG.ts && next build",
-        "dev": "next dev",
-        "vercel": "bun scripts/generateRSS.ts && bun scripts/generateSitemap.ts && bun scripts/generateBlogIndex.ts && bun scripts/generateOG.ts && next build",
-        "start": "next start",
-        "lint": "eslint .",
+        "build": "bun scripts/generateRSS.ts && bun scripts/generateSitemap.ts && bun scripts/generateBlogIndex.ts && bun scripts/generateOG.ts && astro build",
+        "dev": "astro dev",
+        "preview": "astro preview",
+        "vercel": "bun scripts/generateRSS.ts && bun scripts/generateSitemap.ts && bun scripts/generateBlogIndex.ts && bun scripts/generateOG.ts && astro build",
         "photos": "bun scripts/processPhotos.ts",
-        "next:update": "bun add next@latest react@latest react-dom@latest && bun add -d eslint-config-next@latest",
+        "astro:update": "bun add astro@latest",
         "commit": "git pull && bun run commit:flow",
         "commit:flow": "bun update && bun getSecurity.ts && bun run photos && bun run vercel && read -p 'Descriptions\n Commit: ' message && git add . && echo -n \"$message - \" && node getTime.js | xargs -I {} git commit -m \"$message - {}\" && git push",
         "clean": "rm -rf node_modules && bun install"
     },
     "dependencies": {
+        "astro": "^5",
         "feed": "^6.0.0",
-        "framer-motion": "^15.0.3",
         "gray-matter": "^4.0.3",
-        "lucide-react": "^1.96.0",
-        "marked": "^18.4.5",
-        "next": "^16.5.3",
-        "next-seo": "7.3.0",
-        "react": "^19.3.1",
-        "react-dom": "^19.3.1",
-        "styled-components": "^6.7.0"
+        "marked": "^18.4.5"
     },
     "devDependencies": {
         "@types/node": "^26.6.12",
-        "@types/react": "^19.3.4",
-        "@types/react-dom": "^19.3.0",
-        "eslint-config-next": "^16.5.3",
         "img-auto-parallax-build": "^0.3.3",
         "sharp": "^0.35.6",
         "typescript": "^7.1.2"

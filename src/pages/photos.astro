@@ -1,0 +1,265 @@
+---
+import fs from "node:fs/promises";
+import path from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/photos.css";
+
+// Pinned CDN build of img-auto-parallax (registers <img-auto-parallax>).
+// Loaded as a plain module script, only on this page, so the bundler never
+// has to process the ONNX/Wasm runtime. Depth maps are precompiled
+// (src-depth), so visitors download no model; without WebGPU the component
+// falls back to WebGL, and without the script at all the photos still show
+// through the element's CSS background.
+const PARALLAX_MODULE_URL = "https://cdn.jsdelivr.net/npm/img-auto-parallax-cdn@0.3.2/dist/define.mjs";
+
+interface Photo {
+    src: string;
+    thumbSrc: string;
+    depthSrc: string | null;
+    width: number;
+    height: number;
+    thumbWidth: number;
+    thumbHeight: number;
+    order: number;
+}
+
+interface PhotoManifestEntry {
+    fullWidth: number;
+    fullHeight: number;
+    thumbWidth: number;
+    thumbHeight: number;
+}
+
+async function readManifest(): Promise<Record<string, PhotoManifestEntry>> {
+    try {
+        const raw = await fs.readFile(path.join(process.cwd(), "public", "photos-manifest.json"), "utf8");
+        return JSON.parse(raw) as Record<string, PhotoManifestEntry>;
+    } catch {
+        return {};
+    }
+}
+
+async function fileExists(filePath: string): Promise<boolean> {
+    try {
+        return (await fs.stat(filePath)).size > 0;
+    } catch {
+        return false;
+    }
+}
+
+async function readPhotosFromDirectory(directory: string, urlPrefix: string, validExtensions: string[], manifest: Record<string, PhotoManifestEntry>): Promise<Photo[]> {
+    let files: string[] = [];
+
+    try {
+        files = await fs.readdir(path.join(process.cwd(), "public", directory));
+    } catch {
+        return [];
+    }
+
+    const photos: Photo[] = [];
+
+    for (const file of files) {
+        const ext = path.extname(file).toLowerCase();
+        if (!validExtensions.includes(ext)) continue;
+
+        const base = path.basename(file, ext);
+        const order = Number.parseInt(base, 10);
+        if (Number.isNaN(order)) continue;
+
+        const entry = manifest[base];
+        const webpFile = `${base}.webp`;
+        const [thumbExists, depthExists] = await Promise.all([
+            fileExists(path.join(process.cwd(), "public", "photos-thumbs", webpFile)),
+            fileExists(path.join(process.cwd(), "public", directory, `${base}.depth.png`)),
+        ]);
+
+        photos.push({
+            src: `${urlPrefix}/${file}`,
+            thumbSrc: thumbExists ? `/photos-thumbs/${webpFile}` : `${urlPrefix}/${file}`,
+            depthSrc: depthExists ? `${urlPrefix}/${base}.depth.png` : null,
+            width: entry?.fullWidth ?? 1600,
+            height: entry?.fullHeight ?? 1600,
+            thumbWidth: entry?.thumbWidth ?? entry?.fullWidth ?? 1600,
+            thumbHeight: entry?.thumbHeight ?? entry?.fullHeight ?? 1600,
+            order,
+        });
+    }
+
+    return photos.sort((a, b) => b.order - a.order);
+}
+
+const manifest = await readManifest();
+const optimizedPhotos = await readPhotosFromDirectory("photos-optimized", "/photos-optimized", [".webp"], manifest);
+const photos = optimizedPhotos.length > 0 ? optimizedPhotos : await readPhotosFromDirectory("photos", "/photos", [".jpg", ".jpeg", ".png"], manifest);
+---
+
+<BaseLayout
+    title="Gallery"
+    description="Photo gallery by Anderson Marlon."
+    canonicalPath="/photos"
+    ogImage="/og-image.jpg"
+    ogType="website"
+>
+    <div class="photos-gallery">
+        {
+            photos.map((photo, i) => (
+                <button
+                    type="button"
+                    aria-label={`Open photo ${photo.order}`}
+                    data-photo-open
+                    data-src={photo.src}
+                    data-depth-src={photo.depthSrc ?? undefined}
+                    data-width={photo.width}
+                    data-height={photo.height}
+                    data-order={photo.order}
+                >
+                    <img-auto-parallax
+                        src={photo.thumbSrc}
+                        src-depth={photo.depthSrc ?? undefined}
+                        alt={`Photo ${photo.order}`}
+                        width={photo.thumbWidth}
+                        height={photo.thumbHeight}
+                        loading={i < 6 ? "eager" : "lazy"}
+                        decoding="async"
+                        fetchpriority={i < 6 ? "high" : "auto"}
+                        strength="0.03"
+                        smoothing="300"
+                        trigger="hover scroll"
+                        idle="none"
+                        focus-depth="0.5"
+                        focus-blur="0.4"
+                        focus-blur-on="hover"
+                        style={`background-image: url("${photo.thumbSrc}"); background-size: cover; background-position: center;`}
+                    />
+                </button>
+            ))
+        }
+    </div>
+
+    <div class="photos-modal" data-photo-modal tabindex="-1" role="dialog" aria-modal="true" hidden>
+        <button type="button" class="sr-only" data-photo-close>Close photo</button>
+        <div class="photo-frame" data-photo-frame></div>
+    </div>
+
+    <script is:inline type="module" src={PARALLAX_MODULE_URL} async></script>
+
+    <script>
+        const modal = document.querySelector<HTMLElement>("[data-photo-modal]");
+        const frame = document.querySelector<HTMLElement>("[data-photo-frame]");
+        const closeButton = document.querySelector<HTMLButtonElement>("[data-photo-close]");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        let lastTrigger: HTMLButtonElement | null = null;
+        let closeTimeout: number | undefined;
+
+        function setIdle() {
+            const photo = frame?.querySelector("img-auto-parallax");
+            photo?.setAttribute("idle", reducedMotion.matches ? "none" : "sway");
+        }
+
+        function openPhoto(trigger: HTMLButtonElement) {
+            if (!modal || !frame) return;
+
+            lastTrigger = trigger;
+            window.clearTimeout(closeTimeout);
+
+            const { src, depthSrc, width, height, order } = trigger.dataset;
+            if (!src || !width || !height || !order) return;
+
+            modal.setAttribute("aria-label", `Photo ${order} enlarged`);
+            frame.style.aspectRatio = `${width} / ${height}`;
+            frame.style.width = `min(90vw, calc(90vh * ${width} / ${height}))`;
+
+            // Fresh element on every open, like the React mount it replaces.
+            // Same attributes ParallaxPhoto rendered, in focus mode:
+            // "focus-depth" is the plane that stays still, "focus-blur" blurs
+            // by depth distance from the focal point under the pointer while
+            // hovering ("focus-blur-on=hover" keeps the photo sharp when not
+            // interacted with).
+            const photo = document.createElement("img-auto-parallax");
+            photo.setAttribute("src", src);
+            if (depthSrc) photo.setAttribute("src-depth", depthSrc);
+            photo.setAttribute("alt", `Photo ${order} enlarged`);
+            photo.setAttribute("width", width);
+            photo.setAttribute("height", height);
+            photo.setAttribute("loading", "eager");
+            photo.setAttribute("decoding", "async");
+            photo.setAttribute("fetchpriority", "high");
+            photo.setAttribute("strength", "0.03");
+            photo.setAttribute("smoothing", "300");
+            photo.setAttribute("trigger", "hover");
+            photo.setAttribute("idle", reducedMotion.matches ? "none" : "sway");
+            photo.setAttribute("focus-depth", "0.5");
+            photo.setAttribute("focus-blur", "0.4");
+            photo.setAttribute("focus-blur-on", "hover");
+            photo.style.backgroundImage = `url("${src}")`;
+            photo.style.backgroundSize = "cover";
+            photo.style.backgroundPosition = "center";
+            frame.replaceChildren(photo);
+
+            modal.hidden = false;
+            // Force a reflow so the opacity/scale transitions run from the
+            // closed state instead of jumping straight to the open one.
+            void modal.offsetHeight;
+            modal.classList.add("is-open");
+            modal.focus();
+            document.addEventListener("keydown", handleKeyDown);
+        }
+
+        function closePhoto() {
+            if (!modal || modal.hidden) return;
+
+            modal.classList.remove("is-open");
+            document.removeEventListener("keydown", handleKeyDown);
+            // Wait out the fade/scale exit transition before unmounting,
+            // like AnimatePresence did.
+            closeTimeout = window.setTimeout(() => {
+                modal.hidden = true;
+                frame?.replaceChildren();
+            }, 300);
+            requestAnimationFrame(() => lastTrigger?.focus());
+        }
+
+        function handleKeyDown(event: KeyboardEvent) {
+            if (!modal) return;
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closePhoto();
+                return;
+            }
+
+            if (event.key !== "Tab") return;
+
+            const focusableElements = Array.from(
+                modal.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            ).filter((element) => element.offsetParent !== null || element === document.activeElement);
+
+            if (focusableElements.length === 0) {
+                event.preventDefault();
+                modal.focus();
+                return;
+            }
+
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            if (event.shiftKey && document.activeElement === firstElement) {
+                event.preventDefault();
+                lastElement.focus();
+            } else if (!event.shiftKey && document.activeElement === lastElement) {
+                event.preventDefault();
+                firstElement.focus();
+            }
+        }
+
+        document.querySelectorAll<HTMLButtonElement>("[data-photo-open]").forEach((button) => {
+            button.addEventListener("click", () => openPhoto(button));
+        });
+
+        modal?.addEventListener("click", closePhoto);
+        frame?.addEventListener("click", (event) => event.stopPropagation());
+        closeButton?.addEventListener("click", closePhoto);
+        reducedMotion.addEventListener("change", setIdle);
+    </script>
+</BaseLayout>

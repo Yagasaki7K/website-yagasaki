@@ -1,0 +1,257 @@
+/* Converted from the AboutDetails styled-component in src/pages/about.tsx, scoped to .about-details. */
+.about-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-width: 48rem;
+    margin: 0 auto;
+    font-family: var(--font-geist-sans);
+    margin: 7.18rem auto 0 auto;
+}
+
+.about-details .title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .about-details .title {
+        font-size: 2rem;
+        margin-bottom: 1.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-details .title {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details .title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+.about-details .text {
+    margin: 1rem 0;
+}
+
+.about-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.about-details h1 {
+    font-size: 1.2rem;
+}
+
+.about-details li {
+    margin-left: 1.25rem;
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .about-details li {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-details li {
+        margin-left: 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details li {
+        margin-left: 0.75rem;
+        font-size: 0.85rem;
+    }
+}
+
+.about-details .subTitle {
+    font-size: 1.1rem;
+    line-height: 1.75rem;
+    margin: 1rem 0;
+    color: var(--gray);
+}
+
+@media (max-width: 1024px) {
+    .about-details .subTitle {
+        font-size: 1.15rem;
+        line-height: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-details .subTitle {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details .subTitle {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+}
+
+.about-details s {
+    color: var(--gray-light);
+}
+
+.about-details a {
+    color: var(--black);
+    text-decoration: underline;
+    transition: all 0.3s ease-in-out;
+}
+
+.about-details a:hover {
+    color: var(--gray);
+}
+
+.about-details .titleJob {
+    margin: 1.5rem 0 1rem 0;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .about-details .titleJob {
+        margin: 1.25rem 0 0.75rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details .titleJob {
+        margin: 1rem 0 0.5rem 0;
+    }
+}
+
+.about-details .job {
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .about-details .job {
+        margin-bottom: 1.75rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-details .job {
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details .job {
+        margin-bottom: 1.25rem;
+        font-size: 0.85rem;
+    }
+}
+
+.about-details .certificate {
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.about-details .certificate strong {
+    color: var(--gray);
+}
+
+@media (max-width: 768px) {
+    .about-details .certificate {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details .certificate {
+        margin-bottom: 0.75rem;
+    }
+}
+
+.about-details .description {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-left: 1.25rem;
+    border-left: 2px solid var(--gray);
+    padding-left: 1rem;
+    color: var(--black);
+}
+
+@media (max-width: 1024px) {
+    .about-details .description {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-details .description {
+        font-size: 0.9rem;
+        text-align: center;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details .description {
+        font-size: 0.85rem;
+        line-height: 1.45;
+    }
+}
+
+@media (max-width: 1280px) {
+    .about-details {
+        max-width: 42rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-details {
+        max-width: 38rem;
+    }
+}
+
+@media (max-width: 820px) {
+    .about-details {
+        max-width: 32rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-details {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-details {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 390px) {
+    .about-details {
+        padding: 0 0.75rem;
+    }
+}

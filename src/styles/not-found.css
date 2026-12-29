@@ -1,0 +1,24 @@
+/* Converted from the NotFoundDetails styled-component in src/pages/404.tsx. */
+.not-found {
+    max-width: 48rem;
+    margin: 7.18rem auto 0 auto;
+    padding: 0 1rem;
+    text-align: center;
+    font-family: var(--font-geist-sans);
+    color: var(--font);
+}
+
+.not-found h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.not-found p {
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+}
+
+.not-found a {
+    color: var(--font);
+    text-underline-offset: 4px;
+}

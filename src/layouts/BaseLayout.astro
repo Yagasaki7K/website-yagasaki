@@ -1,0 +1,115 @@
+---
+import Footer from "@/components/Footer.astro";
+import Navigation from "@/components/Navigation.astro";
+import SnowOverlay from "@/components/SnowOverlay.astro";
+import "@/styles/globals.css";
+import "@/styles/fonts.css";
+
+/**
+ * Astro port of _app.tsx (default SEO + ChristmasEffectsProvider +
+ * SnowOverlay + getOSAndSendToDiscord) and _document.tsx (theme script,
+ * favicon, keywords, lang). Pages that used to render <Navigation /> and
+ * <Footer /> themselves should now just wrap their content in this layout.
+ */
+interface Props {
+    title?: string;
+    description?: string;
+    canonicalPath?: string;
+    ogImage?: string;
+    ogType?: string;
+    articleDate?: string;
+    tags?: string[];
+}
+
+const SITE_URL = "https://yagasaki.vercel.app";
+const SITE_DESCRIPTION = "Hey! I’m Anderson Marlon, a software engineer and indie hacker - i'm netrunner btw.";
+
+const {
+    title = "Anderson Marlon",
+    description = SITE_DESCRIPTION,
+    canonicalPath = "/",
+    ogImage,
+    ogType = "website",
+    articleDate,
+    tags = [],
+} = Astro.props;
+
+const toAbsoluteUrl = (path: string) =>
+    path.startsWith("http://") || path.startsWith("https://")
+        ? path
+        : `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+
+const canonical = toAbsoluteUrl(canonicalPath);
+const ogImageUrl = toAbsoluteUrl(ogImage ?? "/og-image.jpg");
+const isDefaultOgImage = ogImageUrl === `${SITE_URL}/og-image.jpg`;
+---
+
+<!doctype html>
+<html lang="pt-br" data-scroll-behavior="smooth">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Identical to the theme script in _document.tsx: runs before paint. */}
+        <script is:inline>
+            (function () {
+                try {
+                    var storedTheme = window.localStorage.getItem("theme");
+                    var prefersDark =
+                        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                    var theme =
+                        storedTheme === "dark" || storedTheme === "light"
+                            ? storedTheme
+                            : prefersDark
+                              ? "dark"
+                              : "light";
+                    document.documentElement.dataset.theme = theme;
+                } catch (error) {
+                    document.documentElement.dataset.theme = "light";
+                }
+            })();
+        </script>
+        <link rel="icon" type="image/png" href="https://github.com/yagasaki7k.png" />
+        <meta
+            name="keywords"
+            content="anderson, marlon, himura, yagasaki, 7k, programador, programação, code, código aberto, github, linkedin, twitter, x, tomaz, alves, desenvolvedor, engide, git, javascript, typescript, css, html, supabase, firebase, hasura, graphql, elysia, bun, node, whatsapp, api, openai, mysql, sqlite, mongodb, software, engineer, developer, web, research, security, cyber, cybersecurity, 0xygsk, 0xdk"
+        />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta name="author" content="Anderson 'Yagasaki' Marlon" />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImageUrl} />
+        {isDefaultOgImage && <meta property="og:image:width" content="1200" />}
+        {isDefaultOgImage && <meta property="og:image:height" content="630" />}
+        <meta property="og:image:alt" content={title} />
+        {isDefaultOgImage && <meta property="og:image:type" content="image/jpeg" />}
+        <meta property="og:site_name" content="Anderson Marlon" />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:locale" content="pt_BR" />
+        {articleDate && <meta property="article:published_time" content={articleDate} />}
+        {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@yagasaki7k" />
+        <meta name="twitter:creator" content="@yagasaki7k" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <slot name="head" />
+    </head>
+    <body>
+        <div>
+            <Navigation />
+            <slot />
+            <Footer />
+            <SnowOverlay />
+        </div>
+        <script>
+            import getOSAndSendToDiscord from "@/utils/getOSAndSendToDiscord";
+
+            getOSAndSendToDiscord();
+        </script>
+    </body>
+</html>

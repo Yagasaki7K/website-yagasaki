@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/not-found.css";
+---
+
+<BaseLayout
+    title="404"
+    description="Page not found on Anderson Marlon's website."
+    canonicalPath="/404"
+    ogImage="/og-image.jpg"
+    ogType="website"
+>
+    <main class="not-found">
+        <h1>404</h1>
+        <p>Page not found.</p>
+        <p>
+            <a href="/">Go back home</a>
+        </p>
+    </main>
+</BaseLayout>

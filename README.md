@@ -3,8 +3,7 @@
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fyagasaki.vercel.app&label=website)](https://yagasaki.vercel.app)
 [![GitHub stars](https://img.shields.io/github/stars/yagasaki7k/website-yagasaki)](https://github.com/yagasaki7k/website-yagasaki/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/yagasaki7k/website-yagasaki)](https://github.com/yagasaki7k/website-yagasaki/commits/main)
-[![Next.js](https://img.shields.io/badge/Next.js-16.5.0-black?logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.3.1-61dafb?logo=react)](https://react.dev/)
+[![Astro](https://img.shields.io/badge/Astro-5-black?logo=astro)](https://astro.build/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 
 Personal website and portfolio of **Anderson Marlon** - software engineer, indie hacker and Taekwondo black belt - with a Markdown-powered blog, photo gallery and an on-device AI assistant.
@@ -30,13 +29,13 @@ Personal website and portfolio of **Anderson Marlon** - software engineer, indie
 
 | Layer           | Technology                                                                                                      |
 | --------------- | --------------------------------------------------------------------------------------------------------------- |
-| Framework       | [Next.js 16.5.0](https://nextjs.org/) (Pages Router)                                                            |
-| UI              | [React 19.3.1](https://react.dev/), [styled-components 6.7.0](https://styled-components.com/)                   |
+| Framework       | [Astro 5](https://astro.build/) (native, no React)                                                              |
+| UI              | Astro components + plain CSS (`src/styles/`)                                                                    |
 | Language        | [TypeScript 5.9.3](https://www.typescriptlang.org/)                                                             |
 | Content         | Markdown files + [gray-matter](https://github.com/jonschlinkert/gray-matter) + [marked](https://marked.js.org/) |
-| SEO             | [next-seo 6.8.0](https://github.com/garmeeh/next-seo)                                                           |
-| Animation       | [framer-motion 12.43.0](https://www.framer.com/motion/)                                                         |
-| Icons           | [lucide-react](https://lucide.dev/)                                                                             |
+| SEO             | `src/layouts/BaseLayout.astro` (Open Graph / Twitter cards)                                                     |
+| Animation       | Vanilla JS + CSS                                                                                                |
+| Icons           | Inline [Lucide](https://lucide.dev/) SVG paths                                                                  |
 | Dates           | [dayjs](https://day.js.org/)                                                                                    |
 | RSS             | [feed 5.2.1](https://github.com/jpmonette/feed)                                                                 |
 | Package manager | [Bun](https://bun.sh/) (`bun.lock`)                                                                             |
@@ -59,19 +58,18 @@ Personal website and portfolio of **Anderson Marlon** - software engineer, indie
 ├── scripts/
 │   └── processPhotos.ts        # Renames new photos, optimizes, thumbs and depth maps
 ├── src/
-│   ├── components/             # Navigation, Footer, SnowOverlay, StackIcon…
+│   ├── components/             # Navigation, Footer, SnowOverlay, StackIcon… (.astro)
 │   ├── icons/
 │   ├── media/                  # Self-hosted Geist fonts (woff2)
-│   ├── pages/                  # Pages Router
-│   │   ├── index.tsx           # Home / portfolio
-│   │   ├── about.tsx           # About + CV
-│   │   ├── blog.tsx            # Blog index + search
-│   │   ├── artigo/[slug].tsx   # Article pages
-│   │   ├── photos.tsx          # Photo gallery
-│   │   ├── taekwondo.tsx       # Taekwondo journey
-│   │   ├── _app.tsx
-│   │   └── _document.tsx
-│   ├── proxy.ts                # Cache headers (Next.js 16 proxy)
+│   ├── layouts/
+│   │   └── BaseLayout.astro    # SEO, theme script, Navigation/Footer/SnowOverlay
+│   ├── pages/                  # Astro file-based routing
+│   │   ├── index.astro         # Home / portfolio
+│   │   ├── about.astro         # About + CV
+│   │   ├── blog.astro          # Blog index + search
+│   │   ├── artigo/[slug].astro # Article pages
+│   │   ├── photos.astro        # Photo gallery
+│   │   └── taekwondo.astro     # Taekwondo journey
 │   ├── styles/                 # globals.css, fonts.css
 │   ├── types/
 │   └── utils/                  # Reading time, date formatting, Redis views…
@@ -84,7 +82,7 @@ Personal website and portfolio of **Anderson Marlon** - software engineer, indie
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) **20.9+** (required by Next.js 16)
+- [Node.js](https://nodejs.org/) **18.20.8+** (required by Astro 5)
 - [Bun](https://bun.sh/) (recommended - the repo ships `bun.lock`)
 
 ### Install
@@ -107,7 +105,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. Pages auto-
 
 ```bash
 bun run build
-bun run start
+bun run preview
 ```
 
 ### Other scripts
@@ -117,7 +115,7 @@ bun run start
 | `bun run lint`        | Runs ESLint over the project                                                                                                                     |
 | `bun run photos`      | Photo pipeline: renames new photos in `public/photos`, regenerates optimized images, thumbs, manifest and parallax depth maps |
 | `bun run clean`       | Removes `node_modules` and reinstalls                                                                                                            |
-| `bun run next:update` | Upgrades Next.js, React, React DOM and `eslint-config-next` to latest                                                                            |
+| `bun run astro:update` | Upgrades Astro to latest                                                                                                                         |
 | `bun run vercel`      | Production build (same as `bun run build`)                                                                                                       |
 | `bun run commit`      | Interactive helper: pulls, updates deps, runs the security check, processes new photos (rename, optimize, thumbs, depth maps), builds, then commits with a timestamped message and pushes |
 

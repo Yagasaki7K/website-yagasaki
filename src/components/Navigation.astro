@@ -1,0 +1,173 @@
+---
+import "@/styles/navigation.css";
+
+// FORCE_SNOW from ChristmasEffects.tsx, read at build time so the existing
+// NEXT_PUBLIC_FORCE_SNOW env var keeps working (PUBLIC_FORCE_SNOW also works).
+const forceSnow =
+    import.meta.env.NEXT_PUBLIC_FORCE_SNOW === "true" || import.meta.env.PUBLIC_FORCE_SNOW === "true";
+---
+
+<nav class="site-navigation" aria-label="Primary navigation">
+    <ul class="leftContent">
+        <li>
+            <a href="/">Home</a>
+        </li>
+        <li>
+            <a href="/about">About</a>
+        </li>
+        <li>
+            <a href="/blog">Blog</a>
+        </li>
+        <li>
+            <a href="/photos">Photos</a>
+        </li>
+    </ul>
+
+    <div class="rightContent">
+        <button
+            type="button"
+            class="themeToggle"
+            data-theme-toggle
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme"
+        >
+            {/* Lucide Sun / Moon, inline (no lucide-react). CSS shows one per theme. */}
+            <svg
+                class="sun"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg
+                class="moon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+        </button>
+        <button
+            type="button"
+            class="christmasToggle"
+            data-christmas-toggle
+            data-force-snow={forceSnow ? "true" : "false"}
+            hidden
+            aria-pressed="true"
+            aria-label="Christmas effects"
+            title="Turn off Christmas effects"
+        >
+            {/* Lucide Snowflake, inline. */}
+            <svg
+                class="snowflake"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <line x1="2" x2="22" y1="12" y2="12"></line>
+                <line x1="12" x2="12" y1="2" y2="22"></line>
+                <path d="m20 16-4-4 4-4"></path>
+                <path d="m4 8 4 4-4 4"></path>
+                <path d="m16 4-4 4-4-4"></path>
+                <path d="m8 20 4-4 4 4"></path>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<script>
+    type Theme = "light" | "dark";
+
+    const getDocumentTheme = (): Theme =>
+        document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+    const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+
+    const syncThemeToggle = () => {
+        if (!themeToggle) return;
+        const label = getDocumentTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme";
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.title = label;
+    };
+
+    syncThemeToggle();
+
+    themeToggle?.addEventListener("click", () => {
+        const nextTheme: Theme = getDocumentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = nextTheme;
+        window.localStorage.setItem("theme", nextTheme);
+        syncThemeToggle();
+    });
+
+    // Christmas effects, mirroring ChristmasEffects.tsx: available only in
+    // December (month 11) or with FORCE_SNOW, re-checked every hour, enabled
+    // by default and not persisted. SnowOverlay listens for the change event.
+    const christmasToggle = document.querySelector<HTMLButtonElement>("[data-christmas-toggle]");
+
+    if (christmasToggle) {
+        const forceSnow = christmasToggle.dataset.forceSnow === "true";
+        let available = false;
+        let enabled = true;
+
+        const syncChristmasToggle = () => {
+            christmasToggle.hidden = !available;
+            christmasToggle.setAttribute("aria-pressed", String(available && enabled));
+            christmasToggle.title =
+                available && enabled ? "Turn off Christmas effects" : "Turn on Christmas effects";
+        };
+
+        const emitChristmasChange = () => {
+            window.dispatchEvent(
+                new CustomEvent("christmas-effects:change", {
+                    detail: { available, enabled: available && enabled, forceSnow },
+                }),
+            );
+        };
+
+        const checkSeason = () => {
+            available = forceSnow || new Date().getMonth() === 11;
+            syncChristmasToggle();
+            emitChristmasChange();
+        };
+
+        christmasToggle.addEventListener("click", () => {
+            enabled = !enabled;
+            syncChristmasToggle();
+            emitChristmasChange();
+        });
+
+        checkSeason();
+        window.setInterval(checkSeason, 1000 * 60 * 60);
+    }
+</script>

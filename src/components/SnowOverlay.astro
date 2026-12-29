@@ -1,0 +1,184 @@
+---
+/**
+ * Astro port of SnowOverlay.tsx + ChristmasEffects.tsx.
+ * Available only in December (month 11) or with FORCE_SNOW (read at build
+ * time, so NEXT_PUBLIC_FORCE_SNOW keeps working), enabled by default, not
+ * persisted. Navigation.astro toggles it via the "christmas-effects:change"
+ * window event; this component also checks the season itself so it works
+ * regardless of script order.
+ */
+const forceSnow =
+    import.meta.env.NEXT_PUBLIC_FORCE_SNOW === "true" || import.meta.env.PUBLIC_FORCE_SNOW === "true";
+---
+
+<div
+    data-snow-overlay
+    data-force-snow={forceSnow ? "true" : "false"}
+    aria-hidden="true"
+    style="position: fixed; inset: 0; pointer-events: none; z-index: 9999; display: none;"
+>
+    <canvas width="300" height="150"></canvas>
+</div>
+
+<script>
+    const FLAKES = 280;
+    const MIN_SIZE = 1.2;
+    const MAX_SIZE = 4;
+    const MIN_SPEED = 50;
+    const MAX_SPEED = 100;
+    const WIND_X = 8;
+    const PER_FLAKE_DRIFT = 0.6;
+    const OPACITY_MIN = 0.35;
+    const OPACITY_MAX = 0.9;
+
+    type Flake = {
+        x: number;
+        y: number;
+        r: number;
+        speed: number;
+        drift: number;
+        alpha: number;
+    };
+
+    const overlay = document.querySelector<HTMLElement>("[data-snow-overlay]");
+    const canvas = overlay?.querySelector<HTMLCanvasElement>("canvas");
+    const ctx = canvas?.getContext("2d");
+
+    if (overlay && canvas && ctx) {
+        const forceSnow = overlay.dataset.forceSnow === "true";
+        let available = false;
+        let enabled = true;
+        let prefersReducedMotion = false;
+        let raf: number | null = null;
+        let flakes: Flake[] = [];
+        let lastTs = 0;
+
+        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        const resize = () => {
+            const dpr = window.devicePixelRatio || 1;
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        const rand = (min: number, max: number) => Math.random() * (max - min) + min;
+
+        const spawnFlake = (yRand = true): Flake => {
+            const r = rand(MIN_SIZE, MAX_SIZE);
+            const speed = rand(MIN_SPEED, MAX_SPEED) + r * 2.2;
+
+            return {
+                x: rand(0, window.innerWidth),
+                y: yRand ? rand(-window.innerHeight, 0) : -10,
+                r,
+                speed,
+                drift: rand(-PER_FLAKE_DRIFT, PER_FLAKE_DRIFT),
+                alpha: rand(OPACITY_MIN, OPACITY_MAX),
+            };
+        };
+
+        const init = () => {
+            resize();
+            const flakeTarget = prefersReducedMotion && !forceSnow ? Math.floor(FLAKES * 0.35) : FLAKES;
+            flakes = Array.from({ length: flakeTarget }, () => spawnFlake());
+            lastTs = performance.now();
+        };
+
+        const globalWind = (tSec: number) =>
+            Math.sin(tSec * 0.12) * WIND_X + Math.sin((tSec + 7.13) * 0.04) * (WIND_X * 0.4);
+
+        const step = (ts: number) => {
+            const dt = Math.min(0.05, (ts - lastTs) / 1000);
+            lastTs = ts;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const tSec = ts / 1000;
+            const wind = (prefersReducedMotion && !forceSnow ? 0.35 : 1) * globalWind(tSec);
+
+            for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                const speedScale = prefersReducedMotion && !forceSnow ? 0.35 : 1;
+                f.y += f.speed * dt * speedScale;
+                f.x += (wind + f.drift) * dt * speedScale;
+
+                if (f.y - f.r > window.innerHeight) {
+                    flakes[i] = spawnFlake(false);
+                    continue;
+                }
+
+                if (f.x < -10) f.x = window.innerWidth + 10;
+                if (f.x > window.innerWidth + 10) f.x = -10;
+
+                ctx.globalAlpha = f.alpha;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = "#ffffff";
+                ctx.fill();
+
+                ctx.globalAlpha = f.alpha * 0.5;
+                ctx.beginPath();
+                ctx.arc(f.x + f.r * 0.35, f.y + f.r * 0.35, f.r * 0.6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            raf = requestAnimationFrame(step);
+        };
+
+        const start = () => {
+            if (raf !== null) return;
+            overlay.style.display = "";
+            init();
+            window.addEventListener("resize", resize);
+            raf = requestAnimationFrame(step);
+        };
+
+        const stop = () => {
+            overlay.style.display = "none";
+            window.removeEventListener("resize", resize);
+            if (raf !== null) cancelAnimationFrame(raf);
+            raf = null;
+        };
+
+        const sync = () => {
+            if (available && enabled) {
+                start();
+            } else {
+                stop();
+            }
+        };
+
+        const updateMotionPreference = () => {
+            prefersReducedMotion = media.matches;
+            // The React version re-ran its effect (re-init) on this change.
+            if (raf !== null) init();
+        };
+
+        updateMotionPreference();
+        media.addEventListener("change", updateMotionPreference);
+
+        const checkSeason = () => {
+            available = forceSnow || new Date().getMonth() === 11;
+            sync();
+        };
+
+        window.addEventListener("christmas-effects:change", (event) => {
+            const detail = (event as CustomEvent<{ available: boolean; enabled: boolean }>).detail;
+            if (!detail) return;
+            available = detail.available;
+            enabled = detail.enabled;
+            sync();
+        });
+
+        checkSeason();
+        window.setInterval(checkSeason, 1000 * 60 * 60);
+    }
+</script>

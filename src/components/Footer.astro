@@ -1,0 +1,55 @@
+---
+import SocialIcons from "@/components/SocialIcons.astro";
+import "@/styles/footer.css";
+
+const currentYear = new Date().getFullYear();
+---
+
+<div class="site-footer">
+    <div class="footer">
+        <div class="copyright">
+            <p>
+                © 2014-<span data-current-year>{currentYear}</span> Anderson Marlon.
+            </p>
+
+            <a href="/about">About</a>
+            <a href="/blog">Blog</a>
+            <a href="/photos">Photos</a>
+        </div>
+
+        <div class="social">
+            <a href="https://twitter.com/Yagasaki7K" target="_blank" rel="noopener noreferrer">
+                <SocialIcons icon="twitter" />
+            </a>
+
+            <a href="mailto:yagasakiwanderlust@proton.me" target="_blank" rel="noopener noreferrer">
+                {/* Lucide Mail, inline (no lucide-react). */}
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                </svg>
+            </a>
+
+            <a href="https://github.com/Yagasaki7K" target="_blank" rel="noopener noreferrer">
+                <SocialIcons icon="github" />
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // The React footer computed the year at render/hydration time; keep the
+    // static build from freezing the year by refreshing it on the client.
+    const year = document.querySelector("[data-current-year]");
+    if (year) year.textContent = String(new Date().getFullYear());
+</script>
