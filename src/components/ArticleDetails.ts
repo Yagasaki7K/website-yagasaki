@@ -1,6 +1,9 @@
 import styled from "styled-components";
 
 const ArticleDetails = styled.div`
+    h1[id], h2[id], h3[id], h4[id] {
+        scroll-margin-top: 6.5rem;
+    }
     display: flex;
     justify-content: center;
     align-items: center;
