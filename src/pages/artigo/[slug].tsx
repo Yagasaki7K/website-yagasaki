@@ -13,7 +13,7 @@ import Script from "next/script";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
 import { PostProps } from "@/types/PostProps";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 declare global {
     interface Window {
@@ -103,6 +103,22 @@ export default function PostPage({
         }
     }, [content]);
 
+    const [readingProgress, setReadingProgress] = useState(0);
+
+    useEffect(() => {
+        const updateProgress = () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            setReadingProgress(scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0);
+        };
+        updateProgress();
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
+        return () => {
+            window.removeEventListener("scroll", updateProgress);
+            window.removeEventListener("resize", updateProgress);
+        };
+    }, []);
+
     if (
         !frontmatter ||
         !frontmatter.title ||
@@ -168,6 +184,20 @@ export default function PostPage({
                 src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
                 strategy="afterInteractive"
                 onLoad={() => window.hljs?.highlightAll()}
+            />
+
+            <div
+                aria-hidden="true"
+                style={{
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    height: "3px",
+                    width: `${readingProgress}%`,
+                    background: "var(--red)",
+                    zIndex: 9999,
+                    transition: "width 0.1s linear",
+                }}
             />
 
             <Navigation />
