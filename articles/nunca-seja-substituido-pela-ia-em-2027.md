@@ -1,12 +1,12 @@
 ---
 title: "Nunca Seja Substituído pela IA em 2027"
 excerpt: 'Um guia de sobrevivência para quem ainda tem um emprego: 35 aulas em português para medir a sua exposição, usar a IA a seu favor e construir um plano B.'
-image: "/gallery/capa-nunca-seja-substituido-pela-ia-em-2027.jpg"
+image: "/gallery/c960bf7c-73d7-4f1c-98de-05d67ed7038b.jpg"
 tags: ["IA", "Carreira", "Trabalho"]
 date: "2026-12-29"
 ---
 
-![](/gallery/capa-nunca-seja-substituido-pela-ia-em-2027.jpg)
+![](/gallery/c960bf7c-73d7-4f1c-98de-05d67ed7038b.jpg)
 
 <!-- capa placeholder: trocar pela imagem do tatu gerada -->
 
