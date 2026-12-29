@@ -337,7 +337,10 @@ export default function AboutPage() {
                         </h3>
                         <ul>
                             <li>
-                                Community manager – responsible for the developer community and its open-source projects, bringing developers together to learn, share knowledge and clear doubts.
+                                Founder of Kalify Network Developers (Kalify Students), a free learning platform for developers with 134 trails, 4,636 lessons, certificate exams, verifiable certificates, XP, ranking and offline EPUB reading - built to make quality software education accessible to everyone, with no paywall.
+                            </li>
+                            <li>
+                                Community manager - responsible for the developer community and its open-source projects, bringing developers together to learn, share knowledge and clear doubts.
                             </li>
                             <li>
                                 Kalify Inc is a Brazilian open-source community (Discord and WhatsApp) with collaborative projects such as FindYourPet, Web Essentials and Steamfolio, offering mentorship and Scrum-based squads for developers from beginner to experienced.
