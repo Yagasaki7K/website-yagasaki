@@ -16,63 +16,63 @@ A ordem importa. Primeiro você aprende a programar, porque IA sem código vira 
 
 - [Como usar este roteiro](#como-usar-este-roteiro)
 - [Parte 1 - Aprenda a programar](#parte-1---aprenda-a-programar)
-  - [1. Automate the Boring Stuff](#1-automate-the-boring-stuff)
-  - [2. CS50 Python (Harvard)](#2-cs50-python-harvard)
-  - [3. freeCodeCamp](#3-freecodecamp)
-  - [4. Learn Git Branching](#4-learn-git-branching)
-  - [5. The Missing Semester (MIT)](#5-the-missing-semester-mit)
-  - [6. SQLBolt](#6-sqlbolt)
-  - [7. Select Star SQL](#7-select-star-sql)
+  - [1. Automatize as tarefas chatas com Python](#1-automatize-as-tarefas-chatas-com-python)
+  - [2. Python do zero com a Harvard](#2-python-do-zero-com-a-harvard)
+  - [3. Programação na prática, de graça](#3-programacao-na-pratica-de-graca)
+  - [4. Ramificações do Git sem medo](#4-ramificacoes-do-git-sem-medo)
+  - [5. O semestre que faltava na faculdade](#5-o-semestre-que-faltava-na-faculdade)
+  - [6. SQL na prática, consulta por consulta](#6-sql-na-pratica-consulta-por-consulta)
+  - [7. SQL para analisar dados de verdade](#7-sql-para-analisar-dados-de-verdade)
 - [Parte 2 - Fundamentos de IA](#parte-2---fundamentos-de-ia)
-  - [8. Elements of AI](#8-elements-of-ai)
-  - [9. Machine Learning Crash Course (Google)](#9-machine-learning-crash-course-google)
-  - [10. Neural Networks (3Blue1Brown)](#10-neural-networks-3blue1brown)
-  - [11. ML for Beginners (Microsoft)](#11-ml-for-beginners-microsoft)
-  - [12. AI for Beginners (Microsoft)](#12-ai-for-beginners-microsoft)
-  - [13. Kaggle Learn](#13-kaggle-learn)
-  - [14. Practical Deep Learning (fast.ai)](#14-practical-deep-learning-fastai)
-  - [15. Deep Learning 6.S191 (MIT)](#15-deep-learning-6s191-mit)
-  - [16. CS229 (Stanford)](#16-cs229-stanford)
+  - [8. Elementos da inteligência artificial](#8-elementos-da-inteligencia-artificial)
+  - [9. Aprendizado de máquina em ritmo acelerado](#9-aprendizado-de-maquina-em-ritmo-acelerado)
+  - [10. Redes neurais, visualmente](#10-redes-neurais-visualmente)
+  - [11. Aprendizado de máquina para iniciantes](#11-aprendizado-de-maquina-para-iniciantes)
+  - [12. Inteligência artificial para iniciantes](#12-inteligencia-artificial-para-iniciantes)
+  - [13. Dados e modelos na prática](#13-dados-e-modelos-na-pratica)
+  - [14. Aprendizado profundo na prática](#14-aprendizado-profundo-na-pratica)
+  - [15. Aprendizado profundo, introdução do MIT](#15-aprendizado-profundo-introducao-do-mit)
+  - [16. Aprendizado de máquina, a fundo](#16-aprendizado-de-maquina-a-fundo)
 - [Parte 3 - Modelos de linguagem](#parte-3---modelos-de-linguagem)
-  - [17. LLM Course (Hugging Face)](#17-llm-course-hugging-face)
-  - [18. The Illustrated Transformer (Jay Alammar)](#18-the-illustrated-transformer-jay-alammar)
-  - [19. Neural Networks: Zero to Hero (Karpathy)](#19-neural-networks-zero-to-hero-karpathy)
-  - [20. LLMs from Scratch (Raschka)](#20-llms-from-scratch-raschka)
-  - [21. Smol Course (Hugging Face)](#21-smol-course-hugging-face)
-  - [22. CS224N (Stanford)](#22-cs224n-stanford)
-  - [23. CS336 (Stanford)](#23-cs336-stanford)
+  - [17. Modelos de linguagem na prática](#17-modelos-de-linguagem-na-pratica)
+  - [18. O Transformer ilustrado](#18-o-transformer-ilustrado)
+  - [19. Redes neurais do zero ao herói](#19-redes-neurais-do-zero-ao-heroi)
+  - [20. Modelos de linguagem do zero, na mão](#20-modelos-de-linguagem-do-zero-na-mao)
+  - [21. Ajuste fino de modelos pequenos](#21-ajuste-fino-de-modelos-pequenos)
+  - [22. Processamento de linguagem natural](#22-processamento-de-linguagem-natural)
+  - [23. Modelagem de linguagem do zero](#23-modelagem-de-linguagem-do-zero)
 - [Parte 4 - Construa](#parte-4---construa)
-  - [24. Prompt Engineering Guide](#24-prompt-engineering-guide)
-  - [25. Interactive Prompt Tutorial (Anthropic)](#25-interactive-prompt-tutorial-anthropic)
-  - [26. Anthropic Courses](#26-anthropic-courses)
-  - [27. Courses for Developers (DeepLearning.AI)](#27-courses-for-developers-deeplearningai)
-  - [28. Claude Cookbooks](#28-claude-cookbooks)
-  - [29. OpenAI Academy](#29-openai-academy)
-  - [30. Generative AI for Beginners (Microsoft)](#30-generative-ai-for-beginners-microsoft)
-  - [31. Open-Source AI Cookbook (Hugging Face)](#31-open-source-ai-cookbook-hugging-face)
-  - [32. FastAPI Tutorial](#32-fastapi-tutorial)
+  - [24. Engenharia de prompt, o guia](#24-engenharia-de-prompt-o-guia)
+  - [25. Prompt na prática, passo a passo](#25-prompt-na-pratica-passo-a-passo)
+  - [26. Cursos da Anthropic](#26-cursos-da-anthropic)
+  - [27. Cursos para desenvolvedores](#27-cursos-para-desenvolvedores)
+  - [28. Receitas prontas com Claude](#28-receitas-prontas-com-claude)
+  - [29. Academia da OpenAI](#29-academia-da-openai)
+  - [30. IA generativa para iniciantes](#30-ia-generativa-para-iniciantes)
+  - [31. Receitas de IA de código aberto](#31-receitas-de-ia-de-codigo-aberto)
+  - [32. APIs rápidas com FastAPI](#32-apis-rapidas-com-fastapi)
 - [Parte 5 - Agentes](#parte-5---agentes)
-  - [33. Building Effective Agents (Anthropic)](#33-building-effective-agents-anthropic)
-  - [34. Hugging Face Agents Course](#34-hugging-face-agents-course)
-  - [35. OpenAI Agents SDK](#35-openai-agents-sdk)
-  - [36. LangGraph Academy](#36-langgraph-academy)
-  - [37. Model Context Protocol (MCP)](#37-model-context-protocol-mcp)
-  - [38. CrewAI](#38-crewai)
-  - [39. AutoGen (Microsoft)](#39-autogen-microsoft)
+  - [33. Construindo agentes que funcionam](#33-construindo-agentes-que-funcionam)
+  - [34. Agentes na prática](#34-agentes-na-pratica)
+  - [35. Kit de agentes da OpenAI](#35-kit-de-agentes-da-openai)
+  - [36. Agentes em grafo com LangGraph](#36-agentes-em-grafo-com-langgraph)
+  - [37. Protocolo de contexto do modelo](#37-protocolo-de-contexto-do-modelo)
+  - [38. Equipes de agentes com CrewAI](#38-equipes-de-agentes-com-crewai)
+  - [39. Agentes conversando entre si](#39-agentes-conversando-entre-si)
 - [Parte 6 - Coloque no ar](#parte-6---coloque-no-ar)
-  - [40. Docker - Get Started](#40-docker---get-started)
-  - [41. Gradio e Hugging Face Spaces](#41-gradio-e-hugging-face-spaces)
-  - [42. GitHub Actions](#42-github-actions)
-  - [43. Vercel Docs](#43-vercel-docs)
-  - [44. LangSmith (observabilidade e avaliações)](#44-langsmith-observabilidade-e-avaliacoes)
-  - [45. OWASP Top 10 for LLM Applications](#45-owasp-top-10-for-llm-applications)
+  - [40. Contêineres com Docker, do começo](#40-conteineres-com-docker-do-comeco)
+  - [41. Demonstrações no ar com Gradio](#41-demonstracoes-no-ar-com-gradio)
+  - [42. Automação com GitHub Actions](#42-automacao-com-github-actions)
+  - [43. Publicando na Vercel](#43-publicando-na-vercel)
+  - [44. Observabilidade e avaliações com LangSmith](#44-observabilidade-e-avaliacoes-com-langsmith)
+  - [45. Os 10 maiores riscos em aplicações com IA](#45-os-10-maiores-riscos-em-aplicacoes-com-ia)
 - [Parte 7 - Imagens, voz e mais](#parte-7---imagens-voz-e-mais)
-  - [46. Hugging Face Diffusion Models Course](#46-hugging-face-diffusion-models-course)
-  - [47. ComfyUI](#47-comfyui)
-  - [48. Whisper (OpenAI)](#48-whisper-openai)
-  - [49. Coqui TTS](#49-coqui-tts)
-  - [50. Hugging Face Computer Vision Course](#50-hugging-face-computer-vision-course)
-  - [51. OpenAI Realtime API (voz)](#51-openai-realtime-api-voz)
+  - [46. Modelos de difusão para gerar imagens](#46-modelos-de-difusao-para-gerar-imagens)
+  - [47. Fluxos de imagem com ComfyUI](#47-fluxos-de-imagem-com-comfyui)
+  - [48. Transcrição de áudio com Whisper](#48-transcricao-de-audio-com-whisper)
+  - [49. Voz sintética com Coqui](#49-voz-sintetica-com-coqui)
+  - [50. Visão computacional na prática](#50-visao-computacional-na-pratica)
+  - [51. Conversa por voz em tempo real](#51-conversa-por-voz-em-tempo-real)
 
 ## Como usar este roteiro
 
@@ -88,7 +88,7 @@ Uma última coisa: quase todo o material está em inglês. Não deixe isso te tr
 
 O objetivo desta parte é um só: você sair do zero absoluto para escrever programas em Python, usar Git, se virar no terminal e consultar dados em SQL. Python é a língua franca da IA, e tudo o que vem depois assume que você sabe o básico dela. Eu escrevi cada aula abaixo em português, direto aqui no site, para você aprender o conteúdo sem depender de material em inglês. Os links originais ficam no fim de cada tópico, só como aprofundamento. Não tente dominar tudo aqui, tente ficar confortável.
 
-### 1. Automate the Boring Stuff
+### 1. Automatize as tarefas chatas com Python
 
 Eu começo por automação porque a primeira vitória precisa vir rápido. Programar, no fundo, é dar instruções precisas para o computador repetir uma tarefa sem reclamar. Se a sua primeira experiência for automatizar algo chato da sua rotina, você entende o ponto da programação em um dia, e não em um semestre.
 
@@ -143,7 +143,7 @@ Leia esse código com calma, porque ele junta tudo: função, loop, condição, 
 
 Aprofundamento (em inglês): [automatetheboringstuff.com](https://automatetheboringstuff.com/)
 
-### 2. CS50 Python (Harvard)
+### 2. Python do zero com a Harvard
 
 Depois da vitória rápida, vem a base sólida. Aqui eu quero que você aprenda Python com rigor: não só fazer funcionar, mas fazer do jeito certo. A diferença entre quem programa por tentativa e quem programa de verdade está nesses fundamentos.
 
@@ -203,7 +203,7 @@ class Conta:
 
 Aprofundamento (em inglês): [cs50.harvard.edu/python](https://cs50.harvard.edu/python/)
 
-### 3. freeCodeCamp
+### 3. Programação na prática, de graça
 
 Nesta aula eu quero duas coisas de você: consolidar o Python com projetos e pegar o mínimo de web. Mais tarde, quando você for colocar uma interface na frente do seu agente, saber como uma página funciona vai fazer diferença. E projeto publicado vale mais do que certificado guardado.
 
@@ -254,7 +254,7 @@ Repare que a lógica é a mesma do Python: variável, função, entrada e saída
 
 Aprofundamento (em inglês): [freecodecamp.org](https://www.freecodecamp.org/)
 
-### 4. Learn Git Branching
+### 4. Ramificações do Git sem medo
 
 Git é a ferramenta que você vai usar todos os dias, e a maioria das pessoas aprende só o básico e vive com medo de quebrar o repositório. Eu vou te explicar o modelo mental, porque quem entende o modelo não decora comando: deduz.
 
@@ -296,7 +296,7 @@ Por fim, o remoto. GitHub é um servidor que guarda uma cópia do repositório. 
 
 Aprofundamento (em inglês): [learngitbranching.js.org](https://learngitbranching.js.org/)
 
-### 5. The Missing Semester (MIT)
+### 5. O semestre que faltava na faculdade
 
 Existe um buraco clássico na formação de quem programa: a pessoa sabe a linguagem, mas não sabe usar as ferramentas do dia a dia. Terminal, shell, editor, depuração, automação. Quem trabalha com IA vive no terminal, instalando biblioteca, rodando script e lendo log, então esse conhecimento paga o investimento rápido.
 
@@ -343,7 +343,7 @@ Por fim, depuração. Quando algo quebra, leia a mensagem inteira, ache a linha 
 
 Aprofundamento (em inglês): [missing.csail.mit.edu](https://missing.csail.mit.edu/)
 
-### 6. SQLBolt
+### 6. SQL na prática, consulta por consulta
 
 Dados moram em bancos relacionais, e SQL é a língua para falar com eles. Banco relacional guarda dados em tabelas, que são planilhas com colunas fixas e linhas de registros. Cada tabela representa uma coisa: clientes, pedidos, produtos. Cada linha tem um identificador único, a chave primária, e tabelas se conectam por chaves estrangeiras, que são referências ao identificador de outra tabela.
 
@@ -399,7 +399,7 @@ Além de consultar, você cria e altera: `CREATE TABLE` define a tabela, `INSERT
 
 Aprofundamento (em inglês): [sqlbolt.com](https://sqlbolt.com/)
 
-### 7. Select Star SQL
+### 7. SQL para analisar dados de verdade
 
 Na aula anterior você aprendeu a sintaxe do SQL. Aqui eu quero que você aprenda a pensar com SQL, porque analisar dados é fazer perguntas boas e traduzir cada pergunta em consulta. É essa habilidade que fecha a Parte 1: você programa em Python e sabe extrair e analisar dados, que é a matéria-prima de qualquer modelo de IA.
 
@@ -469,7 +469,7 @@ Aprofundamento (em inglês): [selectstarsql.com](https://selectstarsql.com/)
 
 Agora que você programa, é hora de entender o que IA realmente é por baixo do marketing. Nesta parte eu ensino direto aqui, em português, do conceito mais leve até a base universitária: o que é um modelo, como ele aprende, por que ele erra e como medir se ele está bom. Você não precisa virar pesquisador, mas sem essa base todo o resto vira tentativa e erro. Os links em inglês no fim de cada tópico são só aprofundamento opcional.
 
-### 8. Elements of AI
+### 8. Elementos da inteligência artificial
 
 Eu começo com uma definição simples: inteligência artificial é um conjunto de técnicas que eu uso para fazer um computador executar tarefas que, feitas por uma pessoa, eu chamaria de inteligentes. Reconhecer um rosto, traduzir uma frase e filtrar spam são exemplos. Eu não digo que a máquina pensa como eu: ela manipula números e padrões.
 
@@ -491,7 +491,7 @@ Exercício prático: eu quero que você pegue três aplicativos que usa todos os
 
 Aprofundamento (em inglês): [elementsofai.com](https://www.elementsofai.com/)
 
-### 9. Machine Learning Crash Course (Google)
+### 9. Aprendizado de máquina em ritmo acelerado
 
 Eu vou te ensinar aprendizado de máquina com um problema concreto: prever o preço de um imóvel a partir da área em metros quadrados, usando vendas históricas. Como a resposta é um número contínuo, eu chamo isso de regressão.
 
@@ -531,7 +531,7 @@ Exercício prático: eu quero que você monte uma tabela com área e preço de p
 
 Aprofundamento (em inglês): [developers.google.com/machine-learning/crash-course](https://developers.google.com/machine-learning/crash-course)
 
-### 10. Neural Networks (3Blue1Brown)
+### 10. Redes neurais, visualmente
 
 Eu imagino cada neurônio artificial como uma função que recebe vários números, decide quanto cada entrada importa e produz uma saída entre 0 e 1, que indica quanto ele está ativado. Em uma rede que reconhece dígitos escritos à mão, um neurônio da última camada indica quanto a imagem parece o número 3.
 
@@ -568,7 +568,7 @@ Exercício prático: eu quero que você altere o exemplo e preveja, antes de cal
 
 Aprofundamento (em inglês): [3blue1brown.com/topics/neural-networks](https://www.3blue1brown.com/topics/neural-networks)
 
-### 11. ML for Beginners (Microsoft)
+### 11. Aprendizado de máquina para iniciantes
 
 Eu trato machine learning clássico como uma caixa de ferramentas prática: eu tenho dados em tabela, eu escolho um alvo e eu treino um modelo para prever esse alvo em casos novos. Antes de qualquer algoritmo, eu separo os dados em treino e teste. Eu treino só com a primeira parte e eu avalio na segunda, porque avaliar no mesmo dado que eu usei para treinar me dá uma nota otimista e falsa.
 
@@ -605,7 +605,7 @@ Exercício prático: eu sugiro pegar um conjunto de dados tabular qualquer, sepa
 
 Aprofundamento (em inglês): [github.com/microsoft/ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners)
 
-### 12. AI for Beginners (Microsoft)
+### 12. Inteligência artificial para iniciantes
 
 Eu entendo deep learning como machine learning com muitas camadas de transformações aprendidas. Em vez de eu criar as variáveis na mão, a rede aprende representações cada vez mais abstratas a partir dos dados brutos. Tudo começa no perceptron, a unidade mais simples: ele recebe entradas, multiplica cada uma por um peso, soma tudo, adiciona um viés e passa o resultado por uma função de ativação. Com ReLU, que devolve zero para negativos e o próprio valor para positivos, essa unidade liga e desliga conforme o padrão.
 
@@ -653,7 +653,7 @@ Exercício prático: eu sugiro treinar esse MLP em um conjunto de dados tabular 
 
 Aprofundamento (em inglês): [github.com/microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners)
 
-### 13. Kaggle Learn
+### 13. Dados e modelos na prática
 
 Eu começo qualquer projeto de dados pelo fluxo prático, e não pelo modelo. Na maior parte do meu tempo, eu leio dados, eu limpo, eu exploro, eu crio variáveis e só então eu treino. A ferramenta que eu uso para essa etapa é o pandas, e eu trabalho quase sempre com um DataFrame, que é uma tabela com linhas, colunas nomeadas e tipos por coluna.
 
@@ -686,7 +686,7 @@ Exercício prático: eu sugiro pegar um CSV público qualquer, fazer a conferên
 
 Aprofundamento (em inglês): [kaggle.com/learn](https://www.kaggle.com/learn)
 
-### 14. Practical Deep Learning (fast.ai)
+### 14. Aprendizado profundo na prática
 
 Eu começo pelo caminho mais curto para um resultado real: eu não treino uma rede do zero quando já existe um modelo que aprendeu a enxergar o mundo. Isso é transfer learning. Eu pego um modelo pré-treinado em milhões de imagens, como ResNet ou ConvNeXt treinados no ImageNet, e reaproveito o que ele já sabe sobre bordas, texturas, formas e objetos. Na prática, as primeiras camadas aprendem padrões genéricos e as últimas aprendem o que é específico da tarefa original. Eu troco só a cabeça final, que passa a prever as minhas classes, e treino primeiro apenas essa parte nova. Depois, se eu tiver dados suficientes, eu libero o modelo inteiro com uma taxa de aprendizado bem menor. Esse segundo passo é o fine-tuning, e eu faço ele com cuidado para não apagar o conhecimento que eu queria reaproveitar.
 
@@ -716,7 +716,7 @@ Exercício prático: eu separo 100 imagens de duas classes que eu conheço bem, 
 
 Aprofundamento (em inglês): [course.fast.ai](https://course.fast.ai/)
 
-### 15. Deep Learning 6.S191 (MIT)
+### 15. Aprendizado profundo, introdução do MIT
 
 Eu organizo esta aula como um mapa das arquiteturas que eu uso para cada tipo de dado. Eu começo pelas CNNs, as redes convolucionais, porque elas nasceram para imagem. Eu imagino um filtro pequeno, por exemplo uma matriz 3 por 3, deslizando sobre a imagem e calculando, em cada posição, uma soma ponderada dos pixels vizinhos. Esse cálculo é a convolução. Um filtro pode responder a uma borda vertical, outro a uma textura, outro a um canto. Eu empilho muitas camadas: as primeiras enxergam bordas, as do meio enxergam partes, como um olho ou uma roda, e as últimas enxergam o objeto inteiro. Eu uso pooling para reduzir o tamanho do mapa e ganhar tolerância a pequenos deslocamentos. A intuição que eu guardo é simples: a CNN compartilha o mesmo filtro pela imagem toda, então ela aprende um padrão uma vez e reconhece esse padrão em qualquer lugar.
 
@@ -730,7 +730,7 @@ Exercício prático: eu pego uma frase curta e desenho, numa folha, quais palavr
 
 Aprofundamento (em inglês): [introtodeeplearning.com](https://introtodeeplearning.com/)
 
-### 16. CS229 (Stanford)
+### 16. Aprendizado de máquina, a fundo
 
 Eu trato a matemática aqui como ferramenta de leitura, não como barreira. Eu começo pela regressão linear porque ela mostra o esqueleto de quase tudo: eu tenho dados de entrada, eu multiplico cada característica por um peso, eu somo um termo livre e eu comparo a previsão com o valor real. Se eu quero prever o preço de um imóvel a partir da área, eu escrevo preco igual a peso vezes area mais constante. Eu escolho os pesos que minimizam o erro quadrático médio, ou seja, eu penalizo erros grandes mais que erros pequenos. Esse critério é o dos mínimos quadrados, e a solução tem forma fechada com álgebra linear ou pode ser encontrada descendo o gradiente passo a passo. Eu interpreto cada peso como o efeito de aumentar aquela característica mantendo as outras fixas, sempre lembrando que correlação no dado não prova causa.
 
@@ -750,7 +750,7 @@ Aprofundamento (em inglês): [cs229.stanford.edu](https://cs229.stanford.edu/)
 
 Aqui mora o coração da IA atual. Nesta parte eu vou te ensinar como os modelos de linguagem funcionam por dentro: tokenização, atenção, transformers, treinamento e ajuste fino. Eu insisto nisso porque quem só chama uma API sem entender o modelo fica refém dele. Quem entende, constrói melhor, gasta menos e depura em minutos o que outras pessoas levam dias. Você não precisa decorar matemática pesada, mas precisa sair daqui sabendo explicar o caminho que um texto faz até virar resposta.
 
-### 17. LLM Course (Hugging Face)
+### 17. Modelos de linguagem na prática
 
 Um modelo de linguagem, ou LLM, é um programa treinado para prever o próximo pedaço de texto. Parece simples, mas é dessa previsão repetida bilhões de vezes que nascem respostas, código, resumos e conversas. Eu gosto de começar por aqui porque, quando você entende essa ideia, o resto deixa de ser mágica.
 
@@ -776,7 +776,7 @@ Exercício: instale a biblioteca transformers, rode o código acima com três te
 
 Aprofundamento (em inglês): [huggingface.co/learn/llm-course](https://huggingface.co/learn/llm-course)
 
-### 18. The Illustrated Transformer (Jay Alammar)
+### 18. O Transformer ilustrado
 
 Se você só entender uma arquitetura na vida, entenda o transformer. Eu vou te explicar o caminho de uma frase dentro dele, passo a passo, do jeito que eu gostaria que tivessem me explicado.
 
@@ -794,7 +794,7 @@ Exercício: pegue a frase "a onça caçou a capivara porque ela estava com fome"
 
 Aprofundamento (em inglês): [jalammar.github.io/illustrated-transformer](https://jalammar.github.io/illustrated-transformer/)
 
-### 19. Neural Networks: Zero to Hero (Karpathy)
+### 19. Redes neurais do zero ao herói
 
 Nesta aula eu quero que você construa, com as próprias mãos, a engrenagem que faz uma rede neural aprender. Nada de só usar biblioteca pronta: você vai entender o motor de gradiente, que é o coração de tudo que veio antes neste curso.
 
@@ -835,7 +835,7 @@ Exercício: complete a classe acima com a função de retropropagação que perc
 
 Aprofundamento (em inglês): [karpathy.ai/zero-to-hero.html](https://karpathy.ai/zero-to-hero.html)
 
-### 20. LLMs from Scratch (Raschka)
+### 20. Modelos de linguagem do zero, na mão
 
 Agora eu vou juntar as peças e te mostrar como um GPT é montado, bloco a bloco, usando PyTorch. A meta não é competir com os modelos gigantes, é você enxergar cada componente e saber o papel dele.
 
@@ -879,7 +879,7 @@ Exercício: monte um GPT pequeno com 4 blocos, dimensão 128 e vocabulário de l
 
 Aprofundamento (em inglês): [github.com/rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch)
 
-### 21. Smol Course (Hugging Face)
+### 21. Ajuste fino de modelos pequenos
 
 Nem todo problema pede o maior modelo do mercado. Eu aprendi isso pagando conta de API: modelo pequeno, bem ajustado, resolve muita tarefa real por uma fração do custo, roda na sua máquina e responde rápido. Nesta aula eu te ensino o caminho prático de pegar um modelo pequeno aberto e deixar ele bom na sua tarefa.
 
@@ -915,7 +915,7 @@ Exercício: monte um conjunto de 200 pares de pergunta e resposta sobre um tema 
 
 Aprofundamento (em inglês): [github.com/huggingface/smol-course](https://github.com/huggingface/smol-course)
 
-### 22. CS224N (Stanford)
+### 22. Processamento de linguagem natural
 
 Esta é a aula em que eu organizo os fundamentos de processamento de linguagem natural, o campo que estuda como computadores lidam com texto. Mesmo com LLMs dominando as manchetes, é aqui que você ganha o vocabulário e o raciocínio para não ficar perdido em nenhuma discussão técnica.
 
@@ -946,7 +946,7 @@ Exercício: monte 100 frases suas rotuladas como positivas ou negativas, treine 
 
 Aprofundamento (em inglês): [web.stanford.edu/class/cs224n](https://web.stanford.edu/class/cs224n/)
 
-### 23. CS336 (Stanford)
+### 23. Modelagem de linguagem do zero
 
 Para fechar a parte, eu vou te mostrar a visão de quem constrói modelos de linguagem em escala: o que realmente importa quando o treinamento deixa de ser um experimento e vira engenharia. Você talvez nunca treine um modelo gigante, mas entender essas decisões te torna um usuário muito melhor de qualquer modelo.
 
@@ -970,7 +970,7 @@ Aprofundamento (em inglês): [cs336.stanford.edu](https://cs336.stanford.edu/)
 
 Entender modelo é metade do caminho. A outra metade é construir aplicação de verdade em cima dele: prompt bem feito, chamada de API, ferramenta, RAG, avaliação e uma API sua servindo tudo isso. Esta parte é onde você vira desenvolvedor de IA, e não só estudioso de IA. Eu escrevi cada aula abaixo para você aprender direto aqui, em português, sem precisar abrir link em inglês para entender o básico. Os links no fim de cada tópico são só para aprofundar depois.
 
-### 24. Prompt Engineering Guide
+### 24. Engenharia de prompt, o guia
 
 Prompt é a interface com o modelo. Antes de existir botão, tela ou API, existe o texto que você manda e o texto que volta. Quem escreve prompt mal culpa o modelo pelo próprio erro, e eu já vi isso acontecer centenas de vezes: a pessoa pede algo vago, recebe algo vago e conclui que a IA não presta. Nesta aula eu te ensino as técnicas que realmente mudam o resultado.
 
@@ -999,7 +999,7 @@ Exercício: pegue uma tarefa real sua, escreva o prompt vago que você escreveri
 
 Aprofundamento (em inglês): [promptingguide.ai](https://www.promptingguide.ai/)
 
-### 25. Interactive Prompt Tutorial (Anthropic)
+### 25. Prompt na prática, passo a passo
 
 Na aula anterior você viu as técnicas. Aqui eu te ensino a estrutura de um prompt profissional, do jeito que a Anthropic ensina no tutorial dela, porque estrutura é o que separa prompt que funciona uma vez de prompt que funciona sempre.
 
@@ -1036,7 +1036,7 @@ Exercício: pegue um prompt seu que já funciona mais ou menos e reescreva com a
 
 Aprofundamento (em inglês): [github.com/anthropics/prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)
 
-### 26. Anthropic Courses
+### 26. Cursos da Anthropic
 
 Até aqui você falou com o modelo pela tela de chat. Agora eu te ensino a falar com ele por código, que é onde a IA vira produto. A API de um modelo como o Claude funciona assim: você manda uma requisição com o modelo escolhido, um limite de tokens de saída e uma lista de mensagens com papéis - usuário e assistente alternando. Ele devolve a resposta, o motivo de parada e quantos tokens foram consumidos. Só isso. Todo o resto é construção sua em volta.
 
@@ -1069,7 +1069,7 @@ Exercício: monte 10 casos de teste para um prompt seu - entrada e comportamento
 
 Aprofundamento (em inglês): [github.com/anthropics/courses](https://github.com/anthropics/courses)
 
-### 27. Courses for Developers (DeepLearning.AI)
+### 27. Cursos para desenvolvedores
 
 Esta aula é sobre as três arquiteturas que você mais vai construir na prática: RAG, agentes com framework e fine-tuning. Eu te explico o que cada uma resolve e quando usar, porque escolher a arquitetura errada custa semanas.
 
@@ -1101,7 +1101,7 @@ Exercício: pegue 5 documentos seus, monte o RAG mínimo do esqueleto acima e fa
 
 Aprofundamento (em inglês): [deeplearning.ai/short-courses](https://www.deeplearning.ai/short-courses/)
 
-### 28. Claude Cookbooks
+### 28. Receitas prontas com Claude
 
 Cookbook é livro de receitas, e a ideia é exatamente essa: em vez de teoria, você pega uma receita pronta de código para uma tarefa real, roda, entende e adapta. Nesta aula eu te ensino as quatro receitas que mais aparecem em projeto de verdade, para você saber montar cada uma sem depender de copiar notebook alheio.
 
@@ -1136,7 +1136,7 @@ Exercício: escolha uma tarefa repetitiva sua de texto - classificar, extrair ou
 
 Aprofundamento (em inglês): [github.com/anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks)
 
-### 29. OpenAI Academy
+### 29. Academia da OpenAI
 
 Você aprendeu a construir com um provedor. Nesta aula eu te ensino a pensar de forma portável entre provedores, porque modelo muda, preço muda, e quem amarra o produto inteiro numa API só fica refém. Os conceitos são os mesmos em todo o ecossistema, só mudam os nomes.
 
@@ -1163,7 +1163,7 @@ Exercício: pegue um código seu que chama um modelo e refatore para a camada ú
 
 Aprofundamento (em inglês): [academy.openai.com](https://academy.openai.com/)
 
-### 30. Generative AI for Beginners (Microsoft)
+### 30. IA generativa para iniciantes
 
 Esta aula amarra a parte inteira numa visão de arquitetura: como uma aplicação de IA generativa é montada de ponta a ponta, com segurança e custo sob controle. É o mapa que eu uso quando começo um projeto novo.
 
@@ -1181,7 +1181,7 @@ Exercício: desenhe no papel as cinco camadas de uma aplicação que você quer 
 
 Aprofundamento (em inglês): [github.com/microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners)
 
-### 31. Open-Source AI Cookbook (Hugging Face)
+### 31. Receitas de IA de código aberto
 
 Nem tudo precisa ser API paga de terceiro. Nesta aula eu te ensino o caminho dos modelos abertos: rodar um modelo que você baixa, na sua máquina ou no seu servidor, sem pagar por token e sem mandar dado para fora. É a liberdade que equilibra tudo o que você aprendeu até aqui.
 
@@ -1209,7 +1209,7 @@ Exercício: rode um modelo aberto pequeno de classificação ou de geração na 
 
 Aprofundamento (em inglês): [huggingface.co/learn/cookbook](https://huggingface.co/learn/cookbook)
 
-### 32. FastAPI Tutorial
+### 32. APIs rápidas com FastAPI
 
 Aplicação de IA sem API é só notebook bonito. Nesta última aula da parte, eu te ensino FastAPI, o framework que eu uso para servir IA em Python: rápido, tipado e com documentação automática. É a API que conecta o seu modelo ao mundo, seja um site, um aplicativo ou outro sistema.
 
@@ -1253,7 +1253,7 @@ Aprofundamento (em inglês): [fastapi.tiangolo.com/tutorial](https://fastapi.tia
 
 Agente é o modelo com ferramentas, memória e um laço de decisão: ele planeja, age, observa o resultado e corrige a rota. É a parte mais empolgante do curso e também a que mais exige base, porque agente mal desenhado gasta dinheiro, entra em loop e faz besteira com confiança. Nesta parte eu ensino o conteúdo de cada tópico direto aqui, em português, com código e exercício. Você só sai daqui para o link em inglês se quiser aprofundar depois de já ter entendido o básico.
 
-### 33. Building Effective Agents (Anthropic)
+### 33. Construindo agentes que funcionam
 
 Antes de qualquer framework, eu quero que você entenda a distinção mais importante desta parte, porque ela evita 90% dos projetos de agente que dão errado. A Anthropic separa duas coisas que o mercado mistura: **workflow** e **agente**.
 
@@ -1294,7 +1294,7 @@ Três cuidados que eu nunca pulo: limite máximo de passos, registro de cada dec
 
 Aprofundamento (em inglês): [anthropic.com/research/building-effective-agents](https://www.anthropic.com/research/building-effective-agents)
 
-### 34. Hugging Face Agents Course
+### 34. Agentes na prática
 
 O curso de agentes da Hugging Face é a porta de entrada prática que eu mais indico, porque ele ensina com ferramentas abertas e não te prende a um provedor. O conceito central continua o mesmo da aula anterior - modelo, ferramentas e laço de decisão -, mas aqui você aprende as peças com nomes e código de verdade.
 
@@ -1327,7 +1327,7 @@ O curso também apresenta LlamaIndex e LangGraph como alternativas, e fecha com 
 
 Aprofundamento (em inglês): [huggingface.co/learn/agents-course](https://huggingface.co/learn/agents-course)
 
-### 35. OpenAI Agents SDK
+### 35. Kit de agentes da OpenAI
 
 O SDK de agentes da OpenAI é uma biblioteca leve em Python para construir agentes sem você precisar escrever o laço na mão. Mesmo que você nunca use a OpenAI em produção, eu ensino ele porque os conceitos são os mesmos em qualquer ecossistema, e aqui eles aparecem com nomes limpos.
 
@@ -1366,7 +1366,7 @@ Guardrail é o conceito que eu mais vejo faltar em projeto real. A ideia é simp
 
 Aprofundamento (em inglês): [openai.github.io/openai-agents-python](https://openai.github.io/openai-agents-python/)
 
-### 36. LangGraph Academy
+### 36. Agentes em grafo com LangGraph
 
 LangGraph é a biblioteca da LangChain para modelar agentes como **grafo de estado**, e eu indico ela quando o agente precisa ser confiável. A diferença para o laço solto das aulas anteriores é controle: em vez de o modelo decidir tudo num ciclo livre, você desenha os nós e as arestas, e o modelo decide só nos pontos que você liberou.
 
@@ -1407,7 +1407,7 @@ O custo dessa abordagem é escrever mais código e pensar o fluxo antes. Minha r
 
 Aprofundamento (em inglês): [academy.langchain.com/courses/intro-to-langgraph](https://academy.langchain.com/courses/intro-to-langgraph)
 
-### 37. Model Context Protocol (MCP)
+### 37. Protocolo de contexto do modelo
 
 Até aqui, cada ferramenta que você criou só funciona dentro do seu código, no seu framework, para o seu agente. O Model Context Protocol, o MCP, resolve exatamente isso: é um protocolo aberto, criado pela Anthropic e adotado pelo ecossistema inteiro, que padroniza como um agente se conecta a ferramentas e dados externos. Eu chamo de USB-C dos agentes porque a ideia é a mesma: um conector padrão, e qualquer cliente compatível pluga em qualquer servidor compatível.
 
@@ -1444,7 +1444,7 @@ Dois cuidados que eu levo a sério. Primeiro, segurança: servidor MCP é códig
 
 Aprofundamento (em inglês): [modelcontextprotocol.io](https://modelcontextprotocol.io/)
 
-### 38. CrewAI
+### 38. Equipes de agentes com CrewAI
 
 CrewAI é um framework para orquestrar **equipes de agentes** com papéis, tarefas e processo definidos, imitando uma equipe de trabalho humana. Eu ensino ele porque a metáfora é intuitiva e muita vaga pede, mas já deixo o aviso: equipe de agentes só vale quando a tarefa se divide bem. Para tarefa simples, um agente só é mais barato, mais rápido e mais fácil de depurar.
 
@@ -1487,7 +1487,7 @@ Minha forma de decidir é medir, não opinar. Rode a mesma tarefa com um agente 
 
 Aprofundamento (em inglês): [docs.crewai.com](https://docs.crewai.com/)
 
-### 39. AutoGen (Microsoft)
+### 39. Agentes conversando entre si
 
 O AutoGen, da Microsoft, fecha esta parte mostrando outra filosofia de multiagente: em vez de papéis e tarefas rígidas como no CrewAI, aqui os agentes **conversam entre si** para resolver o problema. Eu faço questão de ensinar os dois porque formar opinião própria vale mais que seguir a moda, e a comparação ensina muito sobre desenho de sistema.
 
@@ -1535,7 +1535,7 @@ Aprofundamento (em inglês): [microsoft.github.io/autogen](https://microsoft.git
 
 Projeto que só roda na sua máquina não existe para o mundo. Nesta parte eu ensino o caminho entre o notebook e o usuário real: empacotar com Docker, publicar uma interface, automatizar testes e deploy, observar o comportamento em produção e proteger a aplicação dos ataques específicos de IA. É a parte que transforma estudo em produto, e produto em carreira. Você não precisa sair daqui para aprender o básico de cada tópico: eu explico tudo em português, com comandos e exercícios, e deixo o link oficial só para aprofundamento.
 
-### 40. Docker - Get Started
+### 40. Contêineres com Docker, do começo
 
 Docker resolve o problema mais antigo da programação: "na minha máquina funciona". A ideia é empacotar a sua aplicação junto com tudo o que ela precisa - linguagem, bibliotecas, configurações - dentro de uma caixa padronizada que roda igual em qualquer computador, servidor ou nuvem.
 
@@ -1572,7 +1572,7 @@ Quando o projeto cresce e precisa de mais de um serviço - API, banco, fila - en
 
 Aprofundamento (em inglês): [docs.docker.com/get-started](https://docs.docker.com/get-started/)
 
-### 41. Gradio e Hugging Face Spaces
+### 41. Demonstrações no ar com Gradio
 
 Um agente sem interface é um script que só você consegue usar. O Gradio é uma biblioteca Python que transforma uma função em uma página web interativa com poucas linhas, e o Hugging Face Spaces é o serviço gratuito que hospeda essa página e te entrega um link público. Juntos, eles são o caminho mais rápido entre o seu projeto e alguém testando ele de verdade.
 
@@ -1601,7 +1601,7 @@ Dois cuidados práticos. Primeiro: o plano gratuito tem recursos limitados e o S
 
 Aprofundamento (em inglês): [gradio.app](https://www.gradio.app/) e [huggingface.co/spaces](https://huggingface.co/spaces)
 
-### 42. GitHub Actions
+### 42. Automação com GitHub Actions
 
 GitHub Actions é o robô que trabalha para você a cada push: ele roda testes, verificações e deploy automaticamente, em uma máquina limpa, sem você precisar lembrar de nada. Para aplicação de IA ele tem um papel extra e crucial: rodar a sua suíte de avaliações e barrar a publicação se a qualidade do agente cair. É assim que se evita o agente que piora em silêncio a cada ajuste de prompt.
 
@@ -1634,7 +1634,7 @@ O passo que transforma automação em proteção é exigir o workflow verde para
 
 Aprofundamento (em inglês): [docs.github.com/en/actions](https://docs.github.com/en/actions)
 
-### 43. Vercel Docs
+### 43. Publicando na Vercel
 
 A Vercel é onde eu publico boa parte do que construo, e é provavelmente onde a interface web do seu agente vai morar quando ela deixar de ser uma demo. A proposta dela é simples: você conecta o repositório do GitHub e cada commit vira um deploy automático, com endereço próprio, HTTPS e rede de distribuição global, sem você administrar servidor nenhum.
 
@@ -1665,7 +1665,7 @@ Outros recursos que valem conhecer: domínio próprio com certificado automátic
 
 Aprofundamento (em inglês): [vercel.com/docs](https://vercel.com/docs)
 
-### 44. LangSmith (observabilidade e avaliações)
+### 44. Observabilidade e avaliações com LangSmith
 
 Agente em produção sem observabilidade é caixa-preta: o usuário reclama que a resposta veio errada e você não tem como saber se o problema foi o prompt, a ferramenta que ele chamou, o documento que ele recuperou ou o modelo. O LangSmith, plataforma da LangChain, resolve isso registrando cada execução como um rastro completo que você inspeciona passo a passo, e medindo qualidade com conjuntos de avaliação ao longo do tempo.
 
@@ -1689,7 +1689,7 @@ Também vale olhar os números agregados que o painel mostra: latência média, 
 
 Aprofundamento (em inglês): [docs.smith.langchain.com](https://docs.smith.langchain.com/)
 
-### 45. OWASP Top 10 for LLM Applications
+### 45. Os 10 maiores riscos em aplicações com IA
 
 A OWASP é a organização que cataloga os riscos de segurança mais críticos do software, e a lista dela para aplicações com LLM é leitura obrigatória de quem coloca agente no ar. O motivo é estrutural: modelo de linguagem trata todo texto que lê como possível instrução, então as fronteiras clássicas de segurança precisam ser repensadas. Eu resumo aqui os riscos que você mais vai encontrar na prática.
 
@@ -1715,7 +1715,7 @@ Aprofundamento (em inglês): [genai.owasp.org/llm-top-10](https://genai.owasp.or
 
 IA não é só texto. Nesta última parte, eu abro o leque: geração de imagem, interface profissional para montar fluxos visuais, transcrição de áudio, síntese de voz, visão computacional e conversa falada em tempo real. Você não precisa dominar tudo de uma vez. O objetivo aqui é você entender como cada peça funciona por dentro, rodar cada uma com as próprias mãos e saber conectar tudo isso aos agentes que você já aprendeu a construir nas partes anteriores. É aqui que os projetos ficam realmente interessantes, porque é aqui que o seu agente ganha olhos, ouvidos e voz.
 
-### 46. Hugging Face Diffusion Models Course
+### 46. Modelos de difusão para gerar imagens
 
 Quando você pede uma imagem para uma IA e ela aparece do nada, o que aconteceu por baixo dos panos foi um processo chamado difusão. Eu vou te explicar do jeito que eu gostaria de ter ouvido: imagine uma foto sendo destruída aos poucos, com ruído sendo jogado por cima dela em etapas, até virar só uma televisão fora do ar. Isso é o processo de difusão para frente, e ele é fácil, porque destruir é fácil. O truque dos modelos de difusão é aprender o caminho inverso: dado um monte de ruído, remover um pouquinho dele de cada vez, em dezenas de passos, até sobrar uma imagem coerente. O modelo não desenha a imagem de uma vez. Ele refina. Cada passo pergunta: "dado o que eu tenho agora e o que o texto pediu, o que aqui é ruído e pode sair?"
 
@@ -1748,7 +1748,7 @@ Exercício: gere a mesma imagem variando um parâmetro por vez. Primeiro fixe a 
 
 Aprofundamento (em inglês): [huggingface.co/learn/diffusion-course](https://huggingface.co/learn/diffusion-course)
 
-### 47. ComfyUI
+### 47. Fluxos de imagem com ComfyUI
 
 O ComfyUI é a interface que quem trabalha sério com geração de imagem usa, e o conceito dele é simples de entender: em vez de uma tela com um campo de prompt e um botão, você monta o fluxo como um grafo de blocos conectados. Cada bloco, chamado de nó, faz uma coisa só: carregar o modelo, codificar o prompt, gerar o ruído inicial, amostrar os passos de difusão, decodificar para imagem, salvar o arquivo. Você liga a saída de um na entrada do outro, igual a montar um circuito. No começo parece complicado. Depois você percebe que é exatamente a mesma estrutura do pipeline que você viu no tópico anterior, só que visível e rearranjável.
 
@@ -1762,7 +1762,7 @@ Exercício: instale o ComfyUI, monte o fluxo básico nó a nó, sem importar pro
 
 Aprofundamento (em inglês): [github.com/comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI)
 
-### 48. Whisper (OpenAI)
+### 48. Transcrição de áudio com Whisper
 
 O Whisper é o modelo aberto da OpenAI para transformar áudio em texto, e ele é a peça que dá ouvidos para o seu agente. O conceito por trás é o mesmo dos modelos de linguagem que você já viu, aplicado a som: o áudio é convertido em um espectrograma, que é uma imagem das frequências ao longo do tempo, um codificador lê essa imagem e um decodificador escreve o texto palavra por palavra, igual a um LLM escrevendo uma resposta. Ele foi treinado com centenas de milhares de horas de áudio em dezenas de idiomas, e é por isso que o português dele é excelente, incluindo sotaque, ruído de fundo e áudio de WhatsApp gravado na rua.
 
@@ -1786,7 +1786,7 @@ Exercício: pegue um áudio real seu, de reunião ou de WhatsApp, transcreva com
 
 Aprofundamento (em inglês): [github.com/openai/whisper](https://github.com/openai/whisper)
 
-### 49. Coqui TTS
+### 49. Voz sintética com Coqui
 
 Se o Whisper é o ouvido, o Coqui TTS é a boca. É uma biblioteca aberta de síntese de voz, ou seja, transforma texto em áudio falado, rodando na sua infraestrutura, sem custo por caractere. O conceito geral é o espelho da transcrição: o modelo recebe o texto, entende a pronúncia e a entonação de cada trecho e gera o som correspondente. Os modelos modernos fazem isso em duas etapas ou de ponta a ponta, mas para você usar bem, o que importa é entender as três variáveis que definem se a voz serve para o seu produto: naturalidade, latência e idioma.
 
@@ -1814,7 +1814,7 @@ Exercício: gere a voz de uma resposta típica do seu agente e meça quanto temp
 
 Aprofundamento (em inglês): [github.com/coqui-ai/TTS](https://github.com/coqui-ai/TTS)
 
-### 50. Hugging Face Computer Vision Course
+### 50. Visão computacional na prática
 
 Visão computacional é o nome do campo que ensina máquina a enxergar, e eu quero que você saia daqui sabendo distinguir as quatro tarefas que cobrem quase tudo na prática. Classificação responde "o que tem nesta imagem?" com um rótulo único, tipo gato ou cachorro. Detecção de objetos responde "o que tem e onde?", desenhando uma caixa ao redor de cada objeto encontrado. Segmentação vai além e marca pixel a pixel o contorno exato de cada coisa. E os modelos multimodais, os mais recentes, juntam imagem e texto no mesmo modelo, respondendo perguntas sobre a imagem em linguagem natural, do tipo "o que está escrito neste documento?" ou "esta peça parece defeituosa?".
 
@@ -1838,7 +1838,7 @@ Exercício: escolha um tema seu, junte algumas dezenas de imagens de duas ou tr�
 
 Aprofundamento (em inglês): [huggingface.co/learn/computer-vision-course](https://huggingface.co/learn/computer-vision-course)
 
-### 51. OpenAI Realtime API (voz)
+### 51. Conversa por voz em tempo real
 
 Tudo que você montou até aqui com Whisper, agente e Coqui funciona, mas tem um limite estrutural: é um ciclo de turnos. A pessoa fala, espera, a máquina responde, espera. Conversa de verdade não é assim: gente interrompe, fala por cima, reage no meio da frase. A Realtime API da OpenAI existe para fechar essa distância. É uma conexão contínua, via WebSocket ou WebRTC, onde o áudio entra e sai em fluxo, e o modelo ouve e fala ao mesmo tempo, com latência baixa o bastante para a conversa parecer natural, incluindo parar de falar quando você interrompe.
 
