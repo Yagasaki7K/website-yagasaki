@@ -1,5 +1,5 @@
 ---
-title: "Curso: Aprenda AI do Zero"
+title: "Aprenda AI do Zero"
 excerpt: '51 cursos e guias gratuitos para sair do nunca ter programado até construir seus próprios agentes de IA.'
 image: "/gallery/8166a182-5e73-44a1-b0bd-9c6aeb61b33c.jpg"
 tags: ["IA", "Aprendizado", "Carreira"]
