@@ -1,12 +1,12 @@
 ---
 title: Learn AI from Zero
 excerpt: '51 cursos e guias gratuitos para sair do nunca ter programado até construir seus próprios agentes de IA.'
-image: "/articles/learn-ai-from-zero-capa.webp"
+image: "/gallery/8166a182-5e73-44a1-b0bd-9c6aeb61b33c.jpg"
 tags: ["IA", "Aprendizado", "Carreira"]
 date: "2026-12-28"
 ---
 
-![](/articles/learn-ai-from-zero-capa.webp)
+![](/gallery/8166a182-5e73-44a1-b0bd-9c6aeb61b33c.jpg)
 
 Eu montei este roteiro do jeito que eu gostaria de ter recebido quando comecei: sem enrolação, sem curso pago no meio do caminho e sem aquela lista infinita de links que ninguém sabe em que ordem abrir. São 51 cursos e guias gratuitos, organizados em 7 partes, para você sair do nunca ter programado até construir, publicar e proteger os seus próprios agentes de IA.
 
