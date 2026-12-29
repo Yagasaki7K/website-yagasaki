@@ -814,5 +814,11 @@
     "fullHeight": 962,
     "thumbWidth": 451,
     "thumbHeight": 800
+  },
+  "137": {
+    "fullWidth": 720,
+    "fullHeight": 1280,
+    "thumbWidth": 450,
+    "thumbHeight": 800
   }
 }
